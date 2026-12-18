@@ -44,6 +44,16 @@
     .featured-badge{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--purple);font-size:11px;margin-bottom:8px}
     .featured-content h3{font-size:20px;line-height:1.5;margin:0 0 6px}
     .featured-content span{font-size:13px;color:#ddd7df}
+    .social-videos{padding:28px 0 10px}
+    .social-heading{text-align:right;margin-bottom:16px}
+    .social-heading h2{font-size:28px;margin:0 0 5px}
+    .social-heading p{color:var(--muted);margin:0;font-size:14px}
+    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .social-card{overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+    .social-card h3{font-size:18px;margin:0 0 12px}
+    .social-card .embed-frame{min-height:420px;display:flex;justify-content:center;align-items:flex-start;background:#fff;border-radius:12px;overflow:hidden}
+    .social-card .embed-frame blockquote{margin:0!important;min-width:280px!important;max-width:540px!important;width:100%!important}
+    .social-link{display:inline-flex;margin-top:14px;color:var(--purple-light);font-size:13px}
     .songs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;padding:25px 0 85px}
     .song-card{overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);transition:.25s}
     .song-card:hover{transform:translateY(-4px);border-color:rgba(198,173,208,.5)}
@@ -89,6 +99,29 @@
         <a class="featured-card" href="#video-L1zTNZkL8sc" style="background-image:url('https://i.ytimg.com/vi/L1zTNZkL8sc/hqdefault.jpg')">
           <div class="featured-content"><span class="featured-badge">الأكثر مشاهدة</span><h3>احمد حرب قريبا في يوتيوب ترندات المشاهير</h3><span>شاهد الفيديو داخل الأرشيف ↓</span></div>
         </a>
+      </div>
+    </section>
+
+    <section class="social-videos container" aria-labelledby="social-videos-title">
+      <div class="social-heading">
+        <h2 id="social-videos-title">اختيارات بارزة من TikTok وInstagram</h2>
+        <p>مقاطع مختارة من الحسابات الرسمية — اضغط على المقطع لمشاهدته على المنصة الأصلية.</p>
+      </div>
+      <div class="social-grid">
+        <article class="social-card">
+          <h3>أحدث اختيارات أحمد حرب على TikTok</h3>
+          <div class="embed-frame">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ahmedharb_official/video/7661134934639201556" data-video-id="7661134934639201556" style="max-width:605px;min-width:325px;"><section><a target="_blank" title="أحمد حرب | Ahmed Harb" href="https://www.tiktok.com/@ahmedharb_official?refer=embed">@ahmedharb_official</a></section></blockquote>
+          </div>
+          <a class="social-link" href="https://www.tiktok.com/@ahmedharb_official/video/7661134934639201556" target="_blank" rel="noopener noreferrer">مشاهدة المقطع على TikTok ↗</a>
+        </article>
+        <article class="social-card">
+          <h3>مقطع بارز من Instagram</h3>
+          <div class="embed-frame">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DL7AdXat3sc/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0;max-width:540px;min-width:280px;width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DL7AdXat3sc/" target="_blank" rel="noopener noreferrer">مشاهدة هذا المنشور على Instagram</a></div></blockquote>
+          </div>
+          <a class="social-link" href="https://www.instagram.com/reel/DL7AdXat3sc/" target="_blank" rel="noopener noreferrer">مشاهدة المقطع على Instagram ↗</a>
+        </article>
       </div>
     </section>
 
@@ -139,5 +172,7 @@
   </main>
 
   <footer><div class="container">© 2026 Ahmed Harb — <a href="/">الموقع الرسمي</a></div></footer>
+  <script async src="https://www.tiktok.com/embed.js"></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
