@@ -32,6 +32,18 @@
     .intro{max-width:680px;margin:auto;color:var(--muted);font-size:17px}
     .channel-link{display:inline-flex;align-items:center;gap:9px;margin-top:25px;padding:11px 22px;border:1px solid var(--purple);border-radius:50px;color:var(--purple-light);transition:.25s}
     .channel-link:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
+    .featured{padding:0 0 35px}
+    .featured-heading{text-align:right;margin-bottom:16px}
+    .featured-heading h2{font-size:28px;margin:0 0 5px}
+    .featured-heading p{color:var(--muted);margin:0;font-size:14px}
+    .featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .featured-card{position:relative;min-height:235px;overflow:hidden;border:1px solid var(--border);border-radius:18px;background-size:cover;background-position:center;box-shadow:var(--shadow)}
+    .featured-card::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,12,.94),rgba(10,10,12,.08) 75%)}
+    .featured-card:hover{border-color:var(--purple-light)}
+    .featured-content{position:absolute;inset:auto 22px 20px;z-index:1}
+    .featured-badge{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--purple);font-size:11px;margin-bottom:8px}
+    .featured-content h3{font-size:20px;line-height:1.5;margin:0 0 6px}
+    .featured-content span{font-size:13px;color:#ddd7df}
     .songs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;padding:25px 0 85px}
     .song-card{overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);transition:.25s}
     .song-card:hover{transform:translateY(-4px);border-color:rgba(198,173,208,.5)}
@@ -43,7 +55,7 @@
     .watch{display:inline-flex;align-items:center;gap:8px;color:var(--purple-light);font-size:13px}
     .watch:hover{color:#fff}
     footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
-    @media(max-width:760px){.navbar{min-height:68px}.logo{font-size:21px}.back-link{font-size:12px}.hero{padding:58px 0 38px}.intro{font-size:15px}.songs-grid{grid-template-columns:1fr;gap:20px;padding-top:10px}.song-info{padding:18px}}
+    @media(max-width:760px){.navbar{min-height:68px}.logo{font-size:21px}.back-link{font-size:12px}.hero{padding:58px 0 38px}.intro{font-size:15px}.featured-grid{grid-template-columns:1fr}.featured-card{min-height:210px}.songs-grid{grid-template-columns:1fr;gap:20px;padding-top:10px}.song-info{padding:18px}}
   </style>
 </head>
 <body>
@@ -64,9 +76,25 @@
       </div>
     </section>
 
+
+    <section class="featured container" aria-labelledby="featured-title">
+      <div class="featured-heading">
+        <h2 id="featured-title">الأحدث والأكثر مشاهدة</h2>
+        <p>اختيارات بارزة من قناة أحمد حرب الرسمية على YouTube.</p>
+      </div>
+      <div class="featured-grid">
+        <a class="featured-card" href="#video-kSyJH1yUung" style="background-image:url('https://i.ytimg.com/vi/kSyJH1yUung/hqdefault.jpg')">
+          <div class="featured-content"><span class="featured-badge">الأحدث</span><h3>فلسطين بلادي - الموهبه أحمد حرب</h3><span>شاهد الفيديو داخل الأرشيف ↓</span></div>
+        </a>
+        <a class="featured-card" href="#video-L1zTNZkL8sc" style="background-image:url('https://i.ytimg.com/vi/L1zTNZkL8sc/hqdefault.jpg')">
+          <div class="featured-content"><span class="featured-badge">الأكثر مشاهدة</span><h3>احمد حرب قريبا في يوتيوب ترندات المشاهير</h3><span>شاهد الفيديو داخل الأرشيف ↓</span></div>
+        </a>
+      </div>
+    </section>
+
     <section class="container" aria-label="أغاني وفيديوهات القناة">
       <div class="songs-grid">
-        <article class="song-card">
+        <article class="song-card" id="video-kSyJH1yUung">
           <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kSyJH1yUung" title="فلسطين بلادي - الموهبه أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <div class="song-info"><span class="song-number">01 / OFFICIAL VIDEO</span><h2>فلسطين بلادي - الموهبه أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=kSyJH1yUung" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
         </article>
@@ -78,7 +106,7 @@
           <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8Rr4Lw6s3z8" title="كل العرب نايمين - الموهبه احمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <div class="song-info"><span class="song-number">03 / COVER</span><h2>كل العرب نايمين / الموهبه احمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=8Rr4Lw6s3z8" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
         </article>
-        <article class="song-card">
+        <article class="song-card" id="video-L1zTNZkL8sc">
           <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/L1zTNZkL8sc" title="احمد حرب قريبا في يوتيوب ترندات المشاهير" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
           <div class="song-info"><span class="song-number">04 / ANNOUNCEMENT</span><h2>احمد حرب قريبا في يوتيوب ترندات المشاهير</h2><a class="watch" href="https://www.youtube.com/watch?v=L1zTNZkL8sc" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
         </article>
