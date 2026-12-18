@@ -5,6 +5,7 @@
 <title>Ahmed Harb Studio | الاستوديو الشخصي</title>
 <meta name="description" content="استوديو أحمد حرب الشخصي المجاني لتسجيل الصوت والمكساج متعدد المسارات.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S8SFPV1ZTJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-S8SFPV1ZTJ');</script>
 <style>
 :root{--bg:#080a13;--panel:#12182a;--panel2:#19223b;--line:rgba(216,206,255,.13);--text:#f8f7ff;--muted:#929bb6;--violet:#8368ff;--coral:#ff7187;--gold:#f3c969;--cyan:#69d8e8;--green:#76e0b0;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif}body{background-image:radial-gradient(circle at 12% 0,rgba(131,104,255,.12),transparent 27rem),radial-gradient(circle at 92% 30%,rgba(255,113,135,.06),transparent 25rem)}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 28px));margin:auto}
@@ -53,10 +54,11 @@
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.all.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const trackEvent=(name,params={})=>{if(typeof window.gtag==='function')window.gtag('event',name,params)};
 const gateKey='ahmed-harb-studio-access-v1',accessGate=$('accessGate'),gateSubmit=$('gateSubmit'),gateVisited=new Set();
 if(localStorage.getItem(gateKey)==='granted')accessGate.hidden=true;
-document.querySelectorAll('.gate-link').forEach(link=>link.addEventListener('click',()=>{gateVisited.add(link.dataset.platform);link.classList.add('done');link.querySelector('small').textContent='تم الفتح';gateSubmit.disabled=gateVisited.size<3}));
-gateSubmit.onclick=()=>{if(gateVisited.size<3)return;localStorage.setItem(gateKey,'granted');accessGate.hidden=true};
+document.querySelectorAll('.gate-link').forEach(link=>link.addEventListener('click',()=>{const platform=link.dataset.platform;trackEvent('social_link_open',{platform});gateVisited.add(platform);link.classList.add('done');link.querySelector('small').textContent='تم الفتح';gateSubmit.disabled=gateVisited.size<3}));
+gateSubmit.onclick=()=>{if(gateVisited.size<3)return;trackEvent('studio_access_granted',{platforms:'tiktok,spotify,youtube'});localStorage.setItem(gateKey,'granted');accessGate.hidden=true};
 const project={name:'مشروع أحمد حرب',tracks:[],sampleRate:44100};
 let selectedTrackId=null,selectedClipId=null,timelineScale=80,history=[],historyIndex=-1,historyBusy=false,ctx=null,master={},trackNodes=new Map(),scheduledSources=[],isPlaying=false,playbackStartedAt=0,playbackOffset=0,playTimer=null,mediaRecorder=null,recorded=[],recordUrl=null,previewUrl=null;
 const uid=prefix=>`${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
