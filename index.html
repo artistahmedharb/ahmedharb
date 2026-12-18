@@ -1082,6 +1082,50 @@ html[dir="rtl"] .tourism-banner {
   .hero h1 { font-size: 39px; }
   .section-heading h2 { font-size: 27px; }
 }
+
+/* AHMED HARB — modern artist direction */
+:root {
+  --bg: #090b14;
+  --bg2: #101425;
+  --card: rgba(24, 29, 52, .78);
+  --purple: #7c5cff;
+  --purple-light: #d8ceff;
+  --white: #f8f7ff;
+  --muted: #a9afc6;
+  --border: rgba(216, 206, 255, .15);
+  --accent-coral: #ff7187;
+  --accent-gold: #f5c76b;
+  --shadow: 0 22px 70px rgba(0,0,0,.32);
+}
+body { background: var(--bg); background-image: radial-gradient(circle at 12% 8%, rgba(124,92,255,.13), transparent 28rem), radial-gradient(circle at 88% 35%, rgba(255,113,135,.08), transparent 24rem); }
+.site-header { background: rgba(9,11,20,.72); border-bottom-color: rgba(216,206,255,.12); }
+.logo, .footer-logo { color: var(--white); letter-spacing: .04em; }
+.logo::after { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 0 2px 7px; border-radius: 50%; background: var(--accent-coral); box-shadow: 0 0 18px var(--accent-coral); }
+.nav-links a:hover, .footer-social a:hover { color: var(--accent-coral); }
+.hero { background: linear-gradient(90deg, rgba(9,11,20,.97) 10%, rgba(9,11,20,.55) 58%, rgba(9,11,20,.18)), url("images/hero.jpg.jpeg.jpeg") center 30% / cover no-repeat; }
+html[dir="rtl"] .hero { background: linear-gradient(270deg, rgba(9,11,20,.97) 10%, rgba(9,11,20,.55) 58%, rgba(9,11,20,.18)), url("images/hero.jpg.jpeg.jpeg") center 30% / cover no-repeat; }
+.hero::before { content: ''; position: absolute; width: 360px; height: 360px; left: -130px; top: 16%; border: 1px solid rgba(216,206,255,.14); border-radius: 50%; box-shadow: 0 0 0 34px rgba(216,206,255,.025), 0 0 0 70px rgba(216,206,255,.018); }
+.hero-kicker, .section-kicker { color: var(--accent-gold); }
+.hero h1 span { color: var(--accent-coral); text-shadow: 0 0 32px rgba(255,113,135,.22); }
+.btn { background: linear-gradient(135deg, var(--purple), #a66bff); border-color: transparent; box-shadow: 0 12px 26px rgba(124,92,255,.2); }
+.btn:hover { background: transparent; border-color: var(--purple-light); color: var(--purple-light); }
+.btn-outline { background: rgba(255,255,255,.035); border-color: rgba(216,206,255,.25); box-shadow: none; }
+.section-heading h2 { letter-spacing: -.02em; }
+.section-heading h2::after { content: ''; display: block; width: 44px; height: 3px; margin: 13px auto 0; border-radius: 8px; background: linear-gradient(90deg, var(--accent-coral), var(--accent-gold)); }
+.music-card, .featured-song, .video-wrapper, .contact-box, .link-card { background: linear-gradient(145deg, rgba(31,37,67,.82), rgba(17,21,40,.72)); border-color: rgba(216,206,255,.14); box-shadow: var(--shadow); }
+.music-card:hover, .link-card:hover { border-color: rgba(255,113,135,.52); box-shadow: 0 18px 48px rgba(0,0,0,.32); }
+.music-card .music-icon, .link-card > i { color: var(--accent-gold); }
+.about-image, .gallery-item, .tourism-banner { box-shadow: var(--shadow); border-color: rgba(216,206,255,.16); }
+.about-image { border-radius: 24px; transform: rotate(-1deg); }
+.about-image img { filter: saturate(1.08) contrast(1.03); }
+.gallery-item { border-radius: 18px; }
+.gallery-item::after { background: linear-gradient(transparent, rgba(9,11,20,.7)); }
+.tourism-banner { background: linear-gradient(90deg, rgba(9,11,20,.94), rgba(9,11,20,.38)), url("images/turkey.jpg.png") center / cover no-repeat; }
+html[dir="rtl"] .tourism-banner { background: linear-gradient(270deg, rgba(9,11,20,.94), rgba(9,11,20,.38)), url("images/turkey.jpg.png") center / cover no-repeat; }
+.about-tags span, .city-list span { border-color: rgba(245,199,107,.35); color: var(--accent-gold); background: rgba(245,199,107,.05); }
+.hero-social a { color: var(--purple-light); }
+.hero-social a:hover { color: var(--accent-coral); }
+@media(max-width:760px) { .hero::before { width: 220px; height: 220px; left: -110px; top: 15%; } .about-image { transform: none; } .hero { background-position: 62% center; } }
 </style>
 </head>
 
