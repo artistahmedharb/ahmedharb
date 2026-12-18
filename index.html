@@ -1126,6 +1126,39 @@ html[dir="rtl"] .tourism-banner { background: linear-gradient(270deg, rgba(9,11,
 .hero-social a { color: var(--purple-light); }
 .hero-social a:hover { color: var(--accent-coral); }
 @media(max-width:760px) { .hero::before { width: 220px; height: 220px; left: -110px; top: 15%; } .about-image { transform: none; } .hero { background-position: 62% center; } }
+
+/* Refined palette + smooth motion system */
+:root {
+  --violet-deep: #171337;
+  --violet-electric: #8368ff;
+  --coral: #ff7187;
+  --gold: #f3c969;
+  --cyan: #69d8e8;
+  --ease-art: cubic-bezier(.22, 1, .36, 1);
+}
+body { background-image: radial-gradient(circle at 12% 8%, rgba(131,104,255,.16), transparent 28rem), radial-gradient(circle at 88% 35%, rgba(255,113,135,.10), transparent 24rem), radial-gradient(circle at 50% 100%, rgba(105,216,232,.06), transparent 30rem); }
+.site-header { transition: background .45s var(--ease-art), border-color .45s var(--ease-art), box-shadow .45s var(--ease-art); }
+.site-header:hover { box-shadow: 0 10px 35px rgba(0,0,0,.16); }
+.nav-links a, .footer-social a, .hero-social a, .back-link { transition: color .3s var(--ease-art), transform .3s var(--ease-art), opacity .3s var(--ease-art); }
+.nav-links a:hover { transform: translateY(-2px); }
+.btn, .channel-link { transition: transform .38s var(--ease-art), box-shadow .38s var(--ease-art), background .38s var(--ease-art), border-color .38s var(--ease-art), color .38s var(--ease-art); }
+.btn:hover, .channel-link:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(131,104,255,.28); }
+.hero-social a:hover { transform: translateY(-5px) scale(1.1); color: var(--cyan); }
+.music-card, .featured-song, .link-card, .contact-box { transition: transform .45s var(--ease-art), border-color .45s var(--ease-art), box-shadow .45s var(--ease-art), background .45s var(--ease-art); }
+.music-card:hover, .link-card:hover { transform: translateY(-8px); border-color: rgba(105,216,232,.48); box-shadow: 0 24px 55px rgba(0,0,0,.36); }
+.music-card .music-icon, .link-card > i { transition: color .35s var(--ease-art), transform .35s var(--ease-art); }
+.music-card:hover .music-icon, .link-card:hover > i { color: var(--cyan); transform: scale(1.12) rotate(-4deg); }
+.about-image, .gallery-item, .song-cover, .video-wrapper { transition: transform .55s var(--ease-art), box-shadow .55s var(--ease-art), border-color .55s var(--ease-art); }
+.about-image:hover { transform: rotate(0) scale(1.015); box-shadow: 0 26px 70px rgba(0,0,0,.4); border-color: rgba(255,113,135,.42); }
+.gallery-item img { transition: transform .8s var(--ease-art), filter .8s var(--ease-art); }
+.gallery-item:hover img { transform: scale(1.08); filter: saturate(1.18) contrast(1.04); }
+.gallery-item::after { transition: opacity .45s var(--ease-art); }
+.accent { color: var(--coral); }
+.section-heading h2::after { background: linear-gradient(90deg, var(--cyan), var(--coral), var(--gold)); transition: width .45s var(--ease-art); }
+.section-heading:hover h2::after { width: 72px; }
+.about-tags span, .city-list span { transition: background .35s var(--ease-art), border-color .35s var(--ease-art), color .35s var(--ease-art), transform .35s var(--ease-art); }
+.about-tags span:hover, .city-list span:hover { background: rgba(105,216,232,.10); border-color: rgba(105,216,232,.5); color: var(--cyan); transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
 </style>
 </head>
 

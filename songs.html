@@ -85,6 +85,17 @@
     .social-card .embed-frame{background:#111522}
     .social-link,.watch{color:var(--accent-gold)}
     footer{border-top-color:rgba(216,206,255,.12)}
+    /* Refined palette + smooth motion system */
+    :root{--violet-electric:#8368ff;--coral:#ff7187;--gold:#f3c969;--cyan:#69d8e8;--ease-art:cubic-bezier(.22,1,.36,1)}
+    body{background-image:radial-gradient(circle at 12% 8%,rgba(131,104,255,.16),transparent 28rem),radial-gradient(circle at 88% 35%,rgba(255,113,135,.10),transparent 24rem),radial-gradient(circle at 50% 100%,rgba(105,216,232,.06),transparent 30rem)}
+    .site-header{transition:background .45s var(--ease-art),border-color .45s var(--ease-art),box-shadow .45s var(--ease-art)}
+    .back-link,.channel-link,.featured-card,.social-card,.song-card,.social-link,.watch{transition:transform .4s var(--ease-art),color .35s var(--ease-art),border-color .4s var(--ease-art),box-shadow .4s var(--ease-art),background .4s var(--ease-art)}
+    .back-link:hover{transform:translateX(-4px)}
+    .channel-link:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(243,201,105,.18)}
+    .featured-card:hover,.social-card:hover,.song-card:hover{transform:translateY(-6px);border-color:rgba(105,216,232,.48);box-shadow:0 24px 55px rgba(0,0,0,.36)}
+    .social-link:hover,.watch:hover{color:var(--cyan);transform:translateX(-4px)}
+    .featured-badge{background:linear-gradient(135deg,var(--violet-electric),var(--coral))}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
   </style>
 </head>
 <body>
