@@ -1,208 +1,292 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101012">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
   <title>أغاني وفيديوهات أحمد حرب على YouTube | الموقع الرسمي</title>
-  <meta name="description" content="استمع إلى أغاني ومقاطع الفنان أحمد حرب وشاهد جميع فيديوهاته المنشورة على قناته الرسمية في YouTube.">
+  <meta name="description" content="استمع إلى جميع أغاني وفيديوهات الفنان أحمد حرب من قناته الرسمية على YouTube وSpotify وTikTok وInstagram.">
+  <meta name="author" content="Ahmed Harb">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ahmedharb.com/songs.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="أغاني وفيديوهات أحمد حرب على YouTube">
-  <meta property="og:description" content="جميع أغاني ومقاطع الفنان أحمد حرب من قناته الرسمية على YouTube.">
+  <meta property="og:title" content="أغاني وفيديوهات أحمد حرب على YouTube | الموقع الرسمي">
+  <meta property="og:description" content="استمع إلى جميع أغاني وفيديوهات الفنان أحمد حرب من قناته الرسمية على YouTube وSpotify وTikTok وInstagram.">
   <meta property="og:url" content="https://ahmedharb.com/songs.html">
+  <meta property="og:image" content="https://ahmedharb.com/images/og-ahmed-harb.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="أحمد حرب — فنان وكاتب وملحن ورجل أعمال فلسطيني في تركيا">
   <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="Ahmed Harb">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="أغاني وفيديوهات أحمد حرب على YouTube | الموقع الرسمي">
+  <meta name="twitter:description" content="استمع إلى جميع أغاني وفيديوهات الفنان أحمد حرب من قناته الرسمية على YouTube وSpotify وTikTok وInstagram.">
+  <meta name="twitter:image" content="https://ahmedharb.com/images/og-ahmed-harb.jpg">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://www.youtube-nocookie.com">
-  <style>
-    :root{--bg:#101012;--bg2:#18181c;--card:#202026;--purple:#9476a1;--purple-light:#c6add0;--white:#f5f2f6;--muted:#aaa4ae;--border:rgba(198,173,208,.16);--shadow:0 18px 50px rgba(0,0,0,.28)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:Cairo,Arial,sans-serif;line-height:1.8}
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1120px,90%);margin:auto}
-    .site-header{border-bottom:1px solid var(--border);background:rgba(16,16,18,.92);backdrop-filter:blur(16px)}
-    .navbar{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .logo{font:700 25px Georgia,serif;color:var(--purple-light);direction:ltr;white-space:nowrap}
-    .back-link{color:var(--muted);font-size:14px;transition:.25s}
-    .back-link:hover{color:var(--purple-light)}
-    .hero{padding:80px 0 55px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(148,118,161,.2),transparent 48%)}
-    .kicker{color:var(--purple-light);font:600 13px Georgia,serif;letter-spacing:3px;direction:ltr;text-transform:uppercase}
-    h1{font-size:clamp(32px,6vw,58px);line-height:1.25;margin:14px 0 15px}
-    .intro{max-width:680px;margin:auto;color:var(--muted);font-size:17px}
-    .channel-link{display:inline-flex;align-items:center;gap:9px;margin-top:25px;padding:11px 22px;border:1px solid var(--purple);border-radius:50px;color:var(--purple-light);transition:.25s}
-    .channel-link:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
-    .featured{padding:0 0 35px}
-    .featured-heading{text-align:right;margin-bottom:16px}
-    .featured-heading h2{font-size:28px;margin:0 0 5px}
-    .featured-heading p{color:var(--muted);margin:0;font-size:14px}
-    .featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .featured-card{position:relative;min-height:235px;overflow:hidden;border:1px solid var(--border);border-radius:18px;background-size:cover;background-position:center;box-shadow:var(--shadow)}
-    .featured-card::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,12,.94),rgba(10,10,12,.08) 75%)}
-    .featured-card:hover{border-color:var(--purple-light)}
-    .featured-content{position:absolute;inset:auto 22px 20px;z-index:1}
-    .featured-badge{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--purple);font-size:11px;margin-bottom:8px}
-    .featured-content h3{font-size:20px;line-height:1.5;margin:0 0 6px}
-    .featured-content span{font-size:13px;color:#ddd7df}
-    .social-videos{padding:28px 0 10px}
-    .social-heading{text-align:right;margin-bottom:16px}
-    .social-heading h2{font-size:28px;margin:0 0 5px}
-    .social-heading p{color:var(--muted);margin:0;font-size:14px}
-    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .social-card{overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:18px}
-    .social-card h3{font-size:18px;margin:0 0 12px}
-    .social-card .embed-frame{min-height:420px;display:flex;justify-content:center;align-items:flex-start;background:#fff;border-radius:12px;overflow:hidden}
-    .social-card .embed-frame blockquote{margin:0!important;min-width:280px!important;max-width:540px!important;width:100%!important}
-    .social-link{display:inline-flex;margin-top:14px;color:var(--purple-light);font-size:13px}
-    .songs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;padding:25px 0 85px}
-    .song-card{overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);transition:.25s}
-    .song-card:hover{transform:translateY(-4px);border-color:rgba(198,173,208,.5)}
-    .video{aspect-ratio:16/9;background:#000}
-    iframe{display:block;width:100%;height:100%;border:0}
-    .song-info{padding:21px 23px 23px}
-    .song-number{display:inline-block;color:var(--purple-light);font-size:12px;direction:ltr;letter-spacing:1px;margin-bottom:5px}
-    h2{font-size:19px;line-height:1.65;margin:0 0 14px}
-    .watch{display:inline-flex;align-items:center;gap:8px;color:var(--purple-light);font-size:13px}
-    .watch:hover{color:#fff}
-    footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
-    @media(max-width:760px){.container{width:min(calc(100% - 32px),560px)}.navbar{min-height:66px}.logo{font-size:20px}.back-link{font-size:12px}.hero{padding:58px 0 38px}.hero h1{font-size:clamp(34px,11vw,48px)}.intro{font-size:15px;line-height:1.9}.channel-link{width:100%;justify-content:center}.featured{padding-bottom:24px}.featured-grid,.social-grid,.songs-grid{grid-template-columns:1fr;gap:16px}.featured-card{min-height:205px}.featured-content{inset:auto 16px 16px}.featured-content h3{font-size:18px}.social-videos{padding-top:22px}.social-heading h2{font-size:24px;line-height:1.45}.social-heading p{font-size:13px}.social-card{padding:13px;border-radius:15px}.social-card h3{font-size:16px}.social-card .embed-frame{min-height:0;min-width:0}.social-card .embed-frame blockquote{min-width:0!important;width:100%!important}.songs-grid{padding:18px 0 58px}.song-info{padding:16px}.song-info h2{font-size:18px;line-height:1.6}}
-    @media(max-width:360px){.container{width:calc(100% - 24px)}.logo{font-size:18px}.back-link{font-size:11px}.hero h1{font-size:32px}.social-card{padding:10px}}
-    /* AHMED HARB — modern artist direction */
-    :root{--bg:#090b14;--bg2:#101425;--card:rgba(24,29,52,.78);--purple:#7c5cff;--purple-light:#d8ceff;--white:#f8f7ff;--muted:#a9afc6;--border:rgba(216,206,255,.15);--accent-coral:#ff7187;--accent-gold:#f5c76b;--shadow:0 22px 70px rgba(0,0,0,.32)}
-    body{background:var(--bg);background-image:radial-gradient(circle at 12% 8%,rgba(124,92,255,.13),transparent 28rem),radial-gradient(circle at 88% 35%,rgba(255,113,135,.08),transparent 24rem)}
-    .site-header{background:rgba(9,11,20,.72);border-bottom-color:rgba(216,206,255,.12)}
-    .logo{color:var(--white);letter-spacing:.04em}.logo::after{content:'';display:inline-block;width:7px;height:7px;margin:0 0 2px 7px;border-radius:50%;background:var(--accent-coral);box-shadow:0 0 18px var(--accent-coral)}
-    .hero{background:radial-gradient(circle at 50% 0,rgba(124,92,255,.22),transparent 48%),linear-gradient(180deg,rgba(9,11,20,.2),var(--bg))}
-    .kicker{color:var(--accent-gold)}
-    .channel-link{border-color:rgba(245,199,107,.5);color:var(--accent-gold);background:rgba(245,199,107,.04)}
-    .channel-link:hover{background:var(--accent-gold);color:#090b14}
-    .featured-card,.social-card,.song-card{background:linear-gradient(145deg,rgba(31,37,67,.85),rgba(17,21,40,.76));border-color:rgba(216,206,255,.14);box-shadow:var(--shadow)}
-    .featured-card:hover,.social-card:hover,.song-card:hover{border-color:rgba(255,113,135,.55)}
-    .featured-badge{background:linear-gradient(135deg,var(--purple),#a66bff)}
-    .social-card .embed-frame{background:#111522}
-    .social-link,.watch{color:var(--accent-gold)}
-    footer{border-top-color:rgba(216,206,255,.12)}
-    /* Refined palette + smooth motion system */
-    :root{--violet-electric:#8368ff;--coral:#ff7187;--gold:#f3c969;--cyan:#69d8e8;--ease-art:cubic-bezier(.22,1,.36,1)}
-    body{background-image:radial-gradient(circle at 12% 8%,rgba(131,104,255,.16),transparent 28rem),radial-gradient(circle at 88% 35%,rgba(255,113,135,.10),transparent 24rem),radial-gradient(circle at 50% 100%,rgba(105,216,232,.06),transparent 30rem)}
-    .site-header{transition:background .45s var(--ease-art),border-color .45s var(--ease-art),box-shadow .45s var(--ease-art)}
-    .back-link,.channel-link,.featured-card,.social-card,.song-card,.social-link,.watch{transition:transform .4s var(--ease-art),color .35s var(--ease-art),border-color .4s var(--ease-art),box-shadow .4s var(--ease-art),background .4s var(--ease-art)}
-    .back-link:hover{transform:translateX(-4px)}
-    .channel-link:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(243,201,105,.18)}
-    .featured-card:hover,.social-card:hover,.song-card:hover{transform:translateY(-6px);border-color:rgba(105,216,232,.48);box-shadow:0 24px 55px rgba(0,0,0,.36)}
-    .social-link:hover,.watch:hover{color:var(--cyan);transform:translateX(-4px)}
-    .featured-badge{background:linear-gradient(135deg,var(--violet-electric),var(--coral))}
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261219">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S8SFPV1ZTJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S8SFPV1ZTJ');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://ahmedharb.com/songs.html",
+  "name": "أغاني وفيديوهات أحمد حرب على YouTube",
+  "about": {
+    "@id": "https://ahmedharb.com/#person"
+  }
+}
+</script>
+
 </head>
 <body>
-  <header class="site-header">
-    <div class="container navbar">
-      <a class="logo" href="/">AHMED HARB</a>
-      <a class="back-link" href="/">العودة إلى الموقع الرسمي ←</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></symbol>
+  <symbol id="ic-music" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  <symbol id="ic-whatsapp" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></symbol>
+  <symbol id="ic-spotify" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.79-.97a.62.62 0 1 1-.28-1.22c3.81-.87 7.08-.5 9.72 1.12.29.18.38.57.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33.37.22.48.7.26 1.07zm.11-2.83C14.68 8.95 9.36 8.78 6.28 9.71a.93.93 0 1 1-.54-1.79c3.54-1.07 9.41-.87 13.12 1.34a.93.93 0 0 1-.95 1.61z"/></symbol>
+  <symbol id="ic-apple" viewBox="0 0 24 24"><path d="M16.37 1.64c0 1.14-.42 2.21-1.12 3.01-.73.84-1.93 1.49-3.11 1.4-.15-1.11.39-2.28 1.1-3.04.75-.84 2.02-1.45 3.13-1.37zm3.47 14.84c-.39.9-.86 1.72-1.42 2.48-.75 1.03-1.36 1.74-1.84 2.13-.73.67-1.52 1.01-2.36 1.03-.6 0-1.33-.17-2.18-.52-.85-.35-1.63-.52-2.34-.52-.75 0-1.55.17-2.41.52-.86.35-1.55.53-2.08.55-.81.03-1.62-.32-2.42-1.06-.52-.45-1.16-1.19-1.93-2.22C.01 17.75-.55 16.43-.88 14.92c-.36-1.63-.54-3.21-.54-4.74 0-1.75.44-3.26 1.32-4.52.69-1 1.62-1.79 2.78-2.37 1.16-.58 2.42-.88 3.77-.9.74 0 1.71.23 2.91.68 1.2.45 1.97.68 2.31.68.25 0 1.11-.27 2.57-.8 1.38-.5 2.54-.7 3.49-.62 2.58.21 4.52 1.23 5.81 3.06-2.31 1.4-3.45 3.36-3.42 5.88.03 1.96.73 3.59 2.11 4.89.63.6 1.36 1.06 2.19 1.39-.18.51-.37 1-.58 1.47z" transform="translate(2.2 0) scale(.85)"/></symbol>
+  <symbol id="ic-youtube" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.58 12 3.58 12 3.58s-7.55 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.5 9.4.5 9.4.5s7.55 0 9.4-.5a3 3 0 0 0 2.1-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></symbol>
+  <symbol id="ic-soundcloud" viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.76c1.48 0 2.68-1.15 2.68-2.57 0-1.38-1.14-2.51-2.57-2.57a3.9 3.9 0 0 0-3.83-3.2c-.68 0-1.32.18-1.88.49A4.84 4.84 0 0 0 11.56 8.87zM9.5 9.7v7.3h1.2V9.3c-.43.1-.83.24-1.2.4zm-2.1 1.4V17h1.2v-6.4c-.42.14-.82.31-1.2.5zm-2.1 1.5V17h1.2v-4.9c-.43.14-.83.31-1.2.5zm-2.1 1.6V17h1.2v-3.2c-.42.11-.82.25-1.2.4zM1 15v2h1.2v-2.2c-.44.04-.85.1-1.2.2z"/></symbol>
+  <symbol id="ic-instagram" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></symbol>
+  <symbol id="ic-tiktok" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2-2.75V9.41a6.33 6.33 0 1 0 5.45 6.26V8.69a8.25 8.25 0 0 0 4.77 1.52V6.76c-.34 0-.68-.03-1-.07z"/></symbol>
+  <symbol id="ic-facebook" viewBox="0 0 24 24"><path d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.71-1.79 1.76v2.31h3.59l-.47 3.62h-3.12V24h6.12c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0z"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26L22.82 21.75h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></symbol>
+  <symbol id="ic-snapchat" viewBox="0 0 24 24"><path d="M12.2 2c3.1 0 5.4 2.2 5.4 5.5 0 .8-.1 1.8-.2 2.5.4.1.9.1 1.3-.1.4-.1.9.1 1 .5.2.5-.1 1-.6 1.2-.5.2-1.1.4-1.5.7.6 1.8 2 3.1 3.7 3.5.4.1.7.5.6.9-.1.5-.9.9-2.1 1.1-.1.4-.2.9-.4 1.2-.2.3-.6.3-1.1.2-.6-.1-1.3-.2-2 .1-.9.4-1.9 1.1-3.3 1.1h-.4c-1.4 0-2.4-.7-3.3-1.1-.7-.3-1.4-.2-2-.1-.5.1-.9.1-1.1-.2-.2-.3-.3-.8-.4-1.2-1.2-.2-2-.6-2.1-1.1-.1-.4.2-.8.6-.9 1.7-.4 3.1-1.7 3.7-3.5-.4-.3-1-.5-1.5-.7-.5-.2-.8-.7-.6-1.2.1-.4.6-.6 1-.5.4.2.9.2 1.3.1-.1-.7-.2-1.7-.2-2.5C6.8 4.2 9.1 2 12.2 2z"/></symbol>
+  <symbol id="ic-telegram" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></symbol>
+  <symbol id="ic-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.23 0z"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24"><path d="M3.9 12a5 5 0 0 1 5-5h4v2h-4a3 3 0 0 0 0 6h4v2h-4a5 5 0 0 1-5-5zm7-1h2.2v2H10.9v-2zm4.2-4h-4v2h4a3 3 0 0 1 0 6h-4v2h4a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="ic-id" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.2 14.5H7.2V9.8h1.6v6.7zM8 8.7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5.6 7.8h-2.9V9.8h2.9c2.2 0 3.6 1.4 3.6 3.35 0 1.95-1.4 3.35-3.6 3.35zm-.1-5.3h-1.2v3.9h1.2c1.25 0 2.05-.75 2.05-1.95S14.75 11.2 13.5 11.2z"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+</svg>
+<header class="site-header" id="siteHeader">
+  <div class="container navbar">
+    <a href="/" class="logo">AHMED HARB</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/about.html">من أنا</a></li>
+        <li><a href="/songs.html" class="active">أغاني YouTube</a></li>
+        <li><a href="/studio.html">الاستوديو</a></li>
+        <li><a href="/contact.html">تواصل</a></li>
+    </ul>
+    <div class="nav-actions">
+      
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#ic-menu"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="kicker">Ahmed Harb • YouTube Archive</div>
-        <h1>أغاني وفيديوهات أحمد حرب</h1>
-        <p class="intro">استمع إلى جميع الأغاني والمقاطع المنشورة على القناة الرسمية للفنان أحمد حرب، وشاهدها مباشرة من داخل الموقع.</p>
-        <a class="channel-link" href="https://www.youtube.com/@ahmedharbOfficialPage" target="_blank" rel="noopener noreferrer">▶ زيارة القناة الرسمية على YouTube</a>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-kicker">YOUTUBE &amp; MUSIC ARCHIVE</div>
+      <h1>أغاني وفيديوهات <span class="accent">أحمد حرب</span></h1>
+      <p>أرشيف الأعمال الرسمية والمقاطع الغنائية المصورة — اضغط على أي فيديو لتشغيله فورًا داخل الصفحة دون إبطاء جهازك.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="https://www.youtube.com/@ahmedharbOfficialPage" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-youtube"/></svg>القناة الرسمية على YouTube</a>
+        <a class="btn btn-outline" href="https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-spotify"/></svg>الاستماع على Spotify</a>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <section class="container">
+    <div class="social-embed-grid">
+      <article class="social-embed-card surface-card">
+        <div>
+          <span class="song-number">TIKTOK FEATURED</span>
+          <h3>مقطع بارز على TikTok</h3>
+          <p>شاهد أحدث المقاطع القصيرة والغنائية من الحساب الرسمي <code>@ahmedharb_official</code>.</p>
+        </div>
+        <div>
+          <a class="btn btn-outline" href="https://www.tiktok.com/@ahmedharb_official/video/7661134934639201556" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-tiktok"/></svg>مشاهدة المقطع على TikTok ↗</a>
+        </div>
+      </article>
+      <article class="social-embed-card surface-card">
+        <div>
+          <span class="song-number">INSTAGRAM REEL</span>
+          <h3>مقطع بارز على Instagram</h3>
+          <p>شاهد الريل الرسمي وتابع التحديثات اليومية على حساب <code>@official_ahmedharb</code>.</p>
+        </div>
+        <div>
+          <a class="btn btn-outline" href="https://www.instagram.com/reel/DL7AdXat3sc/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-instagram"/></svg>مشاهدة المقطع على Instagram ↗</a>
+        </div>
+      </article>
+    </div>
 
-    <section class="featured container" aria-labelledby="featured-title">
-      <div class="featured-heading">
-        <h2 id="featured-title">الأحدث والأكثر مشاهدة</h2>
-        <p>اختيارات بارزة من قناة أحمد حرب الرسمية على YouTube.</p>
-      </div>
-      <div class="featured-grid">
-        <a class="featured-card" href="#video-kSyJH1yUung" style="background-image:url('https://i.ytimg.com/vi/kSyJH1yUung/hqdefault.jpg')">
-          <div class="featured-content"><span class="featured-badge">الأحدث</span><h3>فلسطين بلادي - الموهبه أحمد حرب</h3><span>شاهد الفيديو داخل الأرشيف ↓</span></div>
-        </a>
-        <a class="featured-card" href="#video-L1zTNZkL8sc" style="background-image:url('https://i.ytimg.com/vi/L1zTNZkL8sc/hqdefault.jpg')">
-          <div class="featured-content"><span class="featured-badge">الأكثر مشاهدة</span><h3>احمد حرب قريبا في يوتيوب ترندات المشاهير</h3><span>شاهد الفيديو داخل الأرشيف ↓</span></div>
-        </a>
-      </div>
-    </section>
-
-    <section class="social-videos container" aria-labelledby="social-videos-title">
-      <div class="social-heading">
-        <h2 id="social-videos-title">اختيارات بارزة من TikTok وInstagram</h2>
-        <p>مقاطع مختارة من الحسابات الرسمية — اضغط على المقطع لمشاهدته على المنصة الأصلية.</p>
-      </div>
-      <div class="social-grid">
-        <article class="social-card">
-          <h3>أحدث اختيارات أحمد حرب على TikTok</h3>
-          <div class="embed-frame">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ahmedharb_official/video/7661134934639201556" data-video-id="7661134934639201556" style="max-width:605px;min-width:325px;"><section><a target="_blank" title="أحمد حرب | Ahmed Harb" href="https://www.tiktok.com/@ahmedharb_official?refer=embed">@ahmedharb_official</a></section></blockquote>
+    <div class="songs-grid">
+        <article class="song-card surface-card" id="video-r8-VdHKNnH4">
+          <button class="yt-facade" type="button" data-yt-id="r8-VdHKNnH4" data-yt-title="قالت حبيبي — الفيديو الرسمي (أحمد حرب)" aria-label="تشغيل قالت حبيبي — الفيديو الرسمي (أحمد حرب)">
+            <img src="https://i.ytimg.com/vi/r8-VdHKNnH4/maxresdefault.jpg" alt="قالت حبيبي — الفيديو الرسمي (أحمد حرب)" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">01 / FEATURED 2026</span>
+            <h3>قالت حبيبي — الفيديو الرسمي (أحمد حرب)</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=r8-VdHKNnH4" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
           </div>
-          <a class="social-link" href="https://www.tiktok.com/@ahmedharb_official/video/7661134934639201556" target="_blank" rel="noopener noreferrer">مشاهدة المقطع على TikTok ↗</a>
         </article>
-        <article class="social-card">
-          <h3>مقطع بارز من Instagram</h3>
-          <div class="embed-frame">
-            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DL7AdXat3sc/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0;max-width:540px;min-width:280px;width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DL7AdXat3sc/" target="_blank" rel="noopener noreferrer">مشاهدة هذا المنشور على Instagram</a></div></blockquote>
+        <article class="song-card surface-card" id="video-kSyJH1yUung">
+          <button class="yt-facade" type="button" data-yt-id="kSyJH1yUung" data-yt-title="فلسطين بلادي — الموهبة أحمد حرب" aria-label="تشغيل فلسطين بلادي — الموهبة أحمد حرب">
+            <img src="https://i.ytimg.com/vi/kSyJH1yUung/maxresdefault.jpg" alt="فلسطين بلادي — الموهبة أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">02 / OFFICIAL VIDEO</span>
+            <h3>فلسطين بلادي — الموهبة أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=kSyJH1yUung" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
           </div>
-          <a class="social-link" href="https://www.instagram.com/reel/DL7AdXat3sc/" target="_blank" rel="noopener noreferrer">مشاهدة المقطع على Instagram ↗</a>
         </article>
-      </div>
-    </section>
+        <article class="song-card surface-card" id="video-p2bmWBHEl_w">
+          <button class="yt-facade" type="button" data-yt-id="p2bmWBHEl_w" data-yt-title="رحمة للعالمين — بصوت أحمد حرب" aria-label="تشغيل رحمة للعالمين — بصوت أحمد حرب">
+            <img src="https://i.ytimg.com/vi/p2bmWBHEl_w/hqdefault.jpg" alt="رحمة للعالمين — بصوت أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">03 / VOCAL RELEASE</span>
+            <h3>رحمة للعالمين — بصوت أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=p2bmWBHEl_w" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-3OvEPA5L0Uc">
+          <button class="yt-facade" type="button" data-yt-id="3OvEPA5L0Uc" data-yt-title="الضمير العربي 2023 بصوت أحمد حرب" aria-label="تشغيل الضمير العربي 2023 بصوت أحمد حرب">
+            <img src="https://i.ytimg.com/vi/3OvEPA5L0Uc/maxresdefault.jpg" alt="الضمير العربي 2023 بصوت أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">04 / PERFORMANCE</span>
+            <h3>الضمير العربي 2023 بصوت أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=3OvEPA5L0Uc" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-8Rr4Lw6s3z8">
+          <button class="yt-facade" type="button" data-yt-id="8Rr4Lw6s3z8" data-yt-title="كل العرب نايمين — أحمد حرب" aria-label="تشغيل كل العرب نايمين — أحمد حرب">
+            <img src="https://i.ytimg.com/vi/8Rr4Lw6s3z8/hqdefault.jpg" alt="كل العرب نايمين — أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">05 / COVER</span>
+            <h3>كل العرب نايمين — أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=8Rr4Lw6s3z8" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-L1zTNZkL8sc">
+          <button class="yt-facade" type="button" data-yt-id="L1zTNZkL8sc" data-yt-title="أحمد حرب قريبًا في يوتيوب ترندات المشاهير" aria-label="تشغيل أحمد حرب قريبًا في يوتيوب ترندات المشاهير">
+            <img src="https://i.ytimg.com/vi/L1zTNZkL8sc/hqdefault.jpg" alt="أحمد حرب قريبًا في يوتيوب ترندات المشاهير" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">06 / ANNOUNCEMENT</span>
+            <h3>أحمد حرب قريبًا في يوتيوب ترندات المشاهير</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=L1zTNZkL8sc" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-r4_P5D1UoCE">
+          <button class="yt-facade" type="button" data-yt-id="r4_P5D1UoCE" data-yt-title="جورج وسوف (لسه الدنيا بخير) بصوت أحمد حرب" aria-label="تشغيل جورج وسوف (لسه الدنيا بخير) بصوت أحمد حرب">
+            <img src="https://i.ytimg.com/vi/r4_P5D1UoCE/hqdefault.jpg" alt="جورج وسوف (لسه الدنيا بخير) بصوت أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">07 / COVER</span>
+            <h3>جورج وسوف (لسه الدنيا بخير) بصوت أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=r4_P5D1UoCE" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-6v1-a98Vb7g">
+          <button class="yt-facade" type="button" data-yt-id="6v1-a98Vb7g" data-yt-title="مستشفى الوفاء #نحنا_ولادكم — أحمد حرب" aria-label="تشغيل مستشفى الوفاء #نحنا_ولادكم — أحمد حرب">
+            <img src="https://i.ytimg.com/vi/6v1-a98Vb7g/hqdefault.jpg" alt="مستشفى الوفاء #نحنا_ولادكم — أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">08 / PERFORMANCE</span>
+            <h3>مستشفى الوفاء #نحنا_ولادكم — أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=6v1-a98Vb7g" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-wAIbIXZGm_M">
+          <button class="yt-facade" type="button" data-yt-id="wAIbIXZGm_M" data-yt-title="مستشفى الوفاء ولادكم — أحمد حرب" aria-label="تشغيل مستشفى الوفاء ولادكم — أحمد حرب">
+            <img src="https://i.ytimg.com/vi/wAIbIXZGm_M/hqdefault.jpg" alt="مستشفى الوفاء ولادكم — أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">09 / PERFORMANCE</span>
+            <h3>مستشفى الوفاء ولادكم — أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=wAIbIXZGm_M" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-X9QpXJwhP2Q">
+          <button class="yt-facade" type="button" data-yt-id="X9QpXJwhP2Q" data-yt-title="مستشفى الوفاء — ولادكم أحمد حرب" aria-label="تشغيل مستشفى الوفاء — ولادكم أحمد حرب">
+            <img src="https://i.ytimg.com/vi/X9QpXJwhP2Q/hqdefault.jpg" alt="مستشفى الوفاء — ولادكم أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">10 / PERFORMANCE</span>
+            <h3>مستشفى الوفاء — ولادكم أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=X9QpXJwhP2Q" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-UzsGcPs8s4Q">
+          <button class="yt-facade" type="button" data-yt-id="UzsGcPs8s4Q" data-yt-title="مستشفى الوفاء للمسنين — ولادكم أحمد حرب" aria-label="تشغيل مستشفى الوفاء للمسنين — ولادكم أحمد حرب">
+            <img src="https://i.ytimg.com/vi/UzsGcPs8s4Q/hqdefault.jpg" alt="مستشفى الوفاء للمسنين — ولادكم أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">11 / PERFORMANCE</span>
+            <h3>مستشفى الوفاء للمسنين — ولادكم أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=UzsGcPs8s4Q" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+        <article class="song-card surface-card" id="video-5gCbRZForcI">
+          <button class="yt-facade" type="button" data-yt-id="5gCbRZForcI" data-yt-title="مستشفى الوفاء للمسنين #نحنا_ولادكم — أحمد حرب" aria-label="تشغيل مستشفى الوفاء للمسنين #نحنا_ولادكم — أحمد حرب">
+            <img src="https://i.ytimg.com/vi/5gCbRZForcI/hqdefault.jpg" alt="مستشفى الوفاء للمسنين #نحنا_ولادكم — أحمد حرب" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="yt-play-btn" aria-hidden="true"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span>
+          </button>
+          <div class="song-card-body">
+            <span class="song-number">12 / PERFORMANCE</span>
+            <h3>مستشفى الوفاء للمسنين #نحنا_ولادكم — أحمد حرب</h3>
+            <a class="text-link" href="https://www.youtube.com/watch?v=5gCbRZForcI" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>
+          </div>
+        </article>
+    </div>
+  </section>
+</main>
 
-    <section class="container" aria-label="أغاني وفيديوهات القناة">
-      <div class="songs-grid">
-        <article class="song-card" id="video-kSyJH1yUung">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kSyJH1yUung" title="فلسطين بلادي - الموهبه أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">01 / OFFICIAL VIDEO</span><h2>فلسطين بلادي - الموهبه أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=kSyJH1yUung" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3OvEPA5L0Uc" title="الضمير العربي 2023 بصوت الموهبه احمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">02 / PERFORMANCE</span><h2>الضمير العربي 2023 بصوت الموهبه احمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=3OvEPA5L0Uc" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8Rr4Lw6s3z8" title="كل العرب نايمين - الموهبه احمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">03 / COVER</span><h2>كل العرب نايمين / الموهبه احمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=8Rr4Lw6s3z8" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card" id="video-L1zTNZkL8sc">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/L1zTNZkL8sc" title="احمد حرب قريبا في يوتيوب ترندات المشاهير" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">04 / ANNOUNCEMENT</span><h2>احمد حرب قريبا في يوتيوب ترندات المشاهير</h2><a class="watch" href="https://www.youtube.com/watch?v=L1zTNZkL8sc" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/r4_P5D1UoCE" title="جورج وسوف - لسه الدنيا بخير بصوت أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">05 / COVER</span><h2>جورج وسوف (لسه الدنيا بخير) أجمل مقطع بصوت أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=r4_P5D1UoCE" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6v1-a98Vb7g" title="مستشفى الوفاء - نحنا ولادكم - أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">06 / PERFORMANCE</span><h2>مستشفى الوفاء #نحنا_ولادكم - أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=6v1-a98Vb7g" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/wAIbIXZGm_M" title="مستشفى الوفاء ولادكم أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">07 / PERFORMANCE</span><h2>مستشفى الوفاء ولادكم أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=wAIbIXZGm_M" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/X9QpXJwhP2Q" title="مستشفى الوفاء - ولادكم أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">08 / PERFORMANCE</span><h2>مستشفى الوفاء - ولادكم أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=X9QpXJwhP2Q" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/UzsGcPs8s4Q" title="مستشفى الوفاء للمسنين - ولادكم أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">09 / PERFORMANCE</span><h2>مستشفى الوفاء للمسنين - ولادكم أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=UzsGcPs8s4Q" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-        <article class="song-card">
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/5gCbRZForcI" title="مستشفى الوفاء للمسنين - نحنا ولادكم أحمد حرب" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="song-info"><span class="song-number">10 / PERFORMANCE</span><h2>مستشفى الوفاء للمسنين #نحنا_ولادكم أحمد حرب</h2><a class="watch" href="https://www.youtube.com/watch?v=5gCbRZForcI" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a></div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer><div class="container">© 2026 Ahmed Harb — <a href="/">الموقع الرسمي</a></div></footer>
-  <script async src="https://www.tiktok.com/embed.js"></script>
-  <script async src="https://www.instagram.com/embed.js"></script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-logo">AHMED HARB</div>
+    <p data-i18n="footerText">الموقع الرسمي للفنان أحمد حرب — إسطنبول، تركيا</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/official_ahmedharb" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#ic-instagram"/></svg></a>
+      <a href="https://www.youtube.com/@ahmedharbOfficialPage" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#ic-youtube"/></svg></a>
+      <a href="https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg class="icon" aria-hidden="true"><use href="#ic-spotify"/></svg></a>
+      <a href="https://www.tiktok.com/@ahmedharb_official" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#ic-tiktok"/></svg></a>
+    </div>
+    <nav class="footer-nav" aria-label="روابط سريعة">
+      <a href="/" data-i18n="navHome">الرئيسية</a>
+      <a href="/about.html" data-i18n="navAbout">من أنا</a>
+      <a href="/songs.html" data-i18n="navSongs">أغاني YouTube</a>
+      <a href="/studio.html">الاستوديو</a>
+      <a href="/contact.html" data-i18n="navContact">تواصل</a>
+      <a href="/privacy.html">سياسة الخصوصية</a>
+    </nav>
+    <p>© <span id="currentYear">2026</span> Ahmed Harb &amp; Turkey Life. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script src="/site.js?v=20261219" defer></script>
 </body>
 </html>
