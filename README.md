@@ -20,7 +20,7 @@
 - **Instagram:** [@official_ahmedharb](https://www.instagram.com/official_ahmedharb)
 - **TikTok:** [@ahmedharb_official](https://www.tiktok.com/@ahmedharb_official)
 - **Facebook:** [Ahmed Harb Official Page](https://www.facebook.com/ahmedharbOfficialPage)
-- **X (Twitter):** [@ahmedofficial_t](https://x.com/ahmedofficial_t)
+- **X (Twitter):** [@ahmedharb_ps](https://x.com/ahmedharb_ps)
 - **Snapchat:** [@harbofficial](https://www.snapchat.com/add/harbofficial)
 - **Telegram:** [@ahmedharbofficial](https://t.me/ahmedharbofficial)
 - **LinkedIn:** [Ahmed Harb](https://www.linkedin.com/in/ahmedharbofficial)
