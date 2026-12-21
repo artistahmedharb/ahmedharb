@@ -815,6 +815,111 @@ html[dir="ltr"] .hero-bg::after {
   border-color: rgba(255, 255, 255, 0.7);
 }
 
+.music-platform-card {
+  position: relative;
+  min-height: 86px;
+  overflow: hidden;
+  padding: 14px 18px;
+  border-width: 1px;
+}
+
+.music-platform-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -24px -44px auto;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.music-platform-card .icon-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  font-size: 23px;
+  z-index: 1;
+}
+
+.music-platform-card > div {
+  position: relative;
+  z-index: 1;
+}
+
+.music-platform-card strong {
+  font-size: 18px;
+}
+
+.spotify-card {
+  background: linear-gradient(135deg, rgba(30, 215, 96, 0.22), rgba(16, 20, 38, 0.88));
+  border-color: rgba(30, 215, 96, 0.58);
+}
+
+.spotify-card .icon-badge {
+  background: linear-gradient(145deg, #1ed760, #0d9f48);
+  border-color: rgba(196, 255, 216, 0.58);
+  color: #06150c;
+}
+
+.spotify-card::after { background: #1ed760; }
+
+.apple-card {
+  background: linear-gradient(135deg, rgba(255, 88, 114, 0.2), rgba(16, 20, 38, 0.88));
+  border-color: rgba(255, 126, 146, 0.55);
+}
+
+.apple-card .icon-badge {
+  background: linear-gradient(145deg, #ff6b81, #db3154);
+  border-color: rgba(255, 220, 226, 0.58);
+  color: #fff;
+}
+
+.apple-card::after { background: #ff5d78; }
+
+.youtube-card {
+  background: linear-gradient(135deg, rgba(255, 0, 0, 0.2), rgba(16, 20, 38, 0.88));
+  border-color: rgba(255, 80, 80, 0.58);
+}
+
+.youtube-card .icon-badge {
+  background: linear-gradient(145deg, #ff3b3b, #c90000);
+  border-color: rgba(255, 210, 210, 0.58);
+  color: #fff;
+}
+
+.youtube-card::after { background: #ff0000; }
+
+.soundcloud-card,
+.soundcloud-epk-card {
+  background: linear-gradient(135deg, rgba(255, 111, 0, 0.2), rgba(16, 20, 38, 0.88));
+  border-color: rgba(255, 146, 65, 0.58);
+}
+
+.soundcloud-card .icon-badge,
+.soundcloud-epk-card .icon-badge {
+  background: linear-gradient(145deg, #ff9a3d, #e85b00);
+  border-color: rgba(255, 230, 204, 0.58);
+  color: #291100;
+}
+
+.soundcloud-card::after,
+.soundcloud-epk-card::after { background: #ff7700; }
+
+.soundcloud-epk-card {
+  opacity: 0.9;
+}
+
+.anghami-card .icon-badge {
+  width: 62px;
+  height: 62px;
+  font-size: 34px;
+}
+
+.anghami-card strong {
+  font-size: 19px;
+}
+
 .link-card strong {
   display: block;
   font-size: 15px;
@@ -1306,7 +1411,15 @@ html[dir="ltr"] .link-card small {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
   }
+}
+
+.music-platform-card strong {
+  font-size: 18px;
+}
+
+.anghami-card strong {
+  font-size: 19px;
 }
