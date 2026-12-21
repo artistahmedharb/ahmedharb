@@ -11,6 +11,7 @@
 
 - **Spotify:** [Ahmed Harb](https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ)
 - **Apple Music:** [Ahmed Harb](https://music.apple.com/tr/artist/ahmed-harb/1768548127)
+- **Anghami:** [Ahmed Harb](https://play.anghami.com/artist/22051563)
 - **YouTube:** [@ahmedharbOfficialPage](https://www.youtube.com/@ahmedharbOfficialPage)
 - **SoundCloud:** [Official Profile](https://soundcloud.com/ahmed-harb-33336261)
 
