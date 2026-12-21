@@ -22,7 +22,7 @@
 - **X (Twitter):** [@ahmedofficial_t](https://x.com/ahmedofficial_t)
 - **Snapchat:** [@harbofficial](https://www.snapchat.com/add/harbofficial)
 - **Telegram:** [@ahmedharbofficial](https://t.me/ahmedharbofficial)
-- **LinkedIn:** [Ahmed Harb](https://www.linkedin.com/in/ahmed-h-563251114)
+- **LinkedIn:** [Ahmed Harb](https://www.linkedin.com/in/ahmedharbofficial)
 
 ## للتواصل والأعمال | Contact & Bookings
 
