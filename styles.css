@@ -773,6 +773,48 @@ html[dir="ltr"] .hero-bg::after {
   background: rgba(105, 216, 232, 0.1);
 }
 
+.anghami-card {
+  grid-column: span 2;
+  min-height: 86px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 95, 109, 0.3), transparent 38%),
+    linear-gradient(135deg, rgba(255, 80, 104, 0.22), rgba(232, 31, 76, 0.08) 52%, rgba(31, 37, 67, 0.88));
+  border-color: rgba(255, 103, 123, 0.62);
+  box-shadow: 0 12px 32px rgba(232, 31, 76, 0.16);
+}
+
+.anghami-card .icon-badge {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ff6078, #e31f4d);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #fff;
+  font-size: 34px;
+  line-height: 1;
+  box-shadow: 0 8px 22px rgba(227, 31, 77, 0.35);
+}
+
+.anghami-card strong {
+  font-size: 19px;
+}
+
+.anghami-card small {
+  color: rgba(255, 226, 231, 0.86);
+  font-size: 13px;
+}
+
+.anghami-card:hover {
+  border-color: rgba(255, 174, 185, 0.95);
+  box-shadow: 0 18px 44px rgba(232, 31, 76, 0.28);
+}
+
+.anghami-card:hover .icon-badge {
+  color: #fff;
+  background: linear-gradient(145deg, #ff7890, #ee2858);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
 .link-card strong {
   display: block;
   font-size: 15px;
