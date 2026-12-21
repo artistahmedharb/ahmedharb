@@ -1284,6 +1284,10 @@ html[dir="ltr"] .link-card small {
     grid-template-columns: 1fr;
   }
 
+  .anghami-card {
+    grid-column: span 1;
+  }
+
   .featured-song,
   .tourism-banner,
   .prose-card,
