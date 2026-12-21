@@ -12,7 +12,7 @@
 - **Spotify:** [Ahmed Harb](https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ)
 - **Apple Music:** [Ahmed Harb](https://music.apple.com/tr/artist/ahmed-harb/1768548127)
 - **YouTube:** [@ahmedharbOfficialPage](https://www.youtube.com/@ahmedharbOfficialPage)
-- **SoundCloud:** [Official Profile](https://on.soundcloud.com/4nYY7qWKc7QW2Ablom)
+- **SoundCloud:** [Official Profile](https://soundcloud.com/ahmed-harb-33336261)
 
 ## حسابات التواصل الرسمية | Official Social Media
 
