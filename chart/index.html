@@ -1,0 +1,1652 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة الخريطة الفلكية والأبراج | أحمد حرب</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(99, 102, 241, 0.22), transparent 45%),
+        radial-gradient(ellipse at 80% 0%, rgba(245, 158, 11, 0.14), transparent 40%),
+        radial-gradient(ellipse at 50% 100%, rgba(56, 189, 248, 0.12), transparent 50%),
+        #070b18;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(30, 41, 59, 0.78));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+    .input-field {
+      width: 100%;
+      background: rgba(9, 14, 28, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      font-weight: 700;
+      border-radius: 0.85rem;
+      padding: 0.8rem 1.4rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.26);
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.36);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-ghost:hover {
+      background: rgba(51, 65, 85, 0.8);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover {
+      color: #f8fafc;
+      background: rgba(51, 65, 85, 0.45);
+    }
+    .tab-btn.active {
+      color: #0f172a;
+      background: #fbbf24;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.28);
+    }
+    .planet-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .planet-row:hover {
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .planet-row.selected {
+      background: rgba(251, 191, 36, 0.14);
+    }
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 24%, #ffffff, transparent),
+        radial-gradient(1px 1px at 28% 68%, #fde68a, transparent),
+        radial-gradient(1.5px 1.5px at 45% 15%, #e2e8f0, transparent),
+        radial-gradient(1px 1px at 62% 82%, #bae6fd, transparent),
+        radial-gradient(1.5px 1.5px at 78% 36%, #fef3c7, transparent),
+        radial-gradient(1px 1px at 88% 72%, #ffffff, transparent),
+        radial-gradient(1px 1px at 18% 88%, #cbd5e1, transparent),
+        radial-gradient(1.2px 1.2px at 92% 18%, #fde68a, transparent),
+        radial-gradient(1px 1px at 54% 48%, #ffffff, transparent),
+        radial-gradient(1.2px 1.2px at 36% 42%, #bae6fd, transparent);
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #0f172a;
+      border: 1px solid #fbbf24;
+      color: #f8fafc;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .brand-bar {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.28);
+    }
+    .avatar-ring {
+      background: linear-gradient(135deg, #fbbf24, #d97706, #6366f1);
+      padding: 2.5px;
+      border-radius: 9999px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.24);
+      flex-shrink: 0;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, #1e293b, #090e1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fde68a;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      overflow: hidden;
+    }
+    .back-home-btn {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      border-radius: 9999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .back-home-btn:hover {
+      background: #fbbf24;
+      color: #0f172a;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.25);
+    }
+    .zodiac-chip {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 0.9rem;
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .zodiac-chip:hover {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(251, 191, 36, 0.45);
+      transform: translateY(-1px);
+    }
+    .zodiac-chip.active {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(30, 41, 59, 0.92));
+      border-color: rgba(251, 191, 36, 0.75);
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.16);
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      .no-print, .stars-bg {
+        display: none !important;
+      }
+      .glass, .glass-gold {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        color: #111 !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative overflow-x-hidden">
+  <div class="stars-bg"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Branded Top Navigation -->
+    <nav class="brand-bar rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 mb-6 flex items-center justify-between gap-3 no-print">
+      <a href="https://ahmedharb.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 no-underline group min-w-0">
+        <!-- OWNER_PHOTO_SLOT -->
+        <div class="avatar-ring w-12 h-12 sm:w-14 sm:h-14">
+          <div class="avatar-inner">
+            <img src="data:image/jpeg;base64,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" alt="أحمد حرب" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-bold text-white group-hover:text-amber-300 transition-colors truncate">أحمد حرب</div>
+          <div class="text-[11px] sm:text-xs text-amber-300/85 truncate" dir="ltr">AhmedHarb.com</div>
+        </div>
+      </a>
+      <a href="https://ahmedharb.com" target="_blank" rel="noopener noreferrer" class="back-home-btn inline-flex items-center gap-1.5">
+        <span>العودة إلى الرئيسية</span>
+        <span aria-hidden="true">←</span>
+      </a>
+    </nav>
+
+    <!-- Header -->
+    <header class="text-center mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-300/25 text-amber-300 text-xs sm:text-sm font-medium mb-3">
+        <span>✦</span>
+        <span>منصة أحمد حرب الفلكية</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2.5">
+        اكتشف برجك وخريطتك الفلكية
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        أدخل تاريخ ميلادك ووقته ومدينة الولادة لتحصل فوراً على برجك الشمسي، والطالع، والقمر، وتوزيع الكواكب، مع صفات شخصيتك ورسم الخريطة الفلكية.
+      </p>
+    </header>
+
+    <!-- 12 Zodiac Signs Quick Guide -->
+    <section class="glass rounded-2xl p-4 sm:p-5 mb-6 no-print" aria-label="دليل الأبراج الاثني عشر">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="text-amber-400">✧</span>
+            <span>دليل الأبراج الـ 12: أهم المميزات والعيوب</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">اضغط على أي برج لعرض نبذة سريعة عن صفاته، أو اعرض جميع الأبراج معاً.</p>
+        </div>
+        <button type="button" id="toggleAllSignsBtn" class="btn-ghost text-xs px-3 py-1.5 self-start sm:self-auto">
+          عرض الكل معاً
+        </button>
+      </div>
+
+      <!-- 12 Chips Grid -->
+      <div id="zodiacChipsBar" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2"></div>
+
+      <!-- Selected Sign Preview Card -->
+      <div id="selectedSignCard" class="mt-3.5 rounded-xl bg-slate-900/78 border border-slate-700/70 p-4 transition-all"></div>
+
+      <!-- All 12 Signs Expanded Grid (hidden by default) -->
+      <div id="allSignsGrid" class="hidden mt-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Zodiac Compatibility Section -->
+    <section class="glass rounded-2xl p-4 sm:p-5 mb-6 no-print" aria-label="حاسبة التوافق بين الأبراج">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="text-amber-400">♡</span>
+            <span>التوافق بين كل برجين</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">اختر أي برجين للاطلاع فوراً على نسبة التوافق في الحب، والتواصل، والشراكة العملية.</p>
+        </div>
+        <button type="button" id="swapCompatBtn" class="btn-ghost text-xs px-3 py-1.5 self-start sm:self-auto">
+          ⇄ تبديل البرجين
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end mb-4">
+        <div class="sm:col-span-5">
+          <label for="compatSignA" class="block text-xs text-slate-300 mb-1.5">البرج الأول</label>
+          <select id="compatSignA" class="input-field py-2.5 text-sm"></select>
+        </div>
+        <div class="sm:col-span-2 flex justify-center pb-1">
+          <div id="compatScoreBadge" class="w-16 h-16 rounded-full bg-amber-400/15 border-2 border-amber-400/60 flex flex-col items-center justify-center shadow-lg">
+            <span id="compatOverallPct" class="text-lg font-bold text-amber-300 leading-none">85%</span>
+            <span class="text-[10px] text-amber-200/80 mt-0.5">توافق</span>
+          </div>
+        </div>
+        <div class="sm:col-span-5">
+          <label for="compatSignB" class="block text-xs text-slate-300 mb-1.5">البرج الثاني</label>
+          <select id="compatSignB" class="input-field py-2.5 text-sm"></select>
+        </div>
+      </div>
+
+      <div id="compatResultBox" class="rounded-xl bg-slate-900/78 border border-slate-700/70 p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="compatPairTitle" class="text-sm sm:text-base font-bold text-white"></div>
+          <span id="compatRelationBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-300/30 text-amber-200 font-medium"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-slate-300">التوافق العاطفي</span>
+              <span id="compatLovePct" class="font-bold text-rose-300"></span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="compatLoveBar" class="h-full rounded-full bg-gradient-to-l from-rose-400 to-amber-300 transition-all duration-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-slate-300">التفاهم والتواصل</span>
+              <span id="compatCommPct" class="font-bold text-sky-300"></span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="compatCommBar" class="h-full rounded-full bg-gradient-to-l from-sky-400 to-cyan-300 transition-all duration-500"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-slate-300">التناغم العملي</span>
+              <span id="compatWorkPct" class="font-bold text-emerald-300"></span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="compatWorkBar" class="h-full rounded-full bg-gradient-to-l from-emerald-400 to-teal-300 transition-all duration-500"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+          <div class="rounded-lg bg-emerald-500/10 border border-emerald-400/20 p-3">
+            <div class="text-xs font-bold text-emerald-300 mb-1">نقطة القوة في العلاقة</div>
+            <p id="compatProsText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="rounded-lg bg-rose-500/10 border border-rose-400/20 p-3">
+            <div class="text-xs font-bold text-rose-300 mb-1">ما يحتاج إلى وعي وتوازن</div>
+            <p id="compatTipText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Form Column -->
+      <section class="lg:col-span-4 glass rounded-2xl p-5 sm:p-6 no-print">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <span class="text-amber-400">☾</span>
+            <span>بيانات الولادة</span>
+          </h2>
+          <button type="button" id="sampleBtn" class="text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4 cursor-pointer bg-transparent border-0 p-0">
+            تعبئة مثال
+          </button>
+        </div>
+
+        <form id="chartForm" class="space-y-4">
+          <div>
+            <label for="userName" class="block text-sm text-slate-300 mb-1.5">الاسم (اختياري)</label>
+            <input type="text" id="userName" class="input-field" placeholder="مثال: سارة أو أحمد" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+            <div>
+              <label for="birthDate" class="block text-sm text-slate-300 mb-1.5">تاريخ الميلاد</label>
+              <input type="date" id="birthDate" class="input-field" required />
+            </div>
+
+            <div>
+              <label for="birthTime" class="block text-sm text-slate-300 mb-1.5">
+                وقت الميلاد
+                <span class="text-xs text-slate-400">(ضروري لدقة الطالع)</span>
+              </label>
+              <input type="time" id="birthTime" class="input-field" value="12:00" />
+              <label class="inline-flex items-center gap-2 mt-2 text-xs text-slate-300 cursor-pointer select-none">
+                <input type="checkbox" id="unknownTime" class="accent-amber-400 w-3.5 h-3.5" />
+                <span>لا أعرف وقت الولادة بالضبط</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="citySelect" class="block text-sm text-slate-300 mb-1.5">مدينة الولادة</label>
+            <select id="citySelect" class="input-field">
+              <option value="24.4539,54.3773,4,أبوظبي">أبوظبي — الإمارات (UTC+4)</option>
+              <option value="25.2048,55.2708,4,دبي">دبي — الإمارات (UTC+4)</option>
+              <option value="24.7136,46.6753,3,الرياض">الرياض — السعودية (UTC+3)</option>
+              <option value="21.4858,39.1925,3,جدة">جدة — السعودية (UTC+3)</option>
+              <option value="25.2854,51.5310,3,الدوحة">الدوحة — قطر (UTC+3)</option>
+              <option value="29.3759,47.9774,3,الكويت">مدينة الكويت — الكويت (UTC+3)</option>
+              <option value="26.2285,50.5860,3,المنامة">المنامة — البحرين (UTC+3)</option>
+              <option value="23.5880,58.3829,4,مسقط">مسقط — عُمان (UTC+4)</option>
+              <option value="31.9454,35.9284,3,عمّان">عمّان — الأردن (UTC+3)</option>
+              <option value="33.8938,35.5018,2,بيروت">بيروت — لبنان (UTC+2)</option>
+              <option value="33.5138,36.2765,3,دمشق">دمشق — سوريا (UTC+3)</option>
+              <option value="33.3152,44.3661,3,بغداد">بغداد — العراق (UTC+3)</option>
+              <option value="30.0444,31.2357,2,القاهرة">القاهرة — مصر (UTC+2)</option>
+              <option value="31.2001,29.9187,2,الإسكندرية">الإسكندرية — مصر (UTC+2)</option>
+              <option value="36.8065,10.1815,1,تونس">تونس — تونس (UTC+1)</option>
+              <option value="36.7538,3.0588,1,الجزائر">الجزائر — الجزائر (UTC+1)</option>
+              <option value="33.5731,-7.5898,1,الدار البيضاء">الدار البيضاء — المغرب (UTC+1)</option>
+              <option value="15.5007,32.5599,2,الخرطوم">الخرطوم — السودان (UTC+2)</option>
+              <option value="15.3694,44.1910,3,صنعاء">صنعاء — اليمن (UTC+3)</option>
+              <option value="41.0082,28.9784,3,إسطنبول">إسطنبول — تركيا (UTC+3)</option>
+              <option value="39.9334,32.8597,3,أنقرة">أنقرة — تركيا (UTC+3)</option>
+              <option value="51.5072,-0.1276,0,لندن">لندن — المملكة المتحدة (UTC+0)</option>
+              <option value="48.8566,2.3522,1,باريس">باريس — فرنسا (UTC+1)</option>
+              <option value="52.5200,13.4050,1,برلين">برلين — ألمانيا (UTC+1)</option>
+              <option value="40.7128,-74.0060,-5,نيويورك">نيويورك — الولايات المتحدة (UTC-5)</option>
+              <option value="43.6532,-79.3832,-5,تورونتو">تورونتو — كندا (UTC-5)</option>
+              <option value="3.1390,101.6869,8,كوالالمبور">كوالالمبور — ماليزيا (UTC+8)</option>
+              <option value="custom">مدينة أخرى (إدخال الإحداثيات يدوياً)</option>
+            </select>
+          </div>
+
+          <div id="customCoords" class="hidden grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <label for="customLat" class="block text-xs text-slate-400 mb-1">خط العرض</label>
+              <input type="number" step="0.01" id="customLat" class="input-field text-xs py-2 px-2" value="24.45" />
+            </div>
+            <div>
+              <label for="customLon" class="block text-xs text-slate-400 mb-1">خط الطول</label>
+              <input type="number" step="0.01" id="customLon" class="input-field text-xs py-2 px-2" value="54.38" />
+            </div>
+            <div>
+              <label for="customTz" class="block text-xs text-slate-400 mb-1">UTC (±)</label>
+              <input type="number" step="0.5" id="customTz" class="input-field text-xs py-2 px-2" value="4" />
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-col gap-2.5">
+            <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2 text-base">
+              <span>✧</span>
+              <span>احسب خريطتي الفلكية</span>
+            </button>
+            <p class="text-[11px] text-slate-400 leading-relaxed text-center">
+              تُحسب المواقع الفلكية مباشرة داخل المتصفح بمعادلات فلكية تقريبية دقيقة للاستخدام الشخصي والمعرفي.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results Column -->
+      <main class="lg:col-span-8 space-y-5">
+        <!-- Empty / Welcome State -->
+        <div id="emptyState" class="glass rounded-2xl p-6 sm:p-8 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-3xl text-amber-300">
+            ☉
+          </div>
+          <h2 class="text-xl font-bold text-white mb-2">جاهز لقراءة خريطتك الفلكية</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-5 leading-relaxed">
+            أدخل بيانات ميلادك في النموذج الجانبي واضغط على «احسب خريطتي الفلكية» لعرض برجك الشمسي والطالع والقمر، ومخطط الدائرة الفلكية، وتفاصيل صفاتك الشخصية.
+          </p>
+          <button type="button" id="emptySampleBtn" class="btn-ghost inline-flex items-center gap-2">
+            <span>✦</span>
+            <span>شاهد نموذجاً فورياً</span>
+          </button>
+        </div>
+
+        <!-- Results Container -->
+        <div id="resultsContainer" class="hidden space-y-5">
+          <!-- Summary Banner -->
+          <div class="glass-gold rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 id="resultHeading" class="text-xl sm:text-2xl font-bold text-white">خريطتك الفلكية</h2>
+                <p id="resultMeta" class="text-xs sm:text-sm text-amber-200/85 mt-1"></p>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <button type="button" id="copyBtn" class="btn-ghost text-xs sm:text-sm">نسخ الملخص</button>
+                <button type="button" id="printBtn" class="btn-ghost text-xs sm:text-sm">طباعة</button>
+              </div>
+            </div>
+
+            <!-- Big Three Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-xl bg-slate-900/75 border border-slate-700/70 p-4">
+                <div class="text-xs text-slate-400 mb-1">البرج الشمسي (الجوهر)</div>
+                <div class="flex items-center justify-between">
+                  <span id="sunSignName" class="text-xl font-bold text-amber-300"></span>
+                  <span id="sunSignGlyph" class="text-2xl text-amber-300"></span>
+                </div>
+                <div id="sunSignDeg" class="text-xs text-slate-300 mt-1"></div>
+              </div>
+
+              <div class="rounded-xl bg-slate-900/75 border border-slate-700/70 p-4">
+                <div class="text-xs text-slate-400 mb-1">الطالع (الحضور والانطباع)</div>
+                <div class="flex items-center justify-between">
+                  <span id="ascSignName" class="text-xl font-bold text-sky-300"></span>
+                  <span id="ascSignGlyph" class="text-2xl text-sky-300"></span>
+                </div>
+                <div id="ascSignDeg" class="text-xs text-slate-300 mt-1"></div>
+              </div>
+
+              <div class="rounded-xl bg-slate-900/75 border border-slate-700/70 p-4">
+                <div class="text-xs text-slate-400 mb-1">البرج القمري (المشاعر)</div>
+                <div class="flex items-center justify-between">
+                  <span id="moonSignName" class="text-xl font-bold text-indigo-300"></span>
+                  <span id="moonSignGlyph" class="text-2xl text-indigo-300"></span>
+                </div>
+                <div id="moonSignDeg" class="text-xs text-slate-300 mt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 no-print" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="overview">الصفات والتحليل</button>
+            <button type="button" class="tab-btn" data-tab="wheel">رسم الخريطة</button>
+            <button type="button" class="tab-btn" data-tab="planets">الكواكب والبيوت</button>
+            <button type="button" class="tab-btn" data-tab="elements">توازن العناصر</button>
+          </div>
+
+          <!-- Tab: Overview & Traits -->
+          <section id="tab-overview" class="tab-panel glass rounded-2xl p-5 sm:p-6 space-y-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 id="traitTitle" class="text-lg sm:text-xl font-bold text-white"></h3>
+                <span id="traitElementBadge" class="text-xs px-2.5 py-0.5 rounded-full font-medium"></span>
+                <span id="traitRulerBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200"></span>
+              </div>
+              <p id="traitSummary" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl bg-emerald-500/10 border border-emerald-400/20 p-4">
+                <h4 class="font-bold text-emerald-300 text-sm mb-2">نقاط القوة الأساسية</h4>
+                <ul id="strengthsList" class="space-y-1.5 text-sm text-slate-200 list-disc list-inside"></ul>
+              </div>
+              <div class="rounded-xl bg-rose-500/10 border border-rose-400/20 p-4">
+                <h4 class="font-bold text-rose-300 text-sm mb-2">التحديات التي يُنصح بالانتباه لها</h4>
+                <ul id="challengesList" class="space-y-1.5 text-sm text-slate-200 list-disc list-inside"></ul>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div class="rounded-xl bg-slate-900/70 border border-slate-700/70 p-4">
+                <h4 class="font-bold text-amber-300 text-sm mb-1.5">الحب والعلاقات</h4>
+                <p id="loveText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-700/70 p-4">
+                <h4 class="font-bold text-sky-300 text-sm mb-1.5">العمل والطموح</h4>
+                <p id="careerText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-700/70 p-4">
+                <h4 class="font-bold text-indigo-300 text-sm mb-1.5">أسلوب المشاعر (القمر)</h4>
+                <p id="moonText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab: Natal Wheel SVG -->
+          <section id="tab-wheel" class="tab-panel hidden glass rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-white">الدائرة الفلكية (نظام البيوت الكاملة)</h3>
+                <p class="text-xs text-slate-400">يمثّل الخط الذهبي الأيسر نقطة الطالع (AC)، وتظهر رموز الكواكب عند درجاتها الفلكية.</p>
+              </div>
+              <div class="text-xs text-slate-300 bg-slate-900/80 border border-slate-700 rounded-lg px-3 py-1.5">
+                اضغط على أي كوكب بالأسفل لمعرفة دلالته
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <svg id="chartWheel" viewBox="0 0 540 540" class="w-full max-w-[460px] h-auto select-none" aria-label="رسم الخريطة الفلكية"></svg>
+            </div>
+
+            <div id="wheelInfoBox" class="mt-4 rounded-xl bg-slate-900/80 border border-slate-700/70 p-4 text-sm text-slate-200 text-center">
+              اختر أحد الكواكب من المخطط أو من جدول «الكواكب والبيوت» لعرض تفسيره المختصر.
+            </div>
+          </section>
+
+          <!-- Tab: Planets Table -->
+          <section id="tab-planets" class="tab-panel hidden glass rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="text-lg font-bold text-white">تمركز الكواكب والبيوت الفلكية</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-400 text-xs">
+                    <th class="py-2.5 px-2 font-medium">الكوكب / النقطة</th>
+                    <th class="py-2.5 px-2 font-medium">البرج</th>
+                    <th class="py-2.5 px-2 font-medium">الدرجة</th>
+                    <th class="py-2.5 px-2 font-medium">البيت</th>
+                    <th class="py-2.5 px-2 font-medium">العنصر</th>
+                  </tr>
+                </thead>
+                <tbody id="planetsTableBody" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+            <div id="planetDetailCard" class="rounded-xl bg-slate-900/85 border border-amber-400/25 p-4 hidden">
+              <div class="flex items-center justify-between mb-1">
+                <h4 id="planetDetailTitle" class="font-bold text-amber-300 text-sm sm:text-base"></h4>
+                <span id="planetDetailHouse" class="text-xs text-slate-400"></span>
+              </div>
+              <p id="planetDetailText" class="text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+          </section>
+
+          <!-- Tab: Elements & Modalities -->
+          <section id="tab-elements" class="tab-panel hidden glass rounded-2xl p-5 sm:p-6 space-y-5">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">توازن العناصر والطبائع في خريطتك</h3>
+              <p class="text-xs sm:text-sm text-slate-400">مبني على توزيع الكواكب السبعة الأساسية (الشمس، القمر، عطارد، الزهرة، المريخ، المشتري، زحل) مع الطالع عند معرفة الوقت.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-3" id="elementsBars"></div>
+              <div class="space-y-3" id="modalitiesBars"></div>
+            </div>
+
+            <div id="balanceSummary" class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-4 text-sm text-slate-200 leading-relaxed"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <footer class="mt-10 pt-5 border-t border-slate-800/80 text-center space-y-1.5">
+      <p class="text-xs text-slate-400">
+        يعمل البرنامج بالكامل داخل المتصفح دون إرسال أو تخزين بيانات ميلادك على أي خادم خارجي.
+      </p>
+      <p class="text-xs text-slate-500">
+        © 2026 <a href="https://ahmedharb.com" target="_blank" rel="noopener noreferrer" class="text-amber-300/85 hover:text-amber-200 underline underline-offset-4">أحمد حرب (AhmedHarb.com)</a> — جميع الحقوق محفوظة.
+      </p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SIGNS = [
+        {
+          id: "aries", name: "الحمل", glyph: "♈", element: "ناري", elementKey: "fire",
+          modality: "أساسي", modKey: "cardinal", ruler: "المريخ", color: "#fb7185",
+          summary: "طاقة مبادرة وشجاعة عالية تدفع صاحبها لفتح الطرق الجديدة بسرعة ووضوح.",
+          strengths: ["شجاعة ومبادرة عالية", "صراحة ووضوح في التعامل", "حماس سريع وقدرة قيادية", "مرونة في تجاوز الإخفاقات"],
+          challenges: ["التسرع والاندفاع قبل دراسة التفاصيل", "نفاذ الصبر عند البطء", "الحساسية من القيود والتدخل"],
+          love: "يحب بصدق وحماسة، ويحتاج شريكاً يحترم استقلاليته ويشاركه روح المغامرة والتجديد.",
+          career: "يبرع في القيادة والمبادرات المستقلة والمجالات التي تتطلب قرارات سريعة وحسماً.",
+          moonDesc: "يعالج المشاعر بسرعة وحركة، وقد ينفعل للحظة ثم يهدأ سريعاً عند تفريغ الطاقة."
+        },
+        {
+          id: "taurus", name: "الثور", glyph: "♉", element: "ترابي", elementKey: "earth",
+          modality: "ثابت", modKey: "fixed", ruler: "الزهرة", color: "#34d399",
+          summary: "شخصية ثابتة وهادئة تقدّر الأمان والجمال وتبني خطواتها بصبر وإتقان طويل المدى.",
+          strengths: ["صبر وثبات أمام الضغوط", "حس جمالي وعملي رفيع", "وفاء وموثوقية عالية", "قدرة قوية على البناء المالي والعملي"],
+          challenges: ["العناد ومقاومة التغيير المفاجئ", "التشبث الزائد بمنطقة الراحة", "البطء في الحسم أحياناً"],
+          love: "يبحث عن الاستقرار والثقة والدفء الحسي، ويُعبّر عن حبه بالأفعال المستمرة لا بالوعود العابرة.",
+          career: "ينجح في المشاريع المستقرة، الإدارة المالية، الفنون والتصميم، والعمل ذي العائد المتنامي.",
+          moonDesc: "يحتاج إلى هدوء وروتين مريح ليشعر بالأمان العاطفي، ويحمل صبراً كبيراً مع من يحب."
+        },
+        {
+          id: "gemini", name: "الجوزاء", glyph: "♊", element: "هوائي", elementKey: "air",
+          modality: "متغير", modKey: "mutable", ruler: "عطارد", color: "#38bdf8",
+          summary: "عقل سريع الفضول والتكيّف يجمع بين مهارة التواصل وحب التعلم وتعدد الاهتمامات.",
+          strengths: ["سرعة بديهة وذكاء تواصلي", "مرونة عالية في التكيّف", "فضول معرفي وقدرة على ربط الأفكار", "خفة ظل وحضور اجتماعي متجدد"],
+          challenges: ["تشتت الانتباه بين عدة مسارات", "القلق الذهني أو كثرة التفكير", "الملل السريع من الروتين"],
+          love: "يُجذب بالحوار الذكي والتفاهم الفكري، ويحتاج مساحة من الحرية والتجدد في العلاقة.",
+          career: "يتميّز في الإعلام، الكتابة، التسويق، التعليم، التقنية، وكل عمل يعتمد على التواصل والتحليل.",
+          moonDesc: "يميل لفهم مشاعره من خلال الكلام والكتابة والتحليل الذهني قبل الغوص فيها عاطفياً."
+        },
+        {
+          id: "cancer", name: "السرطان", glyph: "♋", element: "مائي", elementKey: "water",
+          modality: "أساسي", modKey: "cardinal", ruler: "القمر", color: "#818cf8",
+          summary: "عمق عاطفي وحدس ذكي يمنح صاحبه قدرة عالية على قراءة الأجواء وبناء الأمان والانتماء.",
+          strengths: ["حدس قوي وقراءة دقيقة للمشاعر", "وفاء وحس حماية عالٍ للمقربين", "إبداع وذاكرة عاطفية غنية", "إصرار هادئ عند الدفاع عما يهمه"],
+          challenges: ["الحساسية المفرطة تجاه النقد", "الميل للانسحاب عند الشعور بعدم الأمان", "التعلّق بالذكريات القديمة"],
+          love: "يمنح احتواءً وصدقاً عميقاً، ويبحث عن علاقة آمنة يشعر فيها بالتقدير والحضور الحقيقي.",
+          career: "يتألق في المجالات الإبداعية، الرعاية، الإدارة الإنسانية، المشاريع التي تبني مجتمعاً أو قيمة حقيقية.",
+          moonDesc: "يشعر بالأشياء بعمق شديد وتؤثر بيئته المنزلية ومن حوله مباشرة في صفائه الداخلي."
+        },
+        {
+          id: "leo", name: "الأسد", glyph: "♌", element: "ناري", elementKey: "fire",
+          modality: "ثابت", modKey: "fixed", ruler: "الشمس", color: "#fbbf24",
+          summary: "حضور دافئ وكاريزما إبداعية تسعى للتعبير الأصيل وإلهام الآخرين بكرم وثقة.",
+          strengths: ["ثقة بالنفس وحضور مؤثر", "كرم وسخاء في العطاء والمشاعر", "إبداع وقدرة طبيعية على القيادة", "ولاء قوي وشجاعة معنوية"],
+          challenges: ["الحساسية تجاه التجاهل أو قلة التقدير", "التمسك بالكبرياء أحياناً", "توقع معايير عالية من الجميع"],
+          love: "يحب بوضوح ودفء ويُعبّر عن مشاعره بفخر وكرم، ويحتاج شريكاً يبادله الاحترام والتقدير.",
+          career: "يزدهر في القيادة، الإبداع والفنون، التمثيل، ريادة الأعمال، وكل مجال يبرز بصمته الشخصية.",
+          moonDesc: "يتغذى عاطفياً على الدفء والتشجيع الصادق، ويسعى لمنح الفرح والطاقة الإيجابية لمن حوله."
+        },
+        {
+          id: "virgo", name: "العذراء", glyph: "♍", element: "ترابي", elementKey: "earth",
+          modality: "متغير", modKey: "mutable", ruler: "عطارد", color: "#4ade80",
+          summary: "عقل تحليلي دقيق يسعى للإتقان والتحسين العملي وتقديم فائدة حقيقية ومنظمة.",
+          strengths: ["دقة ملاحظة وقدرة تحليلية عالية", "تنظيم وانضباط في العمل", "صدق وواقعية في النصيحة", "رغبة عملية في مساعدة الآخرين"],
+          challenges: ["النقد الذاتي أو السعي للكمال المرهق", "القلق من التفاصيل الصغيرة", "صعوبة إرخاء السيطرة أحياناً"],
+          love: "يظهر حبه بالاهتمام بالتفاصيل الصغيرة والدعم العملي الصادق أكثر من العبارات الاستعراضية.",
+          career: "يبرع في التحليل، الهندسة، الصحة، الإدارة والتخطيط، التدقيق، والأنظمة الدقيقة.",
+          moonDesc: "يرتاح عاطفياً عندما تكون حياته مرتبة وأولوياته واضحة، ويفضل الحلول العملية على التهويل."
+        },
+        {
+          id: "libra", name: "الميزان", glyph: "♎", element: "هوائي", elementKey: "air",
+          modality: "أساسي", modKey: "cardinal", ruler: "الزهرة", color: "#f472b6",
+          summary: "حس راقٍ بالعدالة والجمال والدبلوماسية يبحث عن التوازن والانسجام في العلاقات.",
+          strengths: ["دبلوماسية وقدرة على فهم وجهات النظر", "ذوق فني وجمالي رفيع", "لباقة اجتماعية وحس إنصاف", "مهارة عالية في بناء الشراكات"],
+          challenges: ["التردد عند اتخاذ القرارات الصعبة", "تجنّب المواجهة لإرضاء الجميع", "التأثر بآراء الآخرين"],
+          love: "يقدّر الشراكة المتوازنة والاحترام المتبادل والجمال العاطفي، ويسعى لتناغم مستمر.",
+          career: "ينجح في القانون، التفاوض، التصميم، العلاقات العامة، الوساطة، والمشاريع التشاركية.",
+          moonDesc: "يحتاج إلى أجواء هادئة ومتوازنة ليشعر بالارتياح النفسي، ويتأثر سلباً بالصراعات الحادة."
+        },
+        {
+          id: "scorpio", name: "العقرب", glyph: "♏", element: "مائي", elementKey: "water",
+          modality: "ثابت", modKey: "fixed", ruler: "بلوتو والمريخ", color: "#c084fc",
+          summary: "طاقة عميقة وحادة البصيرة تبحث عن الحقيقة والصدق الكامل وتجيد التحوّل والتجدد.",
+          strengths: ["بصيرة عميقة وكشف للتفاصيل المخفية", "تركيز وقوة إرادة استثنائية", "ولاء وصدق لا يقبل الزيف", "قدرة قوية على النهوض بعد الأزمات"],
+          challenges: ["الغيرة أو الحذر المفرط عند بناء الثقة", "الكتمان وصعوبة التسامح السريع", "الميل للحدة في المشاعر"],
+          love: "يبحث عن ارتباط عميق وصادق تماماً، ويمنح إخلاصاً نادراً متى ما شعر بالثقة والأمان.",
+          career: "يتألق في البحث، التحقيق، علم النفس، التمويل والاستثمار، والإدارة الاستراتيجية.",
+          moonDesc: "يمر بمشاعر قوية وعميقة تحت سطح هادئ، ويحتاج وقتاً وخصوصية لمعالجة التحولات الداخلية."
+        },
+        {
+          id: "sagittarius", name: "القوس", glyph: "♐", element: "ناري", elementKey: "fire",
+          modality: "متغير", modKey: "mutable", ruler: "المشتري", color: "#fb923c",
+          summary: "روح حرة متفائلة تسعى للمعنى الواسع والمعرفة والاستكشاف والتجارب الحياتية الغنية.",
+          strengths: ["تفاؤل واتساع في الرؤية", "حب التعلم والاستكشاف والسفر", "صراحة وصدق في التعبير", "قدرة على إلهام الآخرين بالأمل"],
+          challenges: ["التسرع في إطلاق الوعود", "الميل للمبالغة أو الملل من التفاصيل الدقيقة", "النفور من القيود الصارمة"],
+          love: "يحتاج علاقة تقوم على الصداقة والثقة والمساحة الشخصية، وتجمعهما رؤية مشتركة للحياة.",
+          career: "ينجح في التعليم العالي، السفر والسياحة، الإعلام، الفلسفة، النشر، والتجارة الدولية.",
+          moonDesc: "يتعافى عاطفياً عبر الأمل وتغيير المنظور والانطلاق نحو تجربة أو فكرة جديدة."
+        },
+        {
+          id: "capricorn", name: "الجدي", glyph: "♑", element: "ترابي", elementKey: "earth",
+          modality: "أساسي", modKey: "cardinal", ruler: "زحل", color: "#94a3b8",
+          summary: "عزيمة صلبة وتفكير استراتيجي بعيد المدى يبني النجاح خطوة بخطوة بمسؤولية وانضباط.",
+          strengths: ["مسؤولية وانضباط والتزام عالٍ", "تفكير استراتيجي وصبر على النتائج", "قدرة على تحمل الضغوط والقيادة الهادئة", "واقعية عالية في التخطيط"],
+          challenges: ["القسوة على النفس أو الإفراط في العمل", "الحذر الزائد في إظهار المشاعر", "التشاؤم المؤقت عند التعثر"],
+          love: "يبني علاقاته ببطء وجدية وثبات، وعندما يلتزم يمنح دعماً ووفاءً يعتمد عليهما طويلاً.",
+          career: "يبرع في الإدارة العليا، الأعمال الكبرى، الهندسة، القانون، المشاريع طويلة الأمد.",
+          moonDesc: "يتعامل مع المشاعر بهدوء وضبط نفس، ويشعر بالأمان عندما يكون وضعه العملي مستقراً."
+        },
+        {
+          id: "aquarius", name: "الدلو", glyph: "♒", element: "هوائي", elementKey: "air",
+          modality: "ثابت", modKey: "fixed", ruler: "زحل وأورانوس", color: "#22d3ee",
+          summary: "فكر مستقل ومبتكر يرى الصورة المستقبلية ويقدّر الأصالة والحرية والإنسانية.",
+          strengths: ["أصالة وتفكير مبتكر خارج الصندوق", "استقلالية ذهنية وموضوعية عالية", "حس إنساني وتقدير للصداقة", "رؤية مستقبلية واضحة"],
+          challenges: ["الظهور أحياناً بمظهر بارد عاطفياً", "العناد في الأفكار والمبادئ", "الحاجة لمسافة قد تُفهم كابتعاد"],
+          love: "يبحث عن شراكة تبدأ بصداقة حقيقية واحترام كامل للاستقلالية الفردية والاختلاف.",
+          career: "يتميّز في التقنية، الابتكار، العلوم، العمل المجتمعي، الأبحاث، والتصميم الحديث.",
+          moonDesc: "يراقب مشاعره بعقلانية ويحتاج مساحة ذهنية خاصة ليستوعب ما يمر به بهدوء وموضوعية."
+        },
+        {
+          id: "pisces", name: "الحوت", glyph: "♓", element: "مائي", elementKey: "water",
+          modality: "متغير", modKey: "mutable", ruler: "نبتون والمشتري", color: "#a78bfa",
+          summary: "خيال خصب وتعاطف إنساني عميق وحدس روحي يربط بين الإحساس والإبداع الفني.",
+          strengths: ["تعاطف وإحساس إنساني عالٍ", "خيال وإبداع فني متدفق", "مرونة روحية وقدرة على التسامح", "حدس قوي وإلهام داخلي"],
+          challenges: ["صعوبة رسم حدود واضحة أحياناً", "الميل للهروب من الواقع عند الضغط", "امتصاص توتر الآخرين بسهولة"],
+          love: "يمنح حباً رقيقاً وعميقاً، ويبحث عن تواصل روحي وعاطفي صادق يشعره بالتفهم.",
+          career: "يتألق في الموسيقى والفنون، الكتابة، التصميم، الرعاية النفسية، والأعمال الإنسانية.",
+          moonDesc: "شديد الحساسية للأجواء حوله، ويحتاج إلى لحظات عزلة هادئة وإبداع لإعادة شحن طاقته."
+        }
+      ];
+
+      const SIGN_DATES = {
+        aries: "21 مارس – 19 أبريل",
+        taurus: "20 أبريل – 20 مايو",
+        gemini: "21 مايو – 20 يونيو",
+        cancer: "21 يونيو – 22 يوليو",
+        leo: "23 يوليو – 22 أغسطس",
+        virgo: "23 أغسطس – 22 سبتمبر",
+        libra: "23 سبتمبر – 22 أكتوبر",
+        scorpio: "23 أكتوبر – 21 نوفمبر",
+        sagittarius: "22 نوفمبر – 21 ديسمبر",
+        capricorn: "22 ديسمبر – 19 يناير",
+        aquarius: "20 يناير – 18 فبراير",
+        pisces: "19 فبراير – 20 مارس"
+      };
+
+      const PLANET_META = {
+        sun:     { name: "الشمس", glyph: "☉", desc: "تمثّل هويتك الجوهرية، وطاقتك الحيوية، وما يمنحك إحساساً بالمعنى." },
+        moon:    { name: "القمر", glyph: "☽", desc: "يكشف طبيعتك العاطفية، وحدسك الداخلي، وما تحتاجه لتشعر بالأمان." },
+        mercury: { name: "عطارد", glyph: "☿", desc: "يصف أسلوب تفكيرك، وطريقتك في الحديث، وسرعة استيعابك للأفكار." },
+        venus:   { name: "الزهرة", glyph: "♀", desc: "توضّح لغة الحب لديك، وما يجذبك جمالياً، وكيف تدير علاقاتك وقيمتك." },
+        mars:    { name: "المريخ", glyph: "♂", desc: "يعبّر عن دافعك، وطريقة مبادرتك، وكيفية تعاملك مع التحدي والغضب." },
+        jupiter: { name: "المشتري", glyph: "♃", desc: "يشير إلى مجالات التوسّع، والفرص، وكيف تنمو حكمتك وثقتك." },
+        saturn:  { name: "زحل", glyph: "♄", desc: "يحدّد دروس النضج، والمسؤوليات، والمجالات التي تكافئك بالصبر والانضباط." },
+        node:    { name: "العقدة الشمالية", glyph: "☊", desc: "ترمز إلى اتجاه النمو والتطور الذي تدفعك إليه تجربتك الحياتية." }
+      };
+
+      const HOUSE_NAMES = [
+        "البيت 1 (الهوية والحضور)",
+        "البيت 2 (المال والقيم)",
+        "البيت 3 (التواصل والتعلّم)",
+        "البيت 4 (الأسرة والجذور)",
+        "البيت 5 (الإبداع والحب)",
+        "البيت 6 (الروتين والصحة)",
+        "البيت 7 (الشراكات)",
+        "البيت 8 (التحوّل والموارد المشتركة)",
+        "البيت 9 (الرؤية والسفر)",
+        "البيت 10 (المهنة والمكانة)",
+        "البيت 11 (الأصدقاء والطموحات)",
+        "البيت 12 (الباطن والراحة الروحية)"
+      ];
+
+      // --- Astronomical Utilities ---
+      const DEG = Math.PI / 180;
+      const RAD = 180 / Math.PI;
+      const norm = (a) => ((a % 360) + 360) % 360;
+      const sinD = (d) => Math.sin(d * DEG);
+      const cosD = (d) => Math.cos(d * DEG);
+      const tanD = (d) => Math.tan(d * DEG);
+
+      function toJulianDay(year, month, day, utcHours) {
+        let y = year;
+        let m = month;
+        if (m <= 2) {
+          y -= 1;
+          m += 12;
+        }
+        const A = Math.floor(y / 100);
+        const B = 2 - A + Math.floor(A / 4);
+        return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + utcHours / 24 + B - 1524.5;
+      }
+
+      // Solve Kepler equation E - e sin(E) = M (degrees)
+      function solveKepler(Mdeg, e) {
+        const M = norm(Mdeg) * DEG;
+        let E = M;
+        for (let i = 0; i < 6; i++) {
+          E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+        }
+        return E;
+      }
+
+      function helioEcliptic(a, e, iDeg, lanDeg, apDeg, Mdeg) {
+        const E = solveKepler(Mdeg, e);
+        const xv = a * (Math.cos(E) - e);
+        const yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+        const v = Math.atan2(yv, xv) * RAD;
+        const r = Math.hypot(xv, yv);
+
+        const u = v + apDeg; // arg of latitude
+        const cosO = cosD(lanDeg), sinO = sinD(lanDeg);
+        const cosU = cosD(u), sinU = sinD(u);
+        const cosI = cosD(iDeg), sinI = sinD(iDeg);
+
+        const xh = r * (cosO * cosU - sinO * sinU * cosI);
+        const yh = r * (sinO * cosU + cosO * sinU * cosI);
+        const zh = r * (sinU * sinI);
+        return { x: xh, y: yh, z: zh, r };
+      }
+
+      function computeChartData(year, month, day, hour, minute, lat, lon, tzOffset, hasTime) {
+        const localHours = hasTime ? hour + minute / 60 : 12;
+        const utcHours = localHours - tzOffset;
+        const jd = toJulianDay(year, month, day, utcHours);
+        const d = jd - 2451545.0; // days since J2000.0
+        const T = d / 36525.0;
+
+        // Obliquity of ecliptic
+        const eps = 23.439291 - 0.0130042 * T;
+
+        // Earth / Sun (J2000 elements)
+        const sunL0 = norm(280.46646 + 36000.76983 * T);
+        const sunM = norm(357.52911 + 35999.05029 * T);
+        const sunC = (1.914602 - 0.004817 * T) * sinD(sunM) + 0.019993 * sinD(2 * sunM) + 0.000289 * sinD(3 * sunM);
+        const sunLon = norm(sunL0 + sunC - 0.00569);
+        const sunR = 1.00014 - 0.01671 * cosD(sunM) - 0.00014 * cosD(2 * sunM);
+
+        // Earth heliocentric coordinates = opposite of Sun geocentric
+        const earthX = -sunR * cosD(sunLon);
+        const earthY = -sunR * sinD(sunLon);
+
+        function geoLon(elem) {
+          const h = helioEcliptic(elem.a, elem.e, elem.i, elem.lan, elem.ap, elem.M);
+          return norm(Math.atan2(h.y - earthY, h.x - earthX) * RAD);
+        }
+
+        // Planetary orbital elements referenced to J2000 (accurate to ~0.1–0.5 deg for 1900–2100)
+        const mercury = geoLon({
+          a: 0.387098, e: 0.205635 + 0.000020 * T, i: 7.0049,
+          lan: 48.3309 + 1.1862 * T, ap: 29.1241 + 0.3711 * T,
+          M: 174.7948 + 4.09233445 * d
+        });
+
+        const venus = geoLon({
+          a: 0.723330, e: 0.006772 - 0.000048 * T, i: 3.3947,
+          lan: 76.6799 + 0.9011 * T, ap: 54.8840 + 0.5082 * T,
+          M: 50.4161 + 1.60213034 * d
+        });
+
+        const mars = geoLon({
+          a: 1.523679, e: 0.093401 + 0.000090 * T, i: 1.8497,
+          lan: 49.5581 + 0.7721 * T, ap: 286.5016 + 1.0698 * T,
+          M: 19.3730 + 0.52402068 * d
+        });
+
+        // Jupiter & Saturn with main mutual perturbation correction (great inequality)
+        const Mj = norm(20.0202 + 0.08308529 * d);
+        const Ms = norm(317.0207 + 0.03344414 * d);
+        const jupCorr = -0.332 * sinD(2 * Mj - 5 * Ms - 67.6) - 0.056 * sinD(2 * Mj - 2 * Ms + 21) + 0.042 * sinD(3 * Mj - 5 * Ms + 21);
+        const satCorr = 0.812 * sinD(2 * Mj - 5 * Ms - 67.6) - 0.229 * cosD(2 * Mj - 4 * Ms - 2) + 0.119 * sinD(Mj - 2 * Ms - 3);
+
+        const jupiter = norm(geoLon({
+          a: 5.202603, e: 0.048495 + 0.000163 * T, i: 1.3033,
+          lan: 100.4644 + 1.0210 * T, ap: 273.867 + 0.594 * T,
+          M: Mj
+        }) + jupCorr);
+
+        const saturn = norm(geoLon({
+          a: 9.554909, e: 0.055508 - 0.000346 * T, i: 2.4889,
+          lan: 113.6655 + 0.8770 * T, ap: 339.392 + 1.084 * T,
+          M: Ms
+        }) + satCorr);
+
+        // Moon (Meeus truncated ELP2000 major terms, ~0.3 deg accuracy)
+        const Lm = norm(218.3164477 + 481267.88123421 * T);
+        const Dm = norm(297.8501921 + 445267.1114034 * T);
+        const Mm = norm(134.9633964 + 477198.8675055 * T);
+        const Fm = norm(93.2720950 + 483202.0175233 * T);
+        const Ms_ = sunM;
+
+        const moonLon = norm(
+          Lm
+          + 6.288774 * sinD(Mm)
+          + 1.274027 * sinD(2 * Dm - Mm)
+          + 0.658314 * sinD(2 * Dm)
+          + 0.213618 * sinD(2 * Mm)
+          - 0.185116 * sinD(Ms_)
+          - 0.114332 * sinD(2 * Fm)
+          + 0.058793 * sinD(2 * Dm - 2 * Mm)
+          + 0.057066 * sinD(2 * Dm - Ms_ - Mm)
+          + 0.053322 * sinD(2 * Dm + Mm)
+          + 0.045758 * sinD(2 * Dm - Ms_)
+          - 0.040923 * sinD(Ms_ - Mm)
+          - 0.034720 * sinD(Dm)
+          - 0.030383 * sinD(Ms_ + Mm)
+        );
+
+        // Mean North Node
+        const nodeLon = norm(125.04452 - 1934.136261 * T);
+
+        // Ascendant (GMST -> LST -> Ascendant)
+        let ascLon = null;
+        if (hasTime) {
+          const gmst = norm(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T);
+          const lst = norm(gmst + lon);
+          const yAsc = cosD(lst);
+          const xAsc = -(sinD(eps) * tanD(lat) + cosD(eps) * sinD(lst));
+          ascLon = norm(Math.atan2(yAsc, xAsc) * RAD);
+        }
+
+        const sunSignIdx = Math.floor(sunLon / 30);
+        const ascSignIdx = ascLon !== null ? Math.floor(ascLon / 30) : null;
+        const baseHouseSignIdx = ascSignIdx !== null ? ascSignIdx : sunSignIdx;
+
+        const bodies = [
+          { key: "sun", lon: sunLon },
+          { key: "moon", lon: moonLon },
+          { key: "mercury", lon: mercury },
+          { key: "venus", lon: venus },
+          { key: "mars", lon: mars },
+          { key: "jupiter", lon: jupiter },
+          { key: "saturn", lon: saturn },
+          { key: "node", lon: nodeLon }
+        ].map((b) => {
+          const signIdx = Math.floor(b.lon / 30);
+          const degInSign = b.lon % 30;
+          const house = ((signIdx - baseHouseSignIdx + 12) % 12) + 1;
+          return {
+            ...b,
+            ...PLANET_META[b.key],
+            signIdx,
+            sign: SIGNS[signIdx],
+            degInSign,
+            house
+          };
+        });
+
+        return {
+          sunLon,
+          moonLon,
+          ascLon,
+          ascSignIdx,
+          sunSignIdx,
+          baseHouseSignIdx,
+          bodies,
+          hasTime
+        };
+      }
+
+      function formatDeg(deg) {
+        const d = Math.floor(deg);
+        const m = Math.floor((deg - d) * 60);
+        return `${d}° ${String(m).padStart(2, "0")}′`;
+      }
+
+      // --- State ---
+      let lastChart = null;
+      let lastMeta = null;
+      let selectedPlanetKey = "sun";
+
+      // --- DOM Refs ---
+      const form = document.getElementById("chartForm");
+      const userNameInput = document.getElementById("userName");
+      const birthDateInput = document.getElementById("birthDate");
+      const birthTimeInput = document.getElementById("birthTime");
+      const unknownTimeCheck = document.getElementById("unknownTime");
+      const citySelect = document.getElementById("citySelect");
+      const customCoords = document.getElementById("customCoords");
+      const customLat = document.getElementById("customLat");
+      const customLon = document.getElementById("customLon");
+      const customTz = document.getElementById("customTz");
+      const sampleBtn = document.getElementById("sampleBtn");
+      const emptySampleBtn = document.getElementById("emptySampleBtn");
+      const emptyState = document.getElementById("emptyState");
+      const resultsContainer = document.getElementById("resultsContainer");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      unknownTimeCheck.addEventListener("change", () => {
+        birthTimeInput.disabled = unknownTimeCheck.checked;
+        birthTimeInput.style.opacity = unknownTimeCheck.checked ? "0.45" : "1";
+      });
+
+      citySelect.addEventListener("change", () => {
+        customCoords.classList.toggle("hidden", citySelect.value !== "custom");
+      });
+
+      function fillSampleAndRun() {
+        userNameInput.value = "";
+        birthDateInput.value = "1991-07-01";
+        unknownTimeCheck.checked = false;
+        birthTimeInput.disabled = false;
+        birthTimeInput.style.opacity = "1";
+        birthTimeInput.value = "04:00";
+        citySelect.value = "24.4539,54.3773,4,أبوظبي";
+        customCoords.classList.add("hidden");
+        runCalculation();
+      }
+
+      sampleBtn.addEventListener("click", fillSampleAndRun);
+      emptySampleBtn.addEventListener("click", fillSampleAndRun);
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-panel").forEach((p) => {
+            p.classList.toggle("hidden", p.id !== `tab-${target}`);
+          });
+        });
+      });
+
+      function getSelectedLocation() {
+        if (citySelect.value === "custom") {
+          return {
+            lat: parseFloat(customLat.value) || 0,
+            lon: parseFloat(customLon.value) || 0,
+            tz: parseFloat(customTz.value) || 0,
+            name: "موقع مخصص"
+          };
+        }
+        const [lat, lon, tz, name] = citySelect.value.split(",");
+        return {
+          lat: parseFloat(lat),
+          lon: parseFloat(lon),
+          tz: parseFloat(tz),
+          name
+        };
+      }
+
+      function renderWheelSVG(chart) {
+        const svg = document.getElementById("chartWheel");
+        const cx = 270, cy = 270;
+        const rOuter = 248, rSignInner = 198, rHouseInner = 112, rCenter = 56;
+        // Put baseHouseSignIdx*30 at the left (180 degrees in SVG coords, moving counter-clockwise)
+        const baseDeg = chart.baseHouseSignIdx * 30;
+        const eclToSvgAngle = (lon) => (180 + (lon - baseDeg)) * DEG;
+        const pt = (r, ang) => [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+
+        let html = `
+          <defs>
+            <radialGradient id="wheelBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#090e1c" stop-opacity="0.98"/>
+            </radialGradient>
+          </defs>
+          <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#wheelBg)" stroke="rgba(251,191,36,0.38)" stroke-width="2"/>
+          <circle cx="${cx}" cy="${cy}" r="${rSignInner}" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
+          <circle cx="${cx}" cy="${cy}" r="${rHouseInner}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+          <circle cx="${cx}" cy="${cy}" r="${rCenter}" fill="#0b1120" stroke="rgba(251,191,36,0.25)" stroke-width="1.2"/>
+        `;
+
+        // 12 Zodiac segments
+        for (let i = 0; i < 12; i++) {
+          const signIdx = (chart.baseHouseSignIdx + i) % 12;
+          const sign = SIGNS[signIdx];
+          const a1 = eclToSvgAngle(signIdx * 30);
+          const a2 = eclToSvgAngle((signIdx + 1) * 30);
+          const [x1o, y1o] = pt(rOuter, a1);
+          const [x2o, y2o] = pt(rOuter, a2);
+          const [x1i, y1i] = pt(rSignInner, a1);
+          const [x2i, y2i] = pt(rSignInner, a2);
+
+          // Colored sector wedge
+          const wedge = `M ${x1o.toFixed(1)} ${y1o.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2o.toFixed(1)} ${y2o.toFixed(1)} L ${x2i.toFixed(1)} ${y2i.toFixed(1)} A ${rSignInner} ${rSignInner} 0 0 0 ${x1i.toFixed(1)} ${y1i.toFixed(1)} Z`;
+          html += `<path d="${wedge}" fill="${sign.color}" fill-opacity="0.11" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+
+          // Spoke for house line
+          const [xh, yh] = pt(rCenter, a1);
+          const isAxis = i === 0 || i === 6;
+          html += `<line x1="${x1i.toFixed(1)}" y1="${y1i.toFixed(1)}" x2="${xh.toFixed(1)}" y2="${yh.toFixed(1)}" stroke="${isAxis ? "#fbbf24" : "rgba(148,163,184,0.18)"}" stroke-width="${isAxis ? "1.8" : "1"}"/>`;
+
+          // Sign glyph + name at mid angle
+          const midA = eclToSvgAngle(signIdx * 30 + 15);
+          const [gx, gy] = pt((rOuter + rSignInner) / 2, midA);
+          html += `<text x="${gx.toFixed(1)}" y="${(gy - 4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${sign.color}" font-size="18" font-weight="700">${sign.glyph}</text>`;
+          html += `<text x="${gx.toFixed(1)}" y="${(gy + 12).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#e2e8f0" font-size="9.5">${sign.name}</text>`;
+
+          // House number
+          const [hx, hy] = pt((rHouseInner + rCenter) / 2, midA);
+          html += `<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#64748b" font-size="10">${i + 1}</text>`;
+        }
+
+        // AC label on left
+        html += `<text x="${cx - rOuter + 14}" y="${cy - 8}" fill="#fbbf24" font-size="10" font-weight="700">${chart.hasTime ? "AC" : "ش"}</text>`;
+
+        // Planet markers with basic radial de-collision
+        const sorted = [...chart.bodies].sort((a, b) => a.lon - b.lon);
+        const placed = [];
+        sorted.forEach((b) => {
+          let r = 166;
+          for (const p of placed) {
+            const diff = Math.min(Math.abs(b.lon - p.lon), 360 - Math.abs(b.lon - p.lon));
+            if (diff < 12 && Math.abs(r - p.r) < 22) {
+              r -= 24;
+            }
+          }
+          placed.push({ lon: b.lon, r });
+          const ang = eclToSvgAngle(b.lon);
+          const [px, py] = pt(r, ang);
+          const [tx, ty] = pt(rSignInner, ang);
+          const isSelected = b.key === selectedPlanetKey;
+
+          html += `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${isSelected ? "#fbbf24" : "rgba(148,163,184,0.35)"}" stroke-width="0.9"/>`;
+          html += `
+            <g class="wheel-planet" data-planet="${b.key}" style="cursor:pointer;">
+              <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isSelected ? 15 : 13}" fill="${isSelected ? "#fbbf24" : "#0f172a"}" stroke="${isSelected ? "#fef3c7" : b.sign.color}" stroke-width="1.6"/>
+              <text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${isSelected ? "#0f172a" : "#f8fafc"}" font-size="14" font-weight="700">${b.glyph}</text>
+            </g>
+          `;
+        });
+
+        // Center text
+        html += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">${SIGNS[chart.sunSignIdx].name}</text>`;
+        html += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${chart.hasTime ? "الطالع: " + SIGNS[chart.ascSignIdx].name : "بدون وقت ولادة"}</text>`;
+
+        svg.innerHTML = html;
+
+        svg.querySelectorAll(".wheel-planet").forEach((g) => {
+          g.addEventListener("click", () => {
+            selectPlanet(g.getAttribute("data-planet"));
+          });
+        });
+      }
+
+      function selectPlanet(key) {
+        if (!lastChart) return;
+        selectedPlanetKey = key;
+        const body = lastChart.bodies.find((b) => b.key === key);
+        if (!body) return;
+
+        // Update table highlight
+        document.querySelectorAll(".planet-row").forEach((r) => {
+          r.classList.toggle("selected", r.getAttribute("data-planet") === key);
+        });
+
+        const text = `${body.name} في برج ${body.sign.name} (${formatDeg(body.degInSign)}): ${body.desc} ووجوده في ${body.sign.name} يصبغ هذه الطاقة بطابع ${body.sign.element} (${body.sign.modality}).`;
+
+        const wheelBox = document.getElementById("wheelInfoBox");
+        wheelBox.innerHTML = `<span class="text-amber-300 font-bold">${body.glyph} ${body.name} في ${body.sign.name} (${HOUSE_NAMES[body.house - 1]})</span> — ${text}`;
+
+        const detailCard = document.getElementById("planetDetailCard");
+        detailCard.classList.remove("hidden");
+        document.getElementById("planetDetailTitle").textContent = `${body.glyph} ${body.name} في برج ${body.sign.name} (${formatDeg(body.degInSign)})`;
+        document.getElementById("planetDetailHouse").textContent = HOUSE_NAMES[body.house - 1];
+        document.getElementById("planetDetailText").textContent = text;
+
+        renderWheelSVG(lastChart);
+      }
+
+      function renderResults(chart, meta) {
+        lastChart = chart;
+        lastMeta = meta;
+        selectedPlanetKey = "sun";
+
+        emptyState.classList.add("hidden");
+        resultsContainer.classList.remove("hidden");
+
+        const sunSign = SIGNS[chart.sunSignIdx];
+        const moonSign = SIGNS[Math.floor(chart.moonLon / 30)];
+        const ascSign = chart.ascSignIdx !== null ? SIGNS[chart.ascSignIdx] : null;
+
+        document.getElementById("resultHeading").textContent = meta.name ? `خريطة ${meta.name} الفلكية` : "خريطتك الفلكية";
+        document.getElementById("resultMeta").textContent = `${meta.dateLabel} • ${meta.timeLabel} • ${meta.city}`;
+
+        // Big 3
+        document.getElementById("sunSignName").textContent = sunSign.name;
+        document.getElementById("sunSignGlyph").textContent = sunSign.glyph;
+        document.getElementById("sunSignDeg").textContent = `${formatDeg(chart.sunLon % 30)} — عنصر ${sunSign.element}`;
+
+        if (ascSign) {
+          document.getElementById("ascSignName").textContent = ascSign.name;
+          document.getElementById("ascSignGlyph").textContent = ascSign.glyph;
+          document.getElementById("ascSignDeg").textContent = `${formatDeg(chart.ascLon % 30)} — حاكمه ${ascSign.ruler}`;
+        } else {
+          document.getElementById("ascSignName").textContent = "غير محدد";
+          document.getElementById("ascSignGlyph").textContent = "—";
+          document.getElementById("ascSignDeg").textContent = "أدخل وقت الميلاد لحساب الطالع";
+        }
+
+        document.getElementById("moonSignName").textContent = moonSign.name;
+        document.getElementById("moonSignGlyph").textContent = moonSign.glyph;
+        document.getElementById("moonSignDeg").textContent = `${formatDeg(chart.moonLon % 30)} — عنصر ${moonSign.element}`;
+
+        // Traits
+        document.getElementById("traitTitle").textContent = `صفات برج ${sunSign.name} (${sunSign.glyph})`;
+        const elemBadge = document.getElementById("traitElementBadge");
+        elemBadge.textContent = `برج ${sunSign.element} • ${sunSign.modality}`;
+        elemBadge.style.background = `${sunSign.color}22`;
+        elemBadge.style.color = sunSign.color;
+        elemBadge.style.border = `1px solid ${sunSign.color}55`;
+
+        document.getElementById("traitRulerBadge").textContent = `الكوكب الحاكم: ${sunSign.ruler}`;
+        document.getElementById("traitSummary").textContent = sunSign.summary;
+
+        document.getElementById("strengthsList").innerHTML = sunSign.strengths.map((s) => `<li>${s}</li>`).join("");
+        document.getElementById("challengesList").innerHTML = sunSign.challenges.map((c) => `<li>${c}</li>`).join("");
+        document.getElementById("loveText").textContent = sunSign.love;
+        document.getElementById("careerText").textContent = sunSign.career;
+        document.getElementById("moonText").textContent = `قمرك في ${moonSign.name}: ${moonSign.moonDesc}`;
+
+        // Planets Table
+        const tbody = document.getElementById("planetsTableBody");
+        let rowsHtml = "";
+        if (ascSign) {
+          rowsHtml += `
+            <tr class="bg-sky-500/5">
+              <td class="py-2.5 px-2 font-bold text-sky-300">AC الطالع</td>
+              <td class="py-2.5 px-2 text-slate-100">${ascSign.glyph} ${ascSign.name}</td>
+              <td class="py-2.5 px-2 text-slate-300 font-mono text-xs">${formatDeg(chart.ascLon % 30)}</td>
+              <td class="py-2.5 px-2 text-slate-300 text-xs">البيت 1</td>
+              <td class="py-2.5 px-2 text-xs"><span style="color:${ascSign.color}">${ascSign.element}</span></td>
+            </tr>`;
+        }
+        rowsHtml += chart.bodies.map((b) => `
+          <tr class="planet-row ${b.key === selectedPlanetKey ? "selected" : ""}" data-planet="${b.key}">
+            <td class="py-2.5 px-2 font-semibold text-white">${b.glyph} ${b.name}</td>
+            <td class="py-2.5 px-2 text-slate-100">${b.sign.glyph} ${b.sign.name}</td>
+            <td class="py-2.5 px-2 text-slate-300 font-mono text-xs">${formatDeg(b.degInSign)}</td>
+            <td class="py-2.5 px-2 text-slate-300 text-xs">البيت ${b.house}</td>
+            <td class="py-2.5 px-2 text-xs"><span style="color:${b.sign.color}">${b.sign.element}</span></td>
+          </tr>
+        `).join("");
+        tbody.innerHTML = rowsHtml;
+
+        tbody.querySelectorAll(".planet-row").forEach((tr) => {
+          tr.addEventListener("click", () => selectPlanet(tr.getAttribute("data-planet")));
+        });
+
+        // Elements & Modalities
+        const elemCounts = { fire: 0, earth: 0, air: 0, water: 0 };
+        const modCounts = { cardinal: 0, fixed: 0, mutable: 0 };
+        const coreBodies = chart.bodies.filter((b) => b.key !== "node");
+        const weightList = [...coreBodies];
+        if (ascSign) weightList.push({ sign: ascSign });
+
+        weightList.forEach((item) => {
+          elemCounts[item.sign.elementKey] += 1;
+          modCounts[item.sign.modKey] += 1;
+        });
+        const total = weightList.length || 1;
+
+        const elemDefs = [
+          { key: "fire", label: "ناري (حماس ومبادرة)", color: "#fb923c" },
+          { key: "earth", label: "ترابي (استقرار وواقعية)", color: "#34d399" },
+          { key: "air", label: "هوائي (فكر وتواصل)", color: "#38bdf8" },
+          { key: "water", label: "مائي (عاطفة وحدس)", color: "#818cf8" }
+        ];
+        const modDefs = [
+          { key: "cardinal", label: "أساسي (بدء ومبادرة)", color: "#fbbf24" },
+          { key: "fixed", label: "ثابت (استمرارية وإصرار)", color: "#c084fc" },
+          { key: "mutable", label: "متغير (مرونة وتكيّف)", color: "#22d3ee" }
+        ];
+
+        document.getElementById("elementsBars").innerHTML =
+          `<h4 class="font-bold text-sm text-amber-300 mb-2">العناصر الأربعة</h4>` +
+          elemDefs.map((e) => {
+            const pct = Math.round((elemCounts[e.key] / total) * 100);
+            return `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-200">${e.label}</span>
+                  <span class="text-slate-400">${elemCounts[e.key]} (${pct}%)</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${e.color};"></div>
+                </div>
+              </div>`;
+          }).join("");
+
+        document.getElementById("modalitiesBars").innerHTML =
+          `<h4 class="font-bold text-sm text-sky-300 mb-2">الطبائع الثلاث</h4>` +
+          modDefs.map((m) => {
+            const pct = Math.round((modCounts[m.key] / total) * 100);
+            return `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-200">${m.label}</span>
+                  <span class="text-slate-400">${modCounts[m.key]} (${pct}%)</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${m.color};"></div>
+                </div>
+              </div>`;
+          }).join("");
+
+        const topElem = elemDefs.reduce((a, b) => (elemCounts[a.key] >= elemCounts[b.key] ? a : b));
+        const topMod = modDefs.reduce((a, b) => (modCounts[a.key] >= modCounts[b.key] ? a : b));
+        document.getElementById("balanceSummary").textContent =
+          `العنصر الغالب في خريطتك هو الطابع ${topElem.label}، والطبيعة الأكثر حضوراً هي ${topMod.label}. هذا المزيج يرسم أسلوبك التلقائي في اتخاذ القرار والتفاعل مع ما حولك.`;
+
+        activeGuideSignId = sunSign.id;
+        renderZodiacGuide();
+        compatSignA.value = sunSign.id;
+        renderCompatibility();
+        selectPlanet("sun");
+      }
+
+      function runCalculation() {
+        const val = birthDateInput.value;
+        if (!val) {
+          showToast("يرجى إدخال تاريخ الميلاد أولاً");
+          return;
+        }
+        const [y, m, d] = val.split("-").map(Number);
+        const hasTime = !unknownTimeCheck.checked && !!birthTimeInput.value;
+        const [hh, mm] = hasTime ? birthTimeInput.value.split(":").map(Number) : [12, 0];
+        const loc = getSelectedLocation();
+
+        const chart = computeChartData(y, m, d, hh, mm, loc.lat, loc.lon, loc.tz, hasTime);
+        renderResults(chart, {
+          name: userNameInput.value.trim(),
+          dateLabel: val,
+          timeLabel: hasTime ? birthTimeInput.value : "وقت غير محدد",
+          city: loc.name
+        });
+        showToast("تم حساب خريطتك الفلكية بنجاح");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCalculation();
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", () => {
+        if (!lastChart || !lastMeta) return;
+        const sun = SIGNS[lastChart.sunSignIdx];
+        const moon = SIGNS[Math.floor(lastChart.moonLon / 30)];
+        const asc = lastChart.ascSignIdx !== null ? SIGNS[lastChart.ascSignIdx].name : "غير محدد";
+        const lines = [
+          `ملخص الخريطة الفلكية${lastMeta.name ? " — " + lastMeta.name : ""} (عبر أحمد حرب | ahmedharb.com)`,
+          `التاريخ: ${lastMeta.dateLabel} | الوقت: ${lastMeta.timeLabel} | المدينة: ${lastMeta.city}`,
+          `البرج الشمسي: ${sun.name} (${formatDeg(lastChart.sunLon % 30)})`,
+          `الطالع: ${asc}`,
+          `البرج القمري: ${moon.name} (${formatDeg(lastChart.moonLon % 30)})`,
+          "",
+          "مواقع الكواكب:",
+          ...lastChart.bodies.map((b) => `- ${b.name}: ${b.sign.name} (${formatDeg(b.degInSign)}) — البيت ${b.house}`)
+        ].join("\n");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(
+            () => showToast("تم نسخ ملخص الخريطة"),
+            () => fallbackCopy(lines)
+          );
+        } else {
+          fallbackCopy(lines);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("تم نسخ ملخص الخريطة");
+        } catch (err) {
+          showToast("تعذّر النسخ تلقائياً");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("printBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      // --- 12 Zodiac Signs Quick Guide ---
+      let activeGuideSignId = "cancer";
+      let showAllSigns = false;
+      const zodiacChipsBar = document.getElementById("zodiacChipsBar");
+      const selectedSignCard = document.getElementById("selectedSignCard");
+      const allSignsGrid = document.getElementById("allSignsGrid");
+      const toggleAllSignsBtn = document.getElementById("toggleAllSignsBtn");
+
+      function renderGuideCardHtml(sign) {
+        const pros = sign.strengths.slice(0, 3).map((x) => `<li>${x}</li>`).join("");
+        const cons = sign.challenges.slice(0, 3).map((x) => `<li>${x}</li>`).join("");
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl leading-none" style="color:${sign.color}">${sign.glyph}</span>
+              <div>
+                <div class="text-sm sm:text-base font-bold text-white leading-tight">برج ${sign.name}</div>
+                <div class="text-[11px] text-slate-400">${SIGN_DATES[sign.id]}</div>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium" style="background:${sign.color}22; color:${sign.color}; border:1px solid ${sign.color}4d;">
+              ${sign.element} • ${sign.ruler}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">${sign.summary}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-lg bg-emerald-500/10 border border-emerald-400/20 p-2.5">
+              <div class="font-bold text-emerald-300 mb-1">أهم المميزات</div>
+              <ul class="space-y-0.5 text-slate-200 list-disc list-inside">${pros}</ul>
+            </div>
+            <div class="rounded-lg bg-rose-500/10 border border-rose-400/20 p-2.5">
+              <div class="font-bold text-rose-300 mb-1">أهم العيوب</div>
+              <ul class="space-y-0.5 text-slate-200 list-disc list-inside">${cons}</ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderZodiacGuide() {
+        zodiacChipsBar.innerHTML = SIGNS.map((sign) => `
+          <button type="button" class="zodiac-chip ${!showAllSigns && sign.id === activeGuideSignId ? "active" : ""}" data-guide-sign="${sign.id}" aria-pressed="${sign.id === activeGuideSignId}">
+            <span class="text-lg leading-none" style="color:${sign.color}">${sign.glyph}</span>
+            <span class="text-xs font-bold text-slate-100 leading-tight">${sign.name}</span>
+          </button>
+        `).join("");
+
+        zodiacChipsBar.querySelectorAll(".zodiac-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeGuideSignId = btn.getAttribute("data-guide-sign");
+            if (showAllSigns) {
+              showAllSigns = false;
+              toggleAllSignsBtn.textContent = "عرض الكل معاً";
+            }
+            renderZodiacGuide();
+          });
+        });
+
+        const currentSign = SIGNS.find((s) => s.id === activeGuideSignId) || SIGNS[0];
+        selectedSignCard.innerHTML = renderGuideCardHtml(currentSign);
+        selectedSignCard.classList.toggle("hidden", showAllSigns);
+
+        allSignsGrid.classList.toggle("hidden", !showAllSigns);
+        if (showAllSigns) {
+          allSignsGrid.innerHTML = SIGNS.map((sign) => `
+            <div class="rounded-xl bg-slate-900/75 border border-slate-700/70 p-3.5">
+              ${renderGuideCardHtml(sign)}
+            </div>
+          `).join("");
+        }
+      }
+
+      toggleAllSignsBtn.addEventListener("click", () => {
+        showAllSigns = !showAllSigns;
+        toggleAllSignsBtn.textContent = showAllSigns ? "عرض برج واحد" : "عرض الكل معاً";
+        renderZodiacGuide();
+      });
+
+      renderZodiacGuide();
+
+      // --- Zodiac Compatibility Calculator ---
+      const compatSignA = document.getElementById("compatSignA");
+      const compatSignB = document.getElementById("compatSignB");
+      const swapCompatBtn = document.getElementById("swapCompatBtn");
+
+      const compatOptionsHtml = SIGNS.map((sign) => `<option value="${sign.id}">${sign.glyph} ${sign.name} (${sign.element})</option>`).join("");
+      compatSignA.innerHTML = compatOptionsHtml;
+      compatSignB.innerHTML = compatOptionsHtml;
+      compatSignA.value = "cancer";
+      compatSignB.value = "scorpio";
+
+      function computeCompatibility(idxA, idxB) {
+        const a = SIGNS[idxA];
+        const b = SIGNS[idxB];
+        const rawDiff = Math.abs(idxA - idxB);
+        const dist = Math.min(rawDiff, 12 - rawDiff); // 0..6
+
+        const pairKey = [a.elementKey, b.elementKey].sort().join("-");
+        let baseLove = 70, baseComm = 70, baseWork = 70;
+        let relation = "توازن متبادل";
+        let pros = "";
+        let tip = "";
+
+        if (idxA === idxB) {
+          baseLove = 82; baseComm = 85; baseWork = 78;
+          relation = "تطابق في الطبيعة (نفس البرج)";
+          pros = `يفهم ${a.name} نظيره بسرعة لأن الدوافع والإيقاع العاطفي متشابهان، مما يخلق شعوراً سريعاً بالألفة.`;
+          tip = `انتبها لتكرار نفس العيوب معاً؛ التوازن يتحقق حين يتنازل أحد الطرفين بهدوء عند التوتر.`;
+        } else if (dist === 4) {
+          // Trine (same element)
+          baseLove = 90; baseComm = 87; baseWork = 84;
+          relation = `تثليث متناغم (عنصر ${a.element} مشترك)`;
+          pros = `تجمع بين ${a.name} و${b.name} كيمياء طبيعية وسلاسة في الفهم المتبادل لأن كلاهما يتكلم لغة العنصر ال${a.element} نفسها.`;
+          tip = `احذرا من الاعتماد الزائد على التشابه فقط؛ وجود خطة واضحة أو هدف مشترك يحفظ حيوية العلاقة.`;
+        } else if (dist === 2) {
+          // Sextile (compatible elements: fire+air or earth+water)
+          baseLove = 85; baseComm = 88; baseWork = 82;
+          relation = `تسديس داعم (${a.element} + ${b.element})`;
+          pros = `يغذّي ${a.name} طاقة ${b.name} بسلاسة؛ حيث تتكامل صفات العنصر ال${a.element} مع ال${b.element} لبناء تفاهم مرن وجذاب.`;
+          tip = `تجنّبا أخذ التفاهم كأمر مسلّم به، وواصلا التعبير عن التقدير المتبادل بوضوح.`;
+        } else if (dist === 6) {
+          // Opposition
+          baseLove = 84; baseComm = 74; baseWork = 79;
+          relation = `تجاذب الأضداد (برجان متقابلان)`;
+          pros = `يرى كل طرف في الآخر ما يكمّله، فتنشأ بين ${a.name} و${b.name} جاذبية قوية وقدرة على تحقيق توازن لافت عند التعاون.`;
+          tip = `الاختلاف في زاوية النظر قد يولّد شدّاً أحياناً؛ الحل هو الحوار الهادئ وتقسيم الأدوار باحترام.`;
+        } else if (dist === 3) {
+          // Square (same modality, tense angle)
+          baseLove = 68; baseComm = 64; baseWork = 72;
+          relation = `تربيع تحفيزي (نفس الطبيعة: ${a.modality})`;
+          pros = `علاقة نشطة تدفع كلا من ${a.name} و${b.name} للنمو والتعلّم وكسر الروتين حين تتفقان على هدف واضح.`;
+          tip = `قد يتصادم العناد أو الإيقاع السريع؛ الصبر والاستماع دون رغبة في فرض الرأي يصنعان الفارق.`;
+        } else if (dist === 5) {
+          // Quincunx
+          baseLove = 66; baseComm = 68; baseWork = 69;
+          relation = `علاقة تكيّف وتعلّم (تباين عناصر)`;
+          pros = `يفتح الترابط بين ${a.name} و${b.name} آفاقاً جديدة غير متوقعة، ويعلّم كل طرف مرونة عالية مع المختلف عنه.`;
+          tip = `تحتاج العلاقة وقتاً أطول لفهم إيقاع الآخر وتوضيح التوقعات مبكراً لتفادي سوء الفهم.`;
+        } else {
+          // Semi-sextile (dist === 1)
+          baseLove = 72; baseComm = 70; baseWork = 75;
+          relation = `تجاور متكامل (تدرّج طاقي)`;
+          pros = `بما أن البرجين متجاوران، يمكن أن يستفيد ${a.name} من واقعية أو حيوية ${b.name} لتوسيع تجربته اليومية.`;
+          tip = `ركّزا على القيم المشتركة وتقبّلا أن طريقة التعبير عن المشاعر تختلف بينكما.`;
+        }
+
+        // Small deterministic element-synergy nudge so every pair feels distinct
+        if (pairKey === "earth-water") {
+          baseWork = Math.min(96, baseWork + 6);
+          baseLove = Math.min(96, baseLove + 3);
+        } else if (pairKey === "air-fire") {
+          baseComm = Math.min(97, baseComm + 5);
+          baseLove = Math.min(96, baseLove + 2);
+        } else if (pairKey === "earth-earth") {
+          baseWork = Math.min(97, baseWork + 8);
+        } else if (pairKey === "water-water") {
+          baseLove = Math.min(97, baseLove + 5);
+        } else if (pairKey === "air-air") {
+          baseComm = Math.min(97, baseComm + 7);
+        } else if (pairKey === "fire-fire") {
+          baseLove = Math.min(95, baseLove + 2);
+          baseWork = Math.max(60, baseWork - 2);
+        }
+
+        const overall = Math.round((baseLove + baseComm + baseWork) / 3);
+        return { a, b, love: baseLove, comm: baseComm, work: baseWork, overall, relation, pros, tip };
+      }
+
+      function renderCompatibility() {
+        const idxA = SIGNS.findIndex((x) => x.id === compatSignA.value);
+        const idxB = SIGNS.findIndex((x) => x.id === compatSignB.value);
+        if (idxA < 0 || idxB < 0) return;
+        const r = computeCompatibility(idxA, idxB);
+
+        document.getElementById("compatOverallPct").textContent = `${r.overall}%`;
+        document.getElementById("compatPairTitle").innerHTML =
+          `<span style="color:${r.a.color}">${r.a.glyph} ${r.a.name}</span> <span class="text-slate-400 mx-1">×</span> <span style="color:${r.b.color}">${r.b.glyph} ${r.b.name}</span>`;
+        document.getElementById("compatRelationBadge").textContent = r.relation;
+
+        document.getElementById("compatLovePct").textContent = `${r.love}%`;
+        document.getElementById("compatLoveBar").style.width = `${r.love}%`;
+        document.getElementById("compatCommPct").textContent = `${r.comm}%`;
+        document.getElementById("compatCommBar").style.width = `${r.comm}%`;
+        document.getElementById("compatWorkPct").textContent = `${r.work}%`;
+        document.getElementById("compatWorkBar").style.width = `${r.work}%`;
+
+        document.getElementById("compatProsText").textContent = r.pros;
+        document.getElementById("compatTipText").textContent = r.tip;
+      }
+
+      compatSignA.addEventListener("change", renderCompatibility);
+      compatSignB.addEventListener("change", renderCompatibility);
+      swapCompatBtn.addEventListener("click", () => {
+        const tmp = compatSignA.value;
+        compatSignA.value = compatSignB.value;
+        compatSignB.value = tmp;
+        renderCompatibility();
+      });
+
+      renderCompatibility();
+
+      // Default date hint empty so users enter their own, with sample button ready
+    })();
+  </script>
+</body>
+</html>

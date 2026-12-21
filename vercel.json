@@ -1,9 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "images": {
-    "sizes": [320, 640, 960, 1280, 1600],
-    "formats": ["image/avif", "image/webp"],
-    "qualities": [65, 75, 85],
+    "sizes": [
+      320,
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "formats": [
+      "image/avif",
+      "image/webp"
+    ],
+    "qualities": [
+      65,
+      75,
+      85
+    ],
     "minimumCacheTTL": 2592000,
     "localPatterns": [
       {
@@ -65,6 +78,13 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/astrology.html",
+      "destination": "/chart/",
+      "permanent": true
     }
   ]
 }
