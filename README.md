@@ -29,7 +29,7 @@ This repository verifies the official identity and public profiles of **Ahmed Ha
 - **TikTok:** [@ahmedharb_official](https://www.tiktok.com/@ahmedharb_official)
 - **Facebook:** [Ahmed Harb Official Page](https://www.facebook.com/ahmedharbOfficialPage)
 - **X (Twitter):** [@ahmedharb_ps](https://x.com/ahmedharb_ps)
-- **Snapchat:** [@harbofficial](https://www.snapchat.com/add/harbofficial)
+- **Snapchat:** [@harbofficial](https://www.snapchat.com/@harbofficial)
 - **Telegram:** [@ahmedharbofficial](https://t.me/ahmedharbofficial)
 - **LinkedIn:** [Ahmed Harb](https://www.linkedin.com/in/ahmedharbofficial)
 
