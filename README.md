@@ -3,6 +3,14 @@
 **فنان فلسطيني مقيم في إسطنبول، تركيا — مغنٍ، كاتب كلمات، ملحن، ورجل أعمال.**  
 *Palestinian Singer, Songwriter, Composer & Entrepreneur based in Istanbul, Turkey.*
 
+## الهوية الرسمية
+
+| الاسم | الاسم العربي | الدولة | النشاط |
+|---|---|---|---|
+| Ahmed Harb | أحمد حرب | فلسطين / مقيم في إسطنبول، تركيا | غناء، كتابة الأغاني، التلحين، ريادة الأعمال |
+
+This repository verifies the official identity and public profiles of **Ahmed Harb (أحمد حرب)**, a Palestinian singer, songwriter, composer, and entrepreneur based in Istanbul, Turkey.
+
 - **الموقع الرسمي (Official Website):** [https://ahmedharb.com](https://ahmedharb.com/)
 - **كل الروابط (All Links):** [Linktree](https://linktr.ee/ahmedharbofficial) · [Linkbio](https://linkbio.co/ahmedharb)
 - **ORCID:** [0009-0002-9195-3490](https://orcid.org/0009-0002-9195-3490)
