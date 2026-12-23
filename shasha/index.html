@@ -123,6 +123,7 @@
         <button type="button" data-nav="library" class="nav-btn px-3 py-2 rounded-lg text-xs xl:text-sm font-display font-semibold transition-colors text-slate-300 hover:text-white hover:bg-white/5" data-i18n="navLibrary">المكتبة</button>
         <button type="button" data-nav="top" class="nav-btn px-3 py-2 rounded-lg text-xs xl:text-sm font-display font-semibold transition-colors text-slate-300 hover:text-white hover:bg-white/5" data-i18n="navTop">الأفضل</button>
         <button type="button" data-nav="news" class="nav-btn px-3 py-2 rounded-lg text-xs xl:text-sm font-display font-semibold transition-colors text-slate-300 hover:text-white hover:bg-white/5" data-i18n="navNews">الأخبار</button>
+        <button type="button" data-nav="industry-news" class="nav-btn px-3 py-2 rounded-lg text-xs xl:text-sm font-display font-semibold transition-colors text-slate-300 hover:text-white hover:bg-white/5" data-i18n="navIndustryNews">فنون واقتصاد</button>
         <button type="button" data-nav="mylist" class="nav-btn px-3 py-2 rounded-lg text-xs xl:text-sm font-display font-semibold transition-colors text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-1.5">
           <span data-i18n="navMyList">قائمتي</span>
           <span id="watchlist-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-cinema-crimson text-white">0</span>
@@ -181,6 +182,7 @@
       <button type="button" data-nav="library" class="mobile-nav-btn text-start px-3 py-2 rounded-lg text-xs font-display font-semibold text-slate-300 hover:bg-white/5" data-i18n="navLibrary">المكتبة</button>
       <button type="button" data-nav="top" class="mobile-nav-btn text-start px-3 py-2 rounded-lg text-xs font-display font-semibold text-slate-300 hover:bg-white/5" data-i18n="navTop">الأفضل</button>
       <button type="button" data-nav="news" class="mobile-nav-btn text-start px-3 py-2 rounded-lg text-xs font-display font-semibold text-slate-300 hover:bg-white/5" data-i18n="navNews">الأخبار</button>
+      <button type="button" data-nav="industry-news" class="mobile-nav-btn text-start px-3 py-2 rounded-lg text-xs font-display font-semibold text-slate-300 hover:bg-white/5" data-i18n="navIndustryNews">فنون واقتصاد</button>
       <button type="button" data-nav="mylist" class="mobile-nav-btn text-start px-3 py-2 rounded-lg text-xs font-display font-semibold text-slate-300 hover:bg-white/5" data-i18n="navMyList">قائمتي</button>
       <button type="button" data-nav="admin" class="mobile-nav-btn text-start px-3 py-2 rounded-lg text-xs font-display font-semibold text-amber-300 hover:bg-cinema-gold/10" data-i18n="navAdmin">لوحة الإدارة</button>
       <button type="button" data-open-plans class="col-span-2 text-center px-3 py-2 rounded-lg text-xs font-display font-bold bg-cinema-gold text-cinema-bg mt-1" data-i18n="navPlans">خطط الاشتراك</button>
@@ -212,6 +214,7 @@
             <button type="button" data-nav="library" class="hover:text-cinema-gold" data-i18n="navLibrary">المكتبة</button>
             <button type="button" data-nav="top" class="hover:text-cinema-gold" data-i18n="navTop">الأفضل</button>
             <button type="button" data-nav="news" class="hover:text-cinema-gold" data-i18n="navNews">الأخبار</button>
+            <button type="button" data-nav="industry-news" class="hover:text-cinema-gold" data-i18n="navIndustryNews">فنون واقتصاد</button>
           </div>
         </div>
         <div>
@@ -341,6 +344,7 @@
         navLibrary: 'المكتبة',
         navTop: 'الأفضل',
         navNews: 'الأخبار',
+        navIndustryNews: 'فنون واقتصاد',
         navMyList: 'قائمتي',
         navAdmin: 'الإدارة',
         navPlans: 'خطط الاشتراك',
@@ -372,6 +376,7 @@
         navLibrary: 'Library',
         navTop: 'Top Lists',
         navNews: 'News',
+        navIndustryNews: 'Arts & Business',
         navMyList: 'My List',
         navAdmin: 'Admin',
         navPlans: 'Plans',
@@ -1385,6 +1390,42 @@
         </section>`;
     }
 
+    function renderIndustryNewsView() {
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10" aria-labelledby="industry-news-page-title">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <h1 id="industry-news-page-title" class="font-display font-black text-2xl sm:text-3xl text-white flex items-center gap-2"><i data-lucide="newspaper" class="w-7 h-7 text-cinema-gold"></i>${t('industryNews')}</h1>
+              <p class="text-sm text-cinema-muted mt-1">${t('industryNewsSub')}</p>
+            </div>
+            <span class="text-xs px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/20">مصادر موثوقة · روابط أصلية</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="rounded-2xl border border-cinema-border bg-cinema-surface p-4 sm:p-5">
+              <h2 class="font-display font-black text-lg text-white flex items-center gap-2 mb-4"><i data-lucide="sparkles" class="w-5 h-5 text-cinema-gold"></i>${db.lang === 'en' ? 'Arts News' : 'أخبار فنية'}</h2>
+              <div class="space-y-3">
+                ${[
+                  {cat:'صناعة الترفيه', date:'تغطية 2026', title:'تغطية Variety لأبرز تحولات صناعة السينما والتلفزيون', source:'Variety', url:'https://variety.com/2026/page/20/', icon:'film'},
+                  {cat:'هوليوود', date:'تحديث مستمر', title:'أحدث أخبار الإنتاج والجوائز وصناعة الترفيه العالمية', source:'The Hollywood Reporter', url:'https://www.hollywoodreporter.com/', icon:'clapperboard'},
+                  {cat:'ألعاب وترفيه', date:'16 ديسمبر 2026', title:'صندوق الاستثمارات العامة يعلن دمج EA مع Savvy Games Group', source:'The National', url:'https://www.thenationalnews.com/business/2026/12/16/saudi-arabias-pif-to-merge-ea-with-savvy-to-create-video-gaming-major/', icon:'gamepad-2'}
+                ].map(n => `<a href="${n.url}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3 rounded-xl border border-cinema-border/80 bg-cinema-card p-3.5 transition-all hover:-translate-y-0.5 hover:border-cinema-gold/50"><span class="w-11 h-11 shrink-0 rounded-xl bg-cinema-gold/15 text-cinema-gold flex items-center justify-center"><i data-lucide="${n.icon}" class="w-5 h-5"></i></span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 text-[10px] text-cinema-gold"><b>${n.cat}</b><span class="text-slate-600">•</span>${n.date}</span><strong class="block mt-1 text-sm leading-snug text-white group-hover:text-cinema-gold">${n.title}</strong><span class="inline-flex items-center gap-1 mt-2 text-[10px] text-slate-400"><i data-lucide="external-link" class="w-3 h-3"></i>${n.source} · قراءة الخبر</span></span></a>`).join('')}
+              </div>
+            </div>
+            <div class="rounded-2xl border border-cinema-border bg-cinema-surface p-4 sm:p-5">
+              <h2 class="font-display font-black text-lg text-white flex items-center gap-2 mb-4"><i data-lucide="chart-no-axes-combined" class="w-5 h-5 text-emerald-300"></i>${db.lang === 'en' ? 'Business News' : 'أخبار اقتصادية'}</h2>
+              <div class="space-y-3">
+                ${[
+                  {cat:'الطاقة والأسواق', date:'22 ديسمبر 2026', title:'السعودية تؤكد دورها في دعم استقرار أسواق الطاقة العالمية', source:'Reuters', url:'https://www.reuters.com/world/middle-east/saudi-arabia-affirms-pivotal-role-supporting-energy-markets-reliability-of-supplies-2026-12-22/', icon:'factory'},
+                  {cat:'الأسواق الخليجية', date:'20 ديسمبر 2026', title:'الأسهم الخليجية تغلق على ارتفاع والسوق السعودية تمدد تعافيها', source:'Reuters', url:'https://www.reuters.com/world/middle-east/most-gulf-stocks-close-higher-saudi-shares-extend-rebound-2026-12-20/', icon:'trending-up'},
+                  {cat:'الاقتصاد السعودي', date:'تحديث مستمر', title:'متابعة أخبار الاقتصاد السعودي وتطوراته عبر Arab News', source:'Arab News', url:'https://www.arabnews.com/tag/saudi-economy', icon:'landmark'}
+                ].map(n => `<a href="${n.url}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3 rounded-xl border border-cinema-border/80 bg-cinema-card p-3.5 transition-all hover:-translate-y-0.5 hover:border-emerald-400/50"><span class="w-11 h-11 shrink-0 rounded-xl bg-emerald-400/10 text-emerald-300 flex items-center justify-center"><i data-lucide="${n.icon}" class="w-5 h-5"></i></span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 text-[10px] text-emerald-300"><b>${n.cat}</b><span class="text-slate-600">•</span>${n.date}</span><strong class="block mt-1 text-sm leading-snug text-white group-hover:text-emerald-200">${n.title}</strong><span class="inline-flex items-center gap-1 mt-2 text-[10px] text-slate-400"><i data-lucide="external-link" class="w-3 h-3"></i>${n.source} · قراءة الخبر</span></span></a>`).join('')}
+              </div>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-4">تُفتح الأخبار من مصادرها الأصلية، وقد تتغير الإتاحة حسب الناشر والتاريخ.</p>
+        </section>`;
+    }
+
     function renderNewsView() {
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -1981,6 +2022,7 @@
       else if (state.view === 'library') main.innerHTML = renderLibraryView();
       else if (state.view === 'top') main.innerHTML = renderTopView();
       else if (state.view === 'news') main.innerHTML = renderNewsView();
+      else if (state.view === 'industry-news') main.innerHTML = renderIndustryNewsView();
       else if (state.view === 'mylist') main.innerHTML = renderMyListView();
       else if (state.view === 'admin') main.innerHTML = renderAdminView();
       syncHeaderState();
