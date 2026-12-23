@@ -333,6 +333,42 @@ html[dir="ltr"] .hero-bg::after {
   text-shadow: 0 0 32px rgba(255, 113, 135, 0.24);
 }
 
+.hero-shasha-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: -4px 0 22px;
+  padding: 10px 14px;
+  border: 1px solid rgba(124, 92, 255, 0.48);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.2), rgba(41, 211, 200, 0.1));
+  color: #fff;
+  text-decoration: none;
+  transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+
+.hero-shasha-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(41, 211, 200, 0.16));
+}
+
+.hero-shasha-link strong,
+.hero-shasha-link small { display: block; }
+.hero-shasha-link strong { font-size: 14px; color: #fff; }
+.hero-shasha-link small { margin-top: 2px; color: #b9c4dc; font-size: 11px; }
+.hero-shasha-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--gold), #ff7187);
+  color: #090b14;
+  font-size: 12px;
+}
+
 .hero p {
   font-size: 17px;
   color: #d6d9e8;
