@@ -68,6 +68,12 @@
     }
     .poster-card:hover .poster-img { transform: scale(1.045); }
     .poster-img { transition: transform 0.45s cubic-bezier(.22,1,.36,1); }
+    .curated-poster { aspect-ratio: 2 / 3; background: #0b0f17; }
+    .curated-poster img { transition: transform .55s cubic-bezier(.22,1,.36,1), filter .35s ease; }
+    .curated-card:hover .curated-poster img { transform: scale(1.06); filter: saturate(1.12) contrast(1.04); }
+    .curated-card .poster-shade { background: linear-gradient(180deg, rgba(5,7,12,.05) 22%, rgba(5,7,12,.82) 78%, rgba(5,7,12,.98) 100%); }
+    .curated-card { box-shadow: 0 12px 32px rgba(0,0,0,.16); }
+    .curated-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,.3); }
     .modal-backdrop {
       background: rgba(3, 5, 9, 0.85);
       backdrop-filter: blur(8px);
@@ -1172,19 +1178,22 @@
             </div>
             <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/20">روابط رسمية</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             ${[
-              { title: 'التاج — The Crown', type: 'مسلسل · Netflix', url: 'https://www.netflix.com/title/80025678', note: 'مشاهدة مباشرة' },
-              { title: 'البورصة — The Exchange', type: 'مسلسل كويتي · Netflix', url: 'https://www.netflix.com/title/81455844', note: 'مشاهدة مباشرة' },
-              { title: 'مدرسة الروابي للبنات', type: 'مسلسل عربي · Netflix', url: 'https://www.netflix.com/title/81034661', note: 'مشاهدة مباشرة' },
-              { title: 'أفاتار — Avatar', type: 'فيلم · Disney+', url: 'https://www.disneyplus.com/movies/avatar/2YOnkRN4LwZZ', note: 'مشاهدة مباشرة' },
-              { title: 'بين النجوم — Interstellar', type: 'فيلم · Apple TV', url: 'https://tv.apple.com/us/movie/interstellar/umc.cmc.1vrwat5k1ucm5k42q97ioqyq3', note: 'صفحة المشاهدة الرسمية' }
+              { title: 'التاج — The Crown', type: 'مسلسل · Netflix', url: 'https://www.netflix.com/title/80025678', note: 'مشاهدة مباشرة', image: 'posters/the-crown.jpg' },
+              { title: 'البورصة — The Exchange', type: 'مسلسل كويتي · Netflix', url: 'https://www.netflix.com/title/81455844', note: 'مشاهدة مباشرة', image: 'posters/the-exchange.jpg' },
+              { title: 'مدرسة الروابي للبنات', type: 'مسلسل عربي · Netflix', url: 'https://www.netflix.com/title/81034661', note: 'مشاهدة مباشرة', image: 'posters/alrawabi.jpg' },
+              { title: 'أفاتار — Avatar', type: 'فيلم · Disney+', url: 'https://www.disneyplus.com/movies/avatar/2YOnkRN4LwZZ', note: 'مشاهدة مباشرة', image: 'posters/avatar.svg' },
+              { title: 'بين النجوم — Interstellar', type: 'فيلم · Apple TV', url: 'https://tv.apple.com/us/movie/interstellar/umc.cmc.1vrwat5k1ucm5k42q97ioqyq3', note: 'صفحة المشاهدة الرسمية', image: 'posters/interstellar.svg' }
             ].map(pick => `
-              <a href="${pick.url}" target="_blank" rel="noopener noreferrer" class="group bg-cinema-card border border-cinema-border hover:border-cinema-gold/60 rounded-2xl p-4 transition-colors">
-                <div class="w-10 h-10 rounded-xl bg-cinema-gold/15 text-cinema-gold flex items-center justify-center mb-3"><i data-lucide="play-circle" class="w-5 h-5"></i></div>
-                <h3 class="font-display font-bold text-sm text-white leading-snug group-hover:text-cinema-gold">${pick.title}</h3>
-                <p class="text-[11px] text-slate-400 mt-2">${pick.type}</p>
-                <span class="inline-flex items-center gap-1 text-[10px] text-emerald-300 mt-3"><i data-lucide="external-link" class="w-3 h-3"></i>${pick.note}</span>
+              <a href="${pick.url}" target="_blank" rel="noopener noreferrer" class="curated-card group relative overflow-hidden rounded-2xl border border-cinema-border bg-cinema-card transition-all duration-300">
+                <div class="curated-poster relative overflow-hidden">
+                  <img src="${pick.image}" alt="بوستر تحريري لـ ${pick.title}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                  <div class="poster-shade absolute inset-0"></div>
+                  <span class="absolute top-2 start-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[9px] font-display font-bold text-emerald-200 backdrop-blur-sm"><i data-lucide="badge-check" class="w-3 h-3"></i>رسمي</span>
+                  <div class="absolute inset-x-3 bottom-3"><h3 class="font-display font-bold text-sm text-white leading-snug group-hover:text-cinema-gold">${pick.title}</h3><p class="text-[10px] text-slate-300 mt-1">${pick.type}</p></div>
+                </div>
+                <div class="flex items-center justify-between gap-2 px-3 py-2.5"><span class="inline-flex items-center gap-1 text-[10px] text-emerald-300"><i data-lucide="external-link" class="w-3 h-3"></i>${pick.note}</span><i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-500 group-hover:text-cinema-gold"></i></div>
               </a>`).join('')}
           </div>
           <p class="text-[10px] text-slate-500 mt-3">تتغير حقوق العرض حسب الدولة والتاريخ. قد يتطلب الرابط تسجيل الدخول أو اشتراكًا في المنصة.</p>
@@ -1202,31 +1211,23 @@
             </div>
             <span class="text-[10px] px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/20">١٠ اختيارات</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             ${[
-              { title: 'ما وراء الطبيعة — Paranormal', type: 'رعب · مسلسل عربي', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/80214886', trailer: 'https://www.youtube.com/watch?v=LFtRkDC7aHc' },
-              { title: 'مسكون منزل هيل — The Haunting of Hill House', type: 'رعب · مسلسل', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/80189221', trailer: 'https://www.youtube.com/watch?v=3eqxXqJDmcY' },
-              { title: 'قداس منتصف الليل — Midnight Mass', type: 'رعب · مسلسل', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/81083626', trailer: 'https://www.youtube.com/watch?v=89UV8vmWXlY' },
-              { title: 'صندوق الطيور — Bird Box', type: 'رعب · فيلم', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/80196789', trailer: 'https://www.youtube.com/watch?v=INJ2bPFy108' },
-              { title: 'مسكون منزل بلي — The Haunting of Bly Manor', type: 'رعب · مسلسل', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/81237854', trailer: '' },
-              { title: 'دارك — Dark', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/80100172', trailer: 'https://www.youtube.com/watch?v=ESEUoa-mz2c' },
-              { title: 'أجساد — Bodies', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/81252916', trailer: 'https://www.youtube.com/watch?v=RyZjIPB8paw' },
-              { title: 'لوبين — Lupin', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/80994082', trailer: 'https://www.youtube.com/watch?v=ga0iTWXCGa0' },
-              { title: 'رجل الكستناء — The Chestnut Man', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/81039388', trailer: '' },
-              { title: 'الخاطئ — The Sinner', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/80175802', trailer: '' }
+              { title: 'ما وراء الطبيعة — Paranormal', type: 'رعب · مسلسل عربي', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/80214886', trailer: 'https://www.youtube.com/watch?v=LFtRkDC7aHc', image: 'posters/paranormal.svg' },
+              { title: 'مسكون منزل هيل — The Haunting of Hill House', type: 'رعب · مسلسل', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/80189221', trailer: 'https://www.youtube.com/watch?v=3eqxXqJDmcY', image: 'posters/hill-house.svg' },
+              { title: 'قداس منتصف الليل — Midnight Mass', type: 'رعب · مسلسل', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/81083626', trailer: 'https://www.youtube.com/watch?v=89UV8vmWXlY', image: 'posters/midnight-mass.svg' },
+              { title: 'صندوق الطيور — Bird Box', type: 'رعب · فيلم', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/80196789', trailer: 'https://www.youtube.com/watch?v=INJ2bPFy108', image: 'posters/bird-box.svg' },
+              { title: 'مسكون منزل بلي — The Haunting of Bly Manor', type: 'رعب · مسلسل', genre: 'رعب', url: 'https://www.netflix.com/sa-en/title/81237854', trailer: '', image: 'posters/bly-manor.svg' },
+              { title: 'دارك — Dark', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/80100172', trailer: 'https://www.youtube.com/watch?v=ESEUoa-mz2c', image: 'posters/dark.svg' },
+              { title: 'أجساد — Bodies', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/81252916', trailer: 'https://www.youtube.com/watch?v=RyZjIPB8paw', image: 'posters/bodies.svg' },
+              { title: 'لوبين — Lupin', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/80994082', trailer: 'https://www.youtube.com/watch?v=ga0iTWXCGa0', image: 'posters/lupin.svg' },
+              { title: 'رجل الكستناء — The Chestnut Man', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/81039388', trailer: '', image: 'posters/chestnut-man.svg' },
+              { title: 'الخاطئ — The Sinner', type: 'غموض · مسلسل', genre: 'غموض', url: 'https://www.netflix.com/sa-en/title/80175802', trailer: '', image: 'posters/the-sinner.svg' }
             ].map(pick => `
-              <div class="group bg-cinema-card border border-cinema-border hover:border-cinema-crimson/60 rounded-2xl p-4 transition-colors">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-10 h-10 rounded-xl bg-cinema-crimson/15 text-rose-300 flex items-center justify-center"><i data-lucide="scan-eye" class="w-5 h-5"></i></div>
-                  <span class="text-[10px] px-2 py-1 rounded-full bg-white/5 text-slate-300">${pick.genre}</span>
-                </div>
-                <h3 class="font-display font-bold text-sm text-white leading-snug group-hover:text-rose-300">${pick.title}</h3>
-                <p class="text-[11px] text-slate-400 mt-2">${pick.type}</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                  <a href="${pick.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-emerald-300 hover:underline"><i data-lucide="external-link" class="w-3 h-3"></i>Netflix</a>
-                  ${pick.trailer ? `<a href="${pick.trailer}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-slate-300 hover:underline"><i data-lucide="youtube" class="w-3 h-3"></i>الإعلان</a>` : ''}
-                </div>
-              </div>`).join('')}
+              <article class="curated-card group relative overflow-hidden rounded-2xl border border-cinema-border bg-cinema-card transition-all duration-300">
+                <div class="curated-poster relative overflow-hidden"><img src="${pick.image}" alt="بوستر تحريري لـ ${pick.title}" class="w-full h-full object-cover" loading="lazy" decoding="async" /><div class="poster-shade absolute inset-0"></div><span class="absolute top-2 start-2 text-[9px] px-2 py-1 rounded-full bg-black/55 text-rose-200 backdrop-blur-sm">${pick.genre}</span><div class="absolute inset-x-3 bottom-3"><h3 class="font-display font-bold text-sm text-white leading-snug group-hover:text-rose-300">${pick.title}</h3><p class="text-[10px] text-slate-300 mt-1">${pick.type}</p></div></div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5"><a href="${pick.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-emerald-300 hover:underline"><i data-lucide="external-link" class="w-3 h-3"></i>مشاهدة مباشرة</a>${pick.trailer ? `<a href="${pick.trailer}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] text-slate-300 hover:underline"><i data-lucide="youtube" class="w-3 h-3"></i>الإعلان</a>` : ''}</div>
+              </article>`).join('')}
           </div>
           <p class="text-[10px] text-slate-500 mt-3">تتغير حقوق العرض حسب الدولة والتاريخ. الروابط تقود إلى صفحات رسمية، وقد تتطلب اشتراكًا في المنصة.</p>
         </section>
