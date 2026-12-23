@@ -86,5 +86,11 @@
       "destination": "/chart/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/shasha",
+      "destination": "/shasha/index.html"
+    }
   ]
 }
