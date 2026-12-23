@@ -367,6 +367,10 @@
         latestNews: 'آخر الأخبار السينمائية والفنية',
         industryNews: 'الأخبار الفنية والاقتصادية',
         industryNewsSub: 'تغطية مختارة من مصادر إعلامية موثوقة حول صناعة الترفيه والاقتصاد.',
+        mainSections: 'الأقسام الرئيسية',
+        dramaSection: 'الدراما',
+        horrorSection: 'الرعب والغموض',
+        artsBusinessSection: 'فنون واقتصاد',
         boxOffice: 'قمة شباك التذاكر العالمي 2026',
         viewAll: 'عرض الكل',
       },
@@ -399,6 +403,10 @@
         latestNews: 'Latest Cinema & Entertainment News',
         industryNews: 'Arts & Business News',
         industryNewsSub: 'Selected coverage from trusted media about entertainment and the economy.',
+        mainSections: 'Main Sections',
+        dramaSection: 'Drama',
+        horrorSection: 'Horror & Mystery',
+        artsBusinessSection: 'Arts & Business',
         boxOffice: '2026 Global Box Office Leaders',
         viewAll: 'View All',
       }
@@ -1088,6 +1096,32 @@
                 <button type="button" data-hero-slide="${idx}" aria-label="Slide ${idx+1}" class="h-1.5 rounded-full transition-all ${idx === (state.heroIdx % slides.length) ? 'w-8 bg-cinema-gold' : 'w-3 bg-white/30 hover:bg-white/60'}"></button>
               `).join('')}
             </div>
+          </div>
+        </section>
+
+        <!-- Main Sections -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8" aria-labelledby="main-sections-title">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="main-sections-title" class="font-display font-black text-xl sm:text-2xl text-white flex items-center gap-2">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-cinema-gold"></i><span>${t('mainSections')}</span>
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <button type="button" data-nav="library" class="group text-start rounded-2xl border border-cinema-border bg-gradient-to-br from-amber-500/15 via-cinema-card to-cinema-card p-4 sm:p-5 transition-all hover:-translate-y-1 hover:border-cinema-gold/60">
+              <span class="w-11 h-11 rounded-xl bg-cinema-gold/15 text-cinema-gold flex items-center justify-center mb-4"><i data-lucide="clapperboard" class="w-5 h-5"></i></span>
+              <strong class="block font-display font-black text-base text-white group-hover:text-cinema-gold">${t('dramaSection')}</strong>
+              <span class="block text-xs text-slate-400 mt-1">أفلام ومسلسلات درامية مختارة</span>
+            </button>
+            <button type="button" data-nav="library" class="group text-start rounded-2xl border border-cinema-border bg-gradient-to-br from-rose-500/15 via-cinema-card to-cinema-card p-4 sm:p-5 transition-all hover:-translate-y-1 hover:border-rose-400/60">
+              <span class="w-11 h-11 rounded-xl bg-rose-400/15 text-rose-300 flex items-center justify-center mb-4"><i data-lucide="ghost" class="w-5 h-5"></i></span>
+              <strong class="block font-display font-black text-base text-white group-hover:text-rose-300">${t('horrorSection')}</strong>
+              <span class="block text-xs text-slate-400 mt-1">اختيارات الرعب والغموض</span>
+            </button>
+            <button type="button" data-nav="industry-news" class="group text-start rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/15 via-cinema-card to-cinema-card p-4 sm:p-5 transition-all hover:-translate-y-1 hover:border-sky-300/70">
+              <span class="w-11 h-11 rounded-xl bg-sky-400/15 text-sky-200 flex items-center justify-center mb-4"><i data-lucide="newspaper" class="w-5 h-5"></i></span>
+              <strong class="block font-display font-black text-base text-white group-hover:text-sky-200">${t('artsBusinessSection')}</strong>
+              <span class="block text-xs text-slate-400 mt-1">أخبار الفن والاقتصاد من مصادر موثوقة</span>
+            </button>
           </div>
         </section>
 
