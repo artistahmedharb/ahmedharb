@@ -1,25 +1,94 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { useState } from "react";
+import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play, Sparkles } from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const whatsapp = "https://wa.me/201000000000?text=" + encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.");
+const platforms = [
+  { name: "YouTube", label: "شاهد الفيديو", href: "https://www.youtube.com/" },
+  { name: "Spotify", label: "استمع على Spotify", href: "https://open.spotify.com/" },
+  { name: "Anghami", label: "استمع على أنغامي", href: "https://www.anghami.com/" },
+];
+const archive = [
+  { no: "01", title: "قالت حبيبي", meta: "الأغنية الجديدة · 2026", featured: true },
+  { no: "02", title: "إصدار قادم", meta: "قريبًا", featured: false },
+  { no: "03", title: "من الأرشيف", meta: "اختيار أحمد حرب", featured: false },
+];
+
+function VideoFacade() {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="video-facade" aria-label="مشغل قالت حبيبي">
+      {loaded ? (
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="قالت حبيبي — أحمد حرب" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+      ) : (
+        <button className="video-placeholder" onClick={() => setLoaded(true)} aria-label="تشغيل الفيديو">
+          <span className="play-disc"><Play fill="currentColor" size={22} /></span>
+          <span className="video-note">شغّل الفيديو عند استعدادك</span>
+        </button>
+      )}
+      <span className="video-index">AH / 01</span>
+    </div>
+  );
+}
+
+function TrackCard({ item }: { item: typeof archive[number] }) {
+  return (
+    <article className={item.featured ? "track-card featured" : "track-card"}>
+      <span className="track-no">{item.no}</span>
+      <div><h3>{item.title}</h3><p>{item.meta}</p></div>
+      <span className="track-arrow">{item.featured ? <Headphones size={18} /> : <ArrowUpLeft size={18} />}</span>
+    </article>
+  );
+}
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "MusicGroup", "@id": "https://ahmedharb.com/#artist", "name": "أحمد حرب", "url": "https://ahmedharb.com/", "genre": "Arabic pop", "sameAs": platforms.map((platform) => platform.href) },
+      { "@type": "MusicRecording", "@id": "https://ahmedharb.com/#qalat-habibi", "name": "قالت حبيبي", "byArtist": { "@id": "https://ahmedharb.com/#artist" }, "datePublished": "2026", "inLanguage": "ar" },
+    ],
+  };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <>
+      <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      <main className="site-shell">
+      <nav className="nav container">
+        <a className="wordmark" href="/" aria-label="أحمد حرب الصفحة الرئيسية"><span>AH</span> أحمد حرب</a>
+        <div className="nav-links"><a href="#archive">الأرشيف</a><a href="#platforms">المنصات</a><a className="nav-studio" href="/studio">الاستوديو المجاني <Sparkles size={14} /></a></div>
+      </nav>
+
+      <section className="hero container">
+        <div className="hero-copy">
+          <p className="eyebrow">الموقع الرسمي / الفنان</p>
+          <h1>الصوت الذي<br /><em>يبقى</em> معك.</h1>
+          <p className="hero-lede">أحمد حرب. أغنيات تخرج من القلب وتصل بلا وسيط.</p>
+          <a className="primary-cta" href="#latest"><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
+          <a className="whatsapp-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17} /> للحجز والتعاون الفني</a>
+        </div>
+        <div className="hero-mark"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-monogram">AH</div><span>صوت / إحساس / حكاية</span></div>
+      </section>
+
+      <section id="latest" className="latest container">
+        <div className="section-kicker"><span>01</span><span>الإصدار الأحدث</span></div>
+        <div className="latest-grid">
+          <div className="release-copy"><p className="eyebrow">Single · 2026</p><h2>قالت<br /><em>حبيبي</em></h2><p>أغنية عن تلك الكلمة التي تغيّر شكل اليوم كله. اسمعها الآن على منصتك المفضلة.</p><a className="text-link" href="#platforms">كل المنصات <ArrowUpLeft size={17} /></a></div>
+          <VideoFacade />
+        </div>
+      </section>
+
+      <section id="archive" className="archive container">
+        <div className="section-heading"><div><p className="eyebrow">كل ما صدر</p><h2>الأرشيف</h2></div><span className="archive-count">03 إصدارات</span></div>
+        <div className="track-list">{archive.map(item => <TrackCard key={item.no} item={item} />)}</div>
+      </section>
+
+      <section id="platforms" className="platforms container">
+        <div className="section-heading"><div><p className="eyebrow">استمع رسميًا</p><h2>المنصات</h2></div><Headphones size={28} /></div>
+        <div className="platform-list">{platforms.map(platform => <a key={platform.name} href={`${platform.href}?utm_source=ahmedharb&utm_medium=official_site&utm_campaign=qalat_habibi`} target="_blank" rel="noreferrer" className="platform-row"><span>{platform.name}</span><span>{platform.label} <ExternalLink size={15} /></span></a>)}</div>
+      </section>
+
+      <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
       </main>
-    </div>
+    </>
   );
 }
