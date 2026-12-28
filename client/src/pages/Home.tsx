@@ -13,6 +13,13 @@ const archive = [
   { no: "02", title: "إصدار قادم", meta: "قريبًا", featured: false },
   { no: "03", title: "من الأرشيف", meta: "اختيار أحمد حرب", featured: false },
 ];
+const teaserClips = [
+  { no: "01", title: "الأغنية الأولى", href: "https://vt.tiktok.com/ZS9m6bBrUyKFE-bGrlX/" },
+  { no: "02", title: "الأغنية الثانية", href: "https://vt.tiktok.com/ZS9m6bxR6Usr7-nLTbj/" },
+  { no: "03", title: "الأغنية الثالثة", href: "https://vt.tiktok.com/ZS9m6bH4jjRgp-bfZt2/" },
+  { no: "04", title: "شوق", href: "https://vt.tiktok.com/ZStY7qjTw/" },
+  { no: "05", title: "مكتوب على جبينك بطل (Remix)", href: "https://vt.tiktok.com/ZStYvN3Vs/" },
+];
 
 function VideoFacade() {
   const [loaded, setLoaded] = useState(false);
@@ -38,6 +45,16 @@ function TrackCard({ item }: { item: typeof archive[number] }) {
       <div><h3>{item.title}</h3><p>{item.meta}</p></div>
       <span className="track-arrow">{item.featured ? <Headphones size={18} /> : <ArrowUpLeft size={18} />}</span>
     </article>
+  );
+}
+
+function TeaserCard({ item }: { item: typeof teaserClips[number] }) {
+  return (
+    <a className="teaser-card" href={item.href} target="_blank" rel="noreferrer" onClick={() => trackConversion("teaser_click", { release: item.title, platform: "tiktok" })}>
+      <span className="track-no">{item.no}</span>
+      <div><h3>{item.title}</h3><p>مقطع تشويقي · الإصدار الكامل قريبًا</p></div>
+      <span className="track-arrow"><ExternalLink size={17} /></span>
+    </a>
   );
 }
 
@@ -76,6 +93,11 @@ export default function Home() {
           <div className="release-copy"><p className="eyebrow">Single · 2026</p><h2>قالت<br /><em>حبيبي</em></h2><p>أغنية عن تلك الكلمة التي تغيّر شكل اليوم كله. اسمعها الآن على منصتك المفضلة.</p><a className="text-link" href="#platforms">كل المنصات <ArrowUpLeft size={17} /></a></div>
           <VideoFacade />
         </div>
+      </section>
+
+      <section id="new-clips" className="teasers container">
+        <div className="section-heading"><div><p className="eyebrow">قبل الإصدار الكامل</p><h2>مقاطع جديدة</h2></div><span className="archive-count">05 مقاطع</span></div>
+        <div className="teaser-list">{teaserClips.map(item => <TeaserCard key={item.no} item={item} />)}</div>
       </section>
 
       <section id="archive" className="archive container">
