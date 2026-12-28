@@ -4,9 +4,10 @@ import { trackConversion } from "@/lib/analytics";
 
 const whatsapp = "https://wa.me/201000000000?text=" + encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.");
 const platforms = [
-  { name: "YouTube", label: "شاهد الفيديو", href: "https://www.youtube.com/" },
-  { name: "Spotify", label: "استمع على Spotify", href: "https://open.spotify.com/" },
-  { name: "Anghami", label: "استمع على أنغامي", href: "https://www.anghami.com/" },
+  { name: "YouTube", label: "قناة أحمد حرب", href: "https://www.youtube.com/@ahmedharbOfficialPage" },
+  { name: "Spotify", label: "استمع على Spotify", href: "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ" },
+  { name: "Apple Music", label: "استمع على Apple Music", href: "https://music.apple.com/tr/artist/ahmed-harb/1768548127" },
+  { name: "SoundCloud", label: "استمع على SoundCloud", href: "https://on.soundcloud.com/4nYY7qWKc7QW2Ablom" },
 ];
 const archive = [
   { no: "01", title: "قالت حبيبي", meta: "إصدار سابق · 2026", featured: false },
@@ -31,11 +32,12 @@ function VideoFacade() {
         <iframe src="https://www.youtube.com/embed/kSyJH1yUung?autoplay=1" title="فلسطين بلادي - الموهبة أحمد حرب" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
       ) : (
         <button className="video-placeholder" onClick={() => { trackConversion("video_start", { release: "palestine_biladi", platform: "youtube" }); setLoaded(true); }} aria-label="تشغيل فلسطين بلادي على YouTube">
+          <img className="video-cover" src="/images/palestine-biladi-video.webp" width={800} height={450} loading="lazy" decoding="async" alt="" />
           <span className="play-disc"><Play fill="currentColor" size={22} /></span>
-          <span className="video-note">فلسطين بلادي · من قناة أحمد حرب</span>
+          <span className="video-note">شاهد على YouTube</span>
         </button>
       )}
-      <span className="video-index">YouTube / AH</span>
+      {!loaded && <span className="video-index" dir="ltr">AHMED HARB / YouTube</span>}
     </div>
   );
 }
@@ -70,31 +72,39 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      <main className="site-shell">
-      <nav className="nav container">
+      <main className="site-shell channel-site">
+      <nav className="nav container" aria-label="التنقل الرئيسي">
         <a className="wordmark" href="/" aria-label="أحمد حرب الصفحة الرئيسية"><span>AH</span> أحمد حرب</a>
         <div className="nav-links"><a href="#archive">الأرشيف</a><a href="#platforms">المنصات</a><a className="nav-studio" href="/studio">الاستوديو المجاني <Sparkles size={14} /></a></div>
       </nav>
 
       <section className="hero container">
         <div className="hero-copy">
-          <p className="eyebrow">الموقع الرسمي / الفنان</p>
-          <h1>الصوت الذي<br /><em>يبقى</em> معك.</h1>
-          <p className="hero-lede">أحمد حرب. أغنيات تخرج من القلب وتصل بلا وسيط.</p>
-          <a className="primary-cta" href="#latest" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "hero" })}><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
+          <p className="eyebrow">الفنان / الموقع الرسمي</p>
+          <h1>أحمد<br /><em>حرب</em></h1>
+          <p className="hero-artist-en" dir="ltr">AHMED HARB</p>
+          <p className="hero-signature">صوت من فلسطين.</p>
+          <p className="hero-lede">أغنياتي ومقاطعي، هنا.</p>
+          <a className="primary-cta" href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "hero" })}><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
           <a className="whatsapp-link" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "hero" })}><MessageCircle size={17} /> للحجز والتعاون الفني</a>
         </div>
         <div className="hero-mark hero-photo-wrap">
           <img className="hero-photo" src="/images/ahmed-harb-hero-800.webp" srcSet="/images/ahmed-harb-hero-500.webp 500w, /images/ahmed-harb-hero-800.webp 800w" sizes="(max-width: 720px) 250px, 390px" width={800} height={1291} fetchPriority="high" loading="eager" decoding="async" alt="أحمد حرب — الفنان" />
-          <div className="hero-photo-shade" /><div className="orbit orbit-one" /><div className="orbit orbit-two" /><span>صوت / إحساس / حكاية</span>
+          <div className="hero-photo-shade" /><span dir="ltr">AHMED HARB</span>
         </div>
       </section>
+
+      <div className="channel-strip container">
+        <span>صوت / إحساس / حكاية</span>
+        <span dir="ltr">@ahmedharbOfficialPage</span>
+        <a href="#latest">الأغنية الجديدة <ArrowUpLeft size={16} /></a>
+      </div>
 
       <section id="latest" className="latest container">
         <div className="section-kicker"><span>01</span><span>الإصدار الأحدث</span></div>
         <div className="latest-grid">
-          <div className="release-copy"><h2 className="latest-song-title"><a href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "featured" })}>{featuredSong.title}</a></h2></div>
-          <VideoFacade />
+          <div className="release-copy"><p className="eyebrow">أحمد حرب</p><h2 className="latest-song-title"><a href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "featured" })}>{featuredSong.title}</a></h2><p className="release-label">من أحدث الأغاني</p></div>
+          <div className="video-block"><VideoFacade /><div className="video-caption"><h3>فلسطين بلادي</h3><p>من قناة أحمد حرب على YouTube</p></div></div>
         </div>
       </section>
 
