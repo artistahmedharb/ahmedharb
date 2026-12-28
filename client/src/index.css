@@ -10,6 +10,9 @@ body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--sa
 a { color:inherit; text-decoration:none; }
 .container { width:min(1180px,calc(100% - 48px)); margin:0 auto; }
 .site-shell { overflow:hidden; background:radial-gradient(circle at 78% 12%,rgba(215,154,99,.10),transparent 28rem),var(--ink); }
+.song-link { display:block; padding:20px 0; border-bottom:1px solid var(--line); font-size:20px; line-height:1.7; text-decoration:underline; text-underline-offset:6px; transition:color .2s; }
+.song-link:hover { color:var(--copper); }
+.song-link:focus-visible { outline:2px solid var(--copper); outline-offset:4px; }
 .nav { display:flex; justify-content:space-between; align-items:center; padding:28px 0; border-bottom:1px solid var(--line); }
 .wordmark { display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:-.02em; }
 .wordmark span { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--copper); color:var(--copper); font:500 11px "DM Mono",monospace; transform:rotate(-8deg); }

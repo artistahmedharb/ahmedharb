@@ -50,10 +50,8 @@ function TrackCard({ item }: { item: typeof archive[number] }) {
 
 function TeaserCard({ item }: { item: typeof teaserClips[number] }) {
   return (
-    <a className="teaser-card" href={item.href} target="_blank" rel="noreferrer" onClick={() => trackConversion("teaser_click", { release: item.title, platform: "tiktok" })}>
-      <span className="track-no">{item.no}</span>
-      <div><h3>{item.title}</h3><p>مقطع تشويقي · الإصدار الكامل قريبًا</p></div>
-      <span className="track-arrow"><ExternalLink size={17} /></span>
+    <a className="song-link" href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("teaser_click", { release: item.title, platform: "tiktok" })}>
+      {item.title}
     </a>
   );
 }
@@ -99,7 +97,7 @@ export default function Home() {
       </section>
 
       <section id="new-clips" className="teasers container">
-        <div className="section-heading"><div><p className="eyebrow">قبل الإصدار الكامل</p><h2>مقاطع جديدة</h2></div><span className="archive-count">05 مقاطع</span></div>
+        <div className="section-heading"><h2>الأغاني</h2></div>
         <div className="teaser-list">{teaserClips.map(item => <TeaserCard key={item.no} item={item} />)}</div>
       </section>
 
