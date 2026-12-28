@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root { --ink:#11100f; --paper:#f3f0e9; --muted:#a9a39a; --copper:#d79a63; --line:rgba(243,240,233,.15); --sans:"IBM Plex Sans Arabic",sans-serif; --serif:"Playfair Display",serif; }
+@font-face { font-family:"Ahmed Harb Arabic"; font-style:normal; font-weight:400 500; font-display:swap; src:url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2"); }
+@font-face { font-family:"Ahmed Harb Arabic"; font-style:normal; font-weight:600 700; font-display:swap; src:url("/fonts/ibm-plex-sans-arabic-600.woff2") format("woff2"); }
+:root { --ink:#11100f; --paper:#f3f0e9; --muted:#a9a39a; --copper:#d79a63; --line:rgba(243,240,233,.15); --sans:"Ahmed Harb Arabic",sans-serif; --serif:Georgia,"Times New Roman",serif; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--sans); }
