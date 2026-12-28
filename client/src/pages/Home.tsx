@@ -75,7 +75,7 @@ export default function Home() {
       <main className="site-shell channel-site">
       <nav className="nav container" aria-label="التنقل الرئيسي">
         <a className="wordmark" href="/" aria-label="أحمد حرب الصفحة الرئيسية"><span>AH</span> أحمد حرب</a>
-        <div className="nav-links"><a href="#archive">الأرشيف</a><a href="#platforms">المنصات</a><a className="nav-studio" href="/studio">الاستوديو المجاني <Sparkles size={14} /></a></div>
+        <div className="nav-links"><a href="/ahmed-harb">عن أحمد</a><a href="#archive">الأرشيف</a><a href="#platforms">المنصات</a><a className="nav-studio" href="/studio">الاستوديو المجاني <Sparkles size={14} /></a></div>
       </nav>
 
       <section className="hero container">
@@ -123,7 +123,7 @@ export default function Home() {
         <div className="platform-list">{platforms.map(platform => <a key={platform.name} href={`${platform.href}?utm_source=ahmedharb&utm_medium=official_site&utm_campaign=${featuredSong.id}`} target="_blank" rel="noreferrer" className="platform-row" onClick={() => trackConversion("platform_click", { platform: platform.name, release: featuredSong.id })}><span>{platform.name}</span><span>{platform.label} <ExternalLink size={15} /></span></a>)}</div>
       </section>
 
-      <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "footer" })}>WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
+      <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href="/ahmed-harb">عن أحمد</a><a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "footer" })}>WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
       </main>
     </>
   );

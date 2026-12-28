@@ -49,6 +49,38 @@ test("studio has non-empty prerendered content and a distinct canonical and desc
   assert.equal((html.match(/application\/ld\+json/g) ?? []).length, 0);
 });
 
+test("artist profile has initial content, approved SEO and structured artist identity", async () => {
+  const html = await readPage("ahmed-harb.html");
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /<title>من هو أحمد حرب؟ الفنان الفلسطيني وأبرز أغانيه<\/title>/);
+  assert.equal(canonical(html), "https://ahmedharb.com/ahmed-harb");
+  assert.equal(metaContent(html, "description"), "تعرّف إلى أحمد حرب، الفنان الفلسطيني، وأبرز أعماله: شوق، مكتوب على جبينك بطل، وفلسطين بلادي. اكتشف هويته الفنية وروابط حساباته الرسمية.");
+  assert.equal(metaContent(html, "robots"), "index,follow");
+  assert.equal(metaContent(html, "og:type", "property"), "profile");
+  assert.equal(metaContent(html, "og:url", "property"), "https://ahmedharb.com/ahmed-harb");
+  assert.equal(metaContent(html, "og:site_name", "property"), "أحمد حرب");
+  assert.equal(metaContent(html, "profile:first_name", "property"), "أحمد");
+  assert.equal(metaContent(html, "profile:last_name", "property"), "حرب");
+  assert.equal(metaContent(html, "profile:username", "property"), "ahmedharb_official");
+  assert.equal(metaContent(html, "twitter:card"), "summary");
+  assert.match(html, /<article\b/);
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(html, /شوق/);
+  assert.match(html, /مكتوب على جبينك بطل/);
+  assert.match(html, /فلسطين بلادي/);
+  assert.match(html, /قالت حبيبي/);
+  assert.match(html, /https:\/\/profile\.google\/@ahmedharb_official/);
+  const scripts = [...html.matchAll(/<script\b(?=[^>]*\btype="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1);
+  const data = JSON.parse(scripts[0][1]);
+  assert.equal(data["@type"], "ProfilePage");
+  assert.equal(data.mainEntity["@type"], "Person");
+  assert.equal(data.mainEntity.name, "أحمد حرب");
+  assert.ok(data.mainEntity.sameAs.includes("https://www.youtube.com/@ahmedharbOfficialPage"));
+  assert.equal((html.match(/hreflang/g) ?? []).length, 0);
+  assert.match(await readPage("index.html"), /href="\/ahmed-harb">عن أحمد/);
+});
+
 test("Vite client scripts and the public platform config remain available", async () => {
   const html = await readPage("index.html");
   assert.match(html, /<script[^>]+type="module"[^>]+src="\/assets\//);

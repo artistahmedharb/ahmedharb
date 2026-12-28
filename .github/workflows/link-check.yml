@@ -90,6 +90,8 @@ jobs:
                       assert response.status == 200 and "text/html" in response.headers.get("Content-Type", "")
                   with urlopen(base + "/studio", timeout=1) as response:
                       assert response.status == 200 and "text/html" in response.headers.get("Content-Type", "")
+                  with urlopen(base + "/ahmed-harb", timeout=1) as response:
+                      assert response.status == 200 and "text/html" in response.headers.get("Content-Type", "")
                   break
               except (URLError, TimeoutError):
                   time.sleep(0.1)

@@ -17,7 +17,7 @@ class SeoContractTests(unittest.TestCase):
     def test_sitemap_contains_only_canonical_pages(self):
         tree = ET.parse(PUBLIC / "sitemap.xml")
         urls = [node.text for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertEqual(urls, [ORIGIN + "/", ORIGIN + "/studio"])
+        self.assertEqual(urls, [ORIGIN + "/", ORIGIN + "/studio", ORIGIN + "/ahmed-harb"])
         self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn("netlify", (PUBLIC / "sitemap.xml").read_text())
 
@@ -39,10 +39,10 @@ class SeoContractTests(unittest.TestCase):
 
     def test_manifest_excludes_error_and_missing_pages(self):
         manifest = json.loads((PUBLIC / "manus-routes.json").read_text())
-        self.assertEqual([r["path"] for r in manifest["routes"]], ["/", "/studio"])
+        self.assertEqual([r["path"] for r in manifest["routes"]], ["/", "/studio", "/ahmed-harb"])
 
     def test_built_pages_have_distinct_canonical_content_and_valid_assets(self):
-        for filename, route in [("index.html", "/"), ("studio.html", "/studio")]:
+        for filename, route in [("index.html", "/"), ("studio.html", "/studio"), ("ahmed-harb.html", "/ahmed-harb")]:
             with self.subTest(route=route):
                 soup = BeautifulSoup((BUILD / filename).read_text(), "html.parser")
                 canonicals = soup.find_all("link", rel="canonical")

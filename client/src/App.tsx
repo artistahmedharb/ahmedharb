@@ -10,6 +10,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { applyPageMetadata } from "@/lib/page-metadata";
 import Home from "./pages/Home";
 import Studio from "./pages/Studio";
+import ArtistProfile from "./pages/ArtistProfile";
 
 function Router() {
   const [location] = useLocation();
@@ -22,6 +23,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/studio" component={Studio} />
+      <Route path="/ahmed-harb" component={ArtistProfile} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
