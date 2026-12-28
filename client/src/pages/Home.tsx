@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play, Sparkles } from "lucide-react";
+import { trackConversion } from "@/lib/analytics";
 
 const whatsapp = "https://wa.me/201000000000?text=" + encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.");
 const platforms = [
@@ -20,7 +21,7 @@ function VideoFacade() {
       {loaded ? (
         <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="قالت حبيبي — أحمد حرب" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
       ) : (
-        <button className="video-placeholder" onClick={() => setLoaded(true)} aria-label="تشغيل الفيديو">
+        <button className="video-placeholder" onClick={() => { trackConversion("video_start", { release: "qalat_habibi" }); setLoaded(true); }} aria-label="تشغيل الفيديو">
           <span className="play-disc"><Play fill="currentColor" size={22} /></span>
           <span className="video-note">شغّل الفيديو عند استعدادك</span>
         </button>
@@ -63,8 +64,8 @@ export default function Home() {
           <p className="eyebrow">الموقع الرسمي / الفنان</p>
           <h1>الصوت الذي<br /><em>يبقى</em> معك.</h1>
           <p className="hero-lede">أحمد حرب. أغنيات تخرج من القلب وتصل بلا وسيط.</p>
-          <a className="primary-cta" href="#latest"><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
-          <a className="whatsapp-link" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17} /> للحجز والتعاون الفني</a>
+          <a className="primary-cta" href="#latest" onClick={() => trackConversion("listen_click", { release: "qalat_habibi", link_location: "hero" })}><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
+          <a className="whatsapp-link" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "hero" })}><MessageCircle size={17} /> للحجز والتعاون الفني</a>
         </div>
         <div className="hero-mark"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-monogram">AH</div><span>صوت / إحساس / حكاية</span></div>
       </section>
@@ -84,10 +85,10 @@ export default function Home() {
 
       <section id="platforms" className="platforms container">
         <div className="section-heading"><div><p className="eyebrow">استمع رسميًا</p><h2>المنصات</h2></div><Headphones size={28} /></div>
-        <div className="platform-list">{platforms.map(platform => <a key={platform.name} href={`${platform.href}?utm_source=ahmedharb&utm_medium=official_site&utm_campaign=qalat_habibi`} target="_blank" rel="noreferrer" className="platform-row"><span>{platform.name}</span><span>{platform.label} <ExternalLink size={15} /></span></a>)}</div>
+        <div className="platform-list">{platforms.map(platform => <a key={platform.name} href={`${platform.href}?utm_source=ahmedharb&utm_medium=official_site&utm_campaign=qalat_habibi`} target="_blank" rel="noreferrer" className="platform-row" onClick={() => trackConversion("platform_click", { platform: platform.name, release: "qalat_habibi" })}><span>{platform.name}</span><span>{platform.label} <ExternalLink size={15} /></span></a>)}</div>
       </section>
 
-      <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
+      <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "footer" })}>WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
       </main>
     </>
   );
