@@ -15,36 +15,120 @@ permissions:
 
 jobs:
   link-check:
-    name: Check internal and external links
+    name: Build and check static site links
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.0
+          run_install: false
+
+      - name: Install project dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Install link checker dependencies
-        run: python -m pip install --upgrade requests beautifulsoup4
+        run: python -m pip install requests beautifulsoup4
 
-      - name: Wait for Vercel deployment
-        if: github.event_name == 'push'
-        run: sleep 60
+      - name: Build static site
+        run: pnpm build:static
 
-      - name: Run website link checker
-        id: link-check
+      - name: Run static-site and link-checker tests
+        run: |
+          node --test scripts/prerender.test.mjs
+          python -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Serve this build locally with clean URLs and true 404s
+        id: local-server
+        run: |
+          cd dist/public
+          python - <<'PY' > "$RUNNER_TEMP/ahmedharb-static-server.log" 2>&1 &
+          import os
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from urllib.parse import urlsplit
+
+          class Handler(SimpleHTTPRequestHandler):
+              def translate_path(self, path):
+                  target = super().translate_path(path)
+                  route = urlsplit(path).path
+                  if route.endswith("/") or os.path.isfile(target):
+                      return target
+                  for candidate in (target + ".html", os.path.join(target, "index.html")):
+                      if os.path.isfile(candidate):
+                          return candidate
+                  return target
+
+              def log_message(self, *_args):
+                  pass
+
+          ThreadingHTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+          PY
+          echo "$!" > "$RUNNER_TEMP/ahmedharb-static-server.pid"
+          python - <<'PY'
+          import time
+          from urllib.error import HTTPError, URLError
+          from urllib.request import urlopen
+
+          base = "http://127.0.0.1:8765"
+          for _ in range(40):
+              try:
+                  with urlopen(base + "/", timeout=1) as response:
+                      assert response.status == 200 and "text/html" in response.headers.get("Content-Type", "")
+                  with urlopen(base + "/studio", timeout=1) as response:
+                      assert response.status == 200 and "text/html" in response.headers.get("Content-Type", "")
+                  break
+              except (URLError, TimeoutError):
+                  time.sleep(0.1)
+          else:
+              raise SystemExit("Local static server did not start")
+          for route in ("/_ci_missing", "/_ci_missing.js"):
+              try:
+                  urlopen(base + route, timeout=2)
+              except HTTPError as error:
+                  if error.code == 404:
+                      continue
+                  raise SystemExit(f"{route} returned HTTP {error.code}, expected a real 404")
+              raise SystemExit(f"{route} did not return a real 404")
+          PY
+
+      - name: Check internal pages and assets (blocking)
+        id: internal-check
         run: |
           mkdir -p artifacts
-          python scripts/check_links.py https://ahmedharb.com \
-            --max-pages 200 \
-            --workers 8 \
-            --timeout 20 \
-            --output artifacts/link-report.csv \
-            --summary artifacts/link-report.summary.json
+          python scripts/check_links.py http://127.0.0.1:8765/ \
+            --internal-only --ignore-robots --max-pages 200 --workers 8 --timeout 10 \
+            --output artifacts/internal-link-report.csv \
+            --summary artifacts/internal-link-report.summary.json
+
+      - name: Report external links (confirmed 404/410 still fail)
+        if: always() && steps.local-server.outcome == 'success' && steps.internal-check.outcome != 'skipped'
+        run: |
+          mkdir -p artifacts
+          python scripts/check_links.py http://127.0.0.1:8765/ \
+            --external-only --ignore-robots --max-pages 200 --workers 8 --timeout 10 \
+            --output artifacts/external-link-report.csv \
+            --summary artifacts/external-link-report.summary.json
+
+      - name: Stop local static server
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/ahmedharb-static-server.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/ahmedharb-static-server.pid")" 2>/dev/null || true
+          fi
 
       - name: Upload link reports
         if: always()
@@ -58,20 +142,20 @@ jobs:
       - name: Add report summary to workflow
         if: always()
         run: |
-          if [ -f artifacts/link-report.summary.json ]; then
-            echo '## Ahmed Harb link check' >> "$GITHUB_STEP_SUMMARY"
-            echo '' >> "$GITHUB_STEP_SUMMARY"
-            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           from pathlib import Path
 
-          data = json.loads(Path("artifacts/link-report.summary.json").read_text(encoding="utf-8"))
-          print(f"- Checked links: **{data['checked_links']}**")
-          print(f"- By type: `{data['by_type']}`")
-          print(f"- By status: `{data['by_status']}`")
-          if data["broken_or_problematic"]:
-              print("\n### Problematic links")
-              for item in data["broken_or_problematic"]:
-                  print(f"- `{item['status']}` — {item['link_url']} (from {item['source_url']})")
+          for name in ("internal", "external"):
+              path = Path(f"artifacts/{name}-link-report.summary.json")
+              if not path.exists():
+                  continue
+              data = json.loads(path.read_text(encoding="utf-8"))
+              print(f"## {name.title()} link check")
+              print(f"- Checked links: **{data['checked_links']}**")
+              print(f"- By status: `{data['by_status']}`")
+              if data["broken_or_problematic"]:
+                  print("\n### Findings")
+                  for item in data["broken_or_problematic"]:
+                      print(f"- `{item['status']}` — {item['link_url']} (from {item['source_url']})")
           PY
-          fi

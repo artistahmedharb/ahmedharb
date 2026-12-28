@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke-test the public Ahmed Harb deployment and its TikTok teaser links.
+"""Smoke-test the Ahmed Harb deployment and its current TikTok song links.
 
 Usage:
     python3 scripts/check_deployment.py https://ahmedharb.com
@@ -16,11 +16,8 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 EXPECTED_LINKS = {
-    "الأغنية الأولى": "https://vt.tiktok.com/ZS9m6bBrUyKFE-bGrlX/",
-    "الأغنية الثانية": "https://vt.tiktok.com/ZS9m6bxR6Usr7-nLTbj/",
-    "الأغنية الثالثة": "https://vt.tiktok.com/ZS9m6bH4jjRgp-bfZt2/",
     "شوق": "https://vt.tiktok.com/ZStY7qjTw/",
-    "مكتوب على جبينك بطل (Remix)": "https://vt.tiktok.com/ZStYvN3Vs/",
+    "مكتوب على جبينك بطل": "https://vt.tiktok.com/ZStYvN3Vs/",
 }
 
 

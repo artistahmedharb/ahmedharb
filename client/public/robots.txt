@@ -1,6 +1,8 @@
+# Canonical public site: https://ahmedharb.com
+# Retired URLs must remain crawlable so their HTTP 404/redirect can be observed.
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /404
+Disallow: /__manus__/
 
 Sitemap: https://ahmedharb.com/sitemap.xml

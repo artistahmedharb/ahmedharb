@@ -3,8 +3,13 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build:static",
   "outputDirectory": "dist/public",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/songs", "destination": "/#archive", "permanent": true },
+    { "source": "/songs.html", "destination": "/#archive", "permanent": true }
   ],
   "headers": [
     {
@@ -23,6 +28,18 @@
       "source": "/(.*)\\.(css|js|woff2|woff)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(sitemap.xml|robots.txt)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/404",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {
