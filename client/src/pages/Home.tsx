@@ -1,4 +1,5 @@
-import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play, Sparkles } from "lucide-react";
 import { trackConversion } from "@/lib/analytics";
 
 const whatsapp = "https://wa.me/201000000000?text=" + encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.");
@@ -21,6 +22,23 @@ const songs = [
   featuredSong,
   { id: "maktoub", title: "مكتوب على جبينك بطل", href: "https://vt.tiktok.com/ZStYvN3Vs/" },
 ];
+
+function VideoFacade() {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="video-facade" aria-label="فيديو فلسطين بلادي من قناة أحمد حرب">
+      {loaded ? (
+        <iframe src="https://www.youtube.com/embed/kSyJH1yUung?autoplay=1" title="فلسطين بلادي - الموهبة أحمد حرب" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+      ) : (
+        <button className="video-placeholder" onClick={() => { trackConversion("video_start", { release: "palestine_biladi", platform: "youtube" }); setLoaded(true); }} aria-label="تشغيل فلسطين بلادي على YouTube">
+          <span className="play-disc"><Play fill="currentColor" size={22} /></span>
+          <span className="video-note">فلسطين بلادي · من قناة أحمد حرب</span>
+        </button>
+      )}
+      <span className="video-index">YouTube / AH</span>
+    </div>
+  );
+}
 
 function TrackCard({ item }: { item: typeof archive[number] }) {
   return (
@@ -74,11 +92,10 @@ export default function Home() {
 
       <section id="latest" className="latest container">
         <div className="section-kicker"><span>01</span><span>الإصدار الأحدث</span></div>
-        <h2 className="latest-song-title">
-          <a href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "featured" })}>
-            {featuredSong.title}
-          </a>
-        </h2>
+        <div className="latest-grid">
+          <div className="release-copy"><h2 className="latest-song-title"><a href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "featured" })}>{featuredSong.title}</a></h2></div>
+          <VideoFacade />
+        </div>
       </section>
 
       <section id="new-clips" className="teasers container">
