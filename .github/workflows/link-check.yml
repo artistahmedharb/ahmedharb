@@ -1,0 +1,77 @@
+name: Website Link Check
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # فحص دوري أسبوعي للتأكد من الروابط الخارجية حتى دون وجود تحديثات في الكود.
+    - cron: "30 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    name: Check internal and external links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install link checker dependencies
+        run: python -m pip install --upgrade requests beautifulsoup4
+
+      - name: Wait for Vercel deployment
+        if: github.event_name == 'push'
+        run: sleep 60
+
+      - name: Run website link checker
+        id: link-check
+        run: |
+          mkdir -p artifacts
+          python scripts/check_links.py https://ahmedharb.com \
+            --max-pages 200 \
+            --workers 8 \
+            --timeout 20 \
+            --output artifacts/link-report.csv \
+            --summary artifacts/link-report.summary.json
+
+      - name: Upload link reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ahmedharb-link-report-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Add report summary to workflow
+        if: always()
+        run: |
+          if [ -f artifacts/link-report.summary.json ]; then
+            echo '## Ahmed Harb link check' >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("artifacts/link-report.summary.json").read_text(encoding="utf-8"))
+          print(f"- Checked links: **{data['checked_links']}**")
+          print(f"- By type: `{data['by_type']}`")
+          print(f"- By status: `{data['by_status']}`")
+          if data["broken_or_problematic"]:
+              print("\n### Problematic links")
+              for item in data["broken_or_problematic"]:
+                  print(f"- `{item['status']}` — {item['link_url']} (from {item['source_url']})")
+          PY
+          fi
