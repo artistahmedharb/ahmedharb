@@ -67,7 +67,7 @@ export default function Home() {
           <a className="primary-cta" href="#latest" onClick={() => trackConversion("listen_click", { release: "qalat_habibi", link_location: "hero" })}><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
           <a className="whatsapp-link" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "hero" })}><MessageCircle size={17} /> للحجز والتعاون الفني</a>
         </div>
-        <div className="hero-mark"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-monogram">AH</div><span>صوت / إحساس / حكاية</span></div>
+        <div className="hero-mark hero-photo-wrap"><img className="hero-photo" src="/images/ahmed-harb-hero.webp" alt="أحمد حرب — الفنان" /><div className="hero-photo-shade" /><div className="orbit orbit-one" /><div className="orbit orbit-two" /><span>صوت / إحساس / حكاية</span></div>
       </section>
 
       <section id="latest" className="latest container">
