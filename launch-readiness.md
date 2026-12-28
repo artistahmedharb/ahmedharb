@@ -78,6 +78,8 @@ utm_campaign=qalat_habibi
 
 يجب تنفيذ تحويل 301 من موقع GitHub القديم وNetlify إلى `https://ahmedharb.com/` مع الحفاظ على المسارات المهمة إن وجدت. يجب إيقاف استخدام Linktree وLinkbio في الإعلانات بعد اختبار النطاق الأساسي.
 
+ملف Netlify الجاهز موجود في `redirects/netlify/_redirects`. GitHub Pages لا يدعم `.htaccess` أو تحويل 301 من داخل المستودع؛ يلزم إعداد URL forwarding من مزود DNS أو Cloudflare، أو نقل النطاق القديم إلى طبقة تدعم التحويلات. تفاصيل التنفيذ والاختبار موجودة في `redirects/README.md`.
+
 ## Search Console والبريد
 
 بعد تفعيل HTTPS، يجب إضافة النطاق إلى Google Search Console والتحقق منه، ثم إرسال `sitemap.xml` وطلب فهرسة الصفحة الرئيسية وصفحة `/studio`. يجب إنشاء بريد رسمي على النطاق واستخدامه في بيانات التواصل وإدارة Search Console.

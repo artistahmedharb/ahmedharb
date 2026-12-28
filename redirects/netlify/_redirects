@@ -1,0 +1,3 @@
+# Deploy this file at the root of the old Netlify site.
+# Replace the old Netlify site with this rule before publishing.
+/*  https://ahmedharb.com/:splat  301!
