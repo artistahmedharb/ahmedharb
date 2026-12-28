@@ -3,7 +3,6 @@ export type ConversionEvent =
   | "studio_interest"
   | "listen_click"
   | "platform_click"
-  | "video_start"
   | "teaser_click";
 
 type EventParams = Record<string, string | number | boolean | undefined>;
