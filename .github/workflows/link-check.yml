@@ -49,7 +49,7 @@ jobs:
 
       - name: Run static-site and link-checker tests
         run: |
-          node --test scripts/prerender.test.mjs
+          node --test scripts/*.test.mjs
           python -m unittest discover -s scripts -p 'test_*.py' -v
 
       - name: Serve this build locally with clean URLs and true 404s

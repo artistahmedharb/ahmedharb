@@ -14,7 +14,7 @@
     "db:migrate": "drizzle-kit migrate",
     "dev:static": "vite --host 0.0.0.0 --port ${PORT:-3000} --strictPort",
     "build:static": "vite build && NODE_ENV=production node scripts/prerender.mjs",
-    "test:static": "pnpm build:static && node --test scripts/prerender.test.mjs"
+    "test:static": "pnpm build:static && node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",

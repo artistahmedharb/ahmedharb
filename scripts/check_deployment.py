@@ -16,8 +16,8 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 EXPECTED_LINKS = {
-    "شوق": "https://vt.tiktok.com/ZStY7qjTw/",
-    "مكتوب على جبينك بطل": "https://vt.tiktok.com/ZStYvN3Vs/",
+    "شوق": "https://vt.tiktok.com/ZStMJWLf2/",
+    "مكتوب على جبينك بطل": "https://vt.tiktok.com/ZStMeD5YJ/",
 }
 
 
@@ -102,7 +102,7 @@ def main() -> int:
         failed = True
 
     for title, link in EXPECTED_LINKS.items():
-        found = link in bundle
+        found = link in html or link in bundle
         print(f"{'OK' if found else 'FAIL'} TikTok link — {title}: {link}")
         if not found:
             failed = True

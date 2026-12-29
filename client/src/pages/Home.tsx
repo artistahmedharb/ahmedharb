@@ -1,27 +1,13 @@
 import { useState } from "react";
 import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play, Sparkles } from "lucide-react";
 import { trackConversion } from "@/lib/analytics";
+import { artistIdentityLinks, collaborationEmail, featuredSong, officialAccountGroups, songs, withSiteTracking } from "@/lib/official-links";
 
 const whatsapp = "https://wa.me/201000000000?text=" + encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.");
-const platforms = [
-  { name: "YouTube", label: "قناة أحمد حرب", href: "https://www.youtube.com/@ahmedharbOfficialPage" },
-  { name: "Spotify", label: "استمع على Spotify", href: "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ" },
-  { name: "Apple Music", label: "استمع على Apple Music", href: "https://music.apple.com/tr/artist/ahmed-harb/1768548127" },
-  { name: "SoundCloud", label: "استمع على SoundCloud", href: "https://on.soundcloud.com/4nYY7qWKc7QW2Ablom" },
-];
 const archive = [
   { no: "01", title: "قالت حبيبي", meta: "إصدار سابق · 2026", featured: false },
   { no: "02", title: "إصدار قادم", meta: "قريبًا", featured: false },
   { no: "03", title: "من الأرشيف", meta: "اختيار أحمد حرب", featured: false },
-];
-const featuredSong = {
-  id: "shouq",
-  title: "شوق",
-  href: "https://vt.tiktok.com/ZStY7qjTw/",
-};
-const songs = [
-  featuredSong,
-  { id: "maktoub", title: "مكتوب على جبينك بطل", href: "https://vt.tiktok.com/ZStYvN3Vs/" },
 ];
 
 function VideoFacade() {
@@ -64,8 +50,8 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "MusicGroup", "@id": "https://ahmedharb.com/#artist", "name": "أحمد حرب", "url": "https://ahmedharb.com/", "genre": "Arabic pop", "sameAs": platforms.map((platform) => platform.href) },
-      { "@type": "MusicRecording", "@id": `https://ahmedharb.com/#${featuredSong.id}`, "name": featuredSong.title, "byArtist": { "@id": "https://ahmedharb.com/#artist" }, "datePublished": "2026", "inLanguage": "ar" },
+      { "@type": "MusicGroup", "@id": "https://ahmedharb.com/#artist", "name": "أحمد حرب", "url": "https://ahmedharb.com/", "genre": "Arabic pop", "sameAs": artistIdentityLinks },
+      { "@type": "MusicRecording", "@id": `https://ahmedharb.com/#${featuredSong.id}`, "name": featuredSong.title, "url": featuredSong.href, "byArtist": { "@id": "https://ahmedharb.com/#artist" }, "inLanguage": "ar" },
     ],
   };
 
@@ -119,8 +105,26 @@ export default function Home() {
       </section>
 
       <section id="platforms" className="platforms container">
-        <div className="section-heading"><div><p className="eyebrow">استمع رسميًا</p><h2>المنصات</h2></div><Headphones size={28} /></div>
-        <div className="platform-list">{platforms.map(platform => <a key={platform.name} href={`${platform.href}?utm_source=ahmedharb&utm_medium=official_site&utm_campaign=${featuredSong.id}`} target="_blank" rel="noreferrer" className="platform-row" onClick={() => trackConversion("platform_click", { platform: platform.name, release: featuredSong.id })}><span>{platform.name}</span><span>{platform.label} <ExternalLink size={15} /></span></a>)}</div>
+        <div className="section-heading"><div><p className="eyebrow">استمع وتابع جديدي</p><h2>الحسابات والمنصات الرسمية</h2></div><Headphones size={28} /></div>
+        {officialAccountGroups.map(group => (
+          <section key={group.id} className="platform-group" aria-labelledby={`platform-group-${group.id}`}>
+            <h3 id={`platform-group-${group.id}`}>{group.title}</h3>
+            <div className="platform-list">
+              {group.accounts.map(account => account.href ? (
+                <a key={account.name} href={withSiteTracking(account.href)} target="_blank" rel="noopener noreferrer" className="platform-row" onClick={() => trackConversion("platform_click", { platform: account.name, release: featuredSong.id })}>
+                  <span dir="ltr">{account.name}</span>
+                  <span><bdi>{account.label}</bdi><ExternalLink size={15} aria-hidden="true" /></span>
+                </a>
+              ) : (
+                <div key={account.name} className="platform-row platform-handle">
+                  <span dir="ltr">{account.name}</span>
+                  <span><bdi>{account.handle}</bdi><small>{account.label}</small></span>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p className="platform-contact">للتعاون وطلبات الأغاني: <a href={`mailto:${collaborationEmail}`}><bdi>{collaborationEmail}</bdi></a></p>
       </section>
 
       <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href="/ahmed-harb">عن أحمد</a><a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "footer" })}>WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
