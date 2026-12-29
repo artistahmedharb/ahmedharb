@@ -4,6 +4,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
+from unittest.mock import patch
 
 from check_links import Crawler, is_failure
 
@@ -49,6 +50,8 @@ class FixtureHandler(BaseHTTPRequestHandler):
             status, mime, body = 200, "text/html", b"<html>fallback page</html>"
         elif path == "/forbidden":
             status, mime, body = 403, "text/html", b"blocked"
+        elif path == "/blocked-999":
+            status, mime, body = 999, "text/html", b"blocked by automation protection"
         elif path == "/gone":
             status, mime, body = 410, "text/html", b"gone"
         elif path in {"/missing-page", "/not-found"}:
@@ -130,6 +133,22 @@ class CheckLinksTests(unittest.TestCase):
         self.assertFalse(is_failure(blocked))
         self.assertEqual(gone.status, "broken_410")
         self.assertTrue(is_failure(gone))
+
+    def test_linkedin_999_is_a_warning_only_for_that_external_provider(self) -> None:
+        crawler = self.crawler()
+        # Isolate the external provider with a real fixture HTTP response.
+        response = crawler.fetch(self.external_base + "/blocked-999", method="HEAD")
+        with patch.object(crawler, "fetch", return_value=response):
+            blocked = crawler.check_link(self.base, "https://www.linkedin.com/in/ahmedharbofficial", "", "")
+        self.assertEqual(blocked.status_code, 999)
+        self.assertEqual(blocked.status, "external_blocked")
+        self.assertFalse(is_failure(blocked))
+        unknown = crawler.check_link(self.base, self.external_base + "/blocked-999", "", "")
+        self.assertEqual(unknown.status, "http_error")
+        self.assertTrue(is_failure(unknown))
+        internal = crawler.check_link(self.base, self.base + "blocked-999", "", "")
+        self.assertEqual(internal.status, "http_error")
+        self.assertTrue(is_failure(internal))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 
 The crawler follows only internal HTML navigation links. It checks links and
 assets (including srcset, stylesheets, fonts, and CSS url() dependencies) but
-never crawls non-HTML assets as pages. External 403/429 and retryable failures
+never crawls non-HTML assets as pages. External 403/429, LinkedIn's 999 anti-bot response, and retryable failures
 are reported as warnings; confirmed 404/410 responses and other errors fail.
 
 Dependencies: requests, beautifulsoup4
@@ -303,7 +303,9 @@ class Crawler:
             if response.status_code in TRANSIENT_STATUS:
                 result.status = "temporary_error"
                 return result
-            if response.status_code == 403 and link_type == "external":
+            host = urlparse(normalized).hostname or ""
+            linkedin_block = response.status_code == 999 and (host == "linkedin.com" or host.endswith(".linkedin.com"))
+            if link_type == "external" and (response.status_code == 403 or linkedin_block):
                 result.status = "external_blocked"
                 return result
             if response.status_code < 200 or response.status_code >= 400:
