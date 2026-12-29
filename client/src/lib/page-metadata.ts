@@ -28,7 +28,7 @@ export const pageMetadata: Record<PageMetadata["path"], PageMetadata> = {
     path: "/studio",
     canonical: "https://ahmedharb.com/studio",
     title: "الاستوديو المجاني — أحمد حرب",
-    description: "جرّب الاستوديو المجاني من أحمد حرب. اترك بريدك الإلكتروني أو رقم WhatsApp لمعرفة التفاصيل عند فتح التسجيل.",
+    description: "تواصل مع أحمد حرب لمعرفة تفاصيل الاستوديو المجاني عبر WhatsApp أو البريد الإلكتروني.",
     image: socialImage,
   },
   "/ahmed-harb": {

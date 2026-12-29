@@ -1,3 +1,4 @@
+import { SiteLayout } from "@/components/SiteChrome";
 import { artistIdentityLinks, songs } from "@/lib/official-links";
 
 const structuredData = {
@@ -18,19 +19,8 @@ const structuredData = {
 
 export default function ArtistProfile() {
   return (
-    <div className="site-shell channel-site profile-page">
+    <SiteLayout className="profile-page">
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-
-      <nav className="nav container" aria-label="التنقل الرئيسي">
-        <a className="wordmark" href="/" aria-label="أحمد حرب — الصفحة الرئيسية">
-          <span>AH</span> أحمد حرب
-        </a>
-        <div className="nav-links">
-          <a href="/#new-clips">الأغاني</a>
-          <a href="/#platforms">المنصات</a>
-          <a href="/ahmed-harb" aria-current="page">عن أحمد</a>
-        </div>
-      </nav>
 
       <main className="profile-main container">
         <header className="profile-intro">
@@ -96,6 +86,6 @@ export default function ArtistProfile() {
           </section>
         </article>
       </main>
-    </div>
+    </SiteLayout>
   );
 }

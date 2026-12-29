@@ -1,14 +1,8 @@
 import { useState } from "react";
-import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play, Sparkles } from "lucide-react";
+import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play } from "lucide-react";
 import { trackConversion } from "@/lib/analytics";
-import { artistIdentityLinks, collaborationEmail, featuredSong, officialAccountGroups, songs, withSiteTracking } from "@/lib/official-links";
-
-const whatsapp = "https://wa.me/201000000000?text=" + encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.");
-const archive = [
-  { no: "01", title: "قالت حبيبي", meta: "إصدار سابق · 2026", featured: false },
-  { no: "02", title: "إصدار قادم", meta: "قريبًا", featured: false },
-  { no: "03", title: "من الأرشيف", meta: "اختيار أحمد حرب", featured: false },
-];
+import { SiteLayout } from "@/components/SiteChrome";
+import { artistIdentityLinks, bookingWhatsapp, collaborationEmail, featuredSong, officialAccountGroups, songs, withSiteTracking } from "@/lib/official-links";
 
 function VideoFacade() {
   const [loaded, setLoaded] = useState(false);
@@ -25,16 +19,6 @@ function VideoFacade() {
       )}
       {!loaded && <span className="video-index" dir="ltr">AHMED HARB / YouTube</span>}
     </div>
-  );
-}
-
-function TrackCard({ item }: { item: typeof archive[number] }) {
-  return (
-    <article className={item.featured ? "track-card featured" : "track-card"}>
-      <span className="track-no">{item.no}</span>
-      <div><h3>{item.title}</h3><p>{item.meta}</p></div>
-      <span className="track-arrow">{item.featured ? <Headphones size={18} /> : <ArrowUpLeft size={18} />}</span>
-    </article>
   );
 }
 
@@ -56,14 +40,9 @@ export default function Home() {
   };
 
   return (
-    <>
+    <SiteLayout>
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      <main className="site-shell channel-site">
-      <nav className="nav container" aria-label="التنقل الرئيسي">
-        <a className="wordmark" href="/" aria-label="أحمد حرب الصفحة الرئيسية"><span>AH</span> أحمد حرب</a>
-        <div className="nav-links"><a href="/ahmed-harb">عن أحمد</a><a href="#archive">الأرشيف</a><a href="#platforms">المنصات</a><a className="nav-studio" href="/studio">الاستوديو المجاني <Sparkles size={14} /></a></div>
-      </nav>
-
+      <main>
       <section className="hero container">
         <div className="hero-copy">
           <p className="eyebrow">الفنان / الموقع الرسمي</p>
@@ -72,7 +51,7 @@ export default function Home() {
           <p className="hero-signature">صوت من فلسطين.</p>
           <p className="hero-lede">أغنياتي ومقاطعي، هنا.</p>
           <a className="primary-cta" href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "hero" })}><span>استمع الآن</span><ArrowUpLeft size={20} /></a>
-          <a className="whatsapp-link" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "hero" })}><MessageCircle size={17} /> للحجز والتعاون الفني</a>
+          <a className="whatsapp-link" href={bookingWhatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "hero" })}><MessageCircle size={17} /> للحجز والتعاون الفني</a>
         </div>
         <div className="hero-mark hero-photo-wrap">
           <img className="hero-photo" src="/images/ahmed-harb-hero-800.webp" srcSet="/images/ahmed-harb-hero-500.webp 500w, /images/ahmed-harb-hero-800.webp 800w" sizes="(max-width: 720px) 250px, 390px" width={800} height={1291} fetchPriority="high" loading="eager" decoding="async" alt="أحمد حرب — الفنان" />
@@ -100,8 +79,8 @@ export default function Home() {
       </section>
 
       <section id="archive" className="archive container">
-        <div className="section-heading"><div><p className="eyebrow">كل ما صدر</p><h2>الأرشيف</h2></div><span className="archive-count">03 إصدارات</span></div>
-        <div className="track-list">{archive.map(item => <TrackCard key={item.no} item={item} />)}</div>
+        <div className="section-heading"><div><p className="eyebrow">من أعمالي</p><h2>الأرشيف</h2></div></div>
+        <div className="track-list"><article className="track-card archive-entry"><h3>قالت حبيبي</h3></article></div>
       </section>
 
       <section id="platforms" className="platforms container">
@@ -127,8 +106,7 @@ export default function Home() {
         <p className="platform-contact">للتعاون وطلبات الأغاني: <a href={`mailto:${collaborationEmail}`}><bdi>{collaborationEmail}</bdi></a></p>
       </section>
 
-      <footer className="footer container"><a className="wordmark" href="/"> <span>AH</span> أحمد حرب</a><div><a href="/ahmed-harb">عن أحمد</a><a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "footer" })}>WhatsApp للحجز والتعاون</a><a href="/studio">استوديو مجاني</a></div><small>© 2026 أحمد حرب. الموقع الرسمي.</small></footer>
       </main>
-    </>
+    </SiteLayout>
   );
 }

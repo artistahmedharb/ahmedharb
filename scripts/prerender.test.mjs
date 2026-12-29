@@ -43,10 +43,11 @@ test("studio has non-empty prerendered content and a distinct canonical and desc
   assert.equal(canonical(html), "https://ahmedharb.com/studio");
   assert.equal(metaContent(html, "og:url", "property"), "https://ahmedharb.com/studio");
   assert.match(metaContent(html, "description"), /الاستوديو المجاني/);
-  assert.match(html, /<div id="root"><main\b/);
+  assert.match(html, /<div id="root">[\s\S]*?<main\b/);
   assert.match(html, /صوتك يستحق/);
-  assert.match(html, /name="contact"/);
-  assert.equal((html.match(/application\/ld\+json/g) ?? []).length, 0);
+  assert.match(html, /https:\/\/wa\.me\/905055500336/);
+  assert.doesNotMatch(html, /<form\b|name="contact"/);
+  assert.equal((html.match(/application\/ld\+json/g) ?? []).length, 1);
 });
 
 test("artist profile has initial content, approved SEO and structured artist identity", async () => {

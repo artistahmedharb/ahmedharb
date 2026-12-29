@@ -27,7 +27,7 @@ const groupHeadings = [
 const platformLinks = {
   Spotify: "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ",
   "Apple Music": "https://music.apple.com/tr/artist/ahmed-harb/1768548127",
-  SoundCloud: "https://on.soundcloud.com/4nYY7qWKc7QW2Ablom",
+  SoundCloud: "https://on.soundcloud.com/q7HQhz5X6UV9MQiJZn",
   Deezer: "https://link.deezer.com/s/35jfXqI0ukLxqP6tHHy8b",
   Anghami: "https://open.anghami.com/FhSif8z3f9b",
   YouTube: "https://www.youtube.com/@ahmedharbOfficialPage",

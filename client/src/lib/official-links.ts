@@ -18,6 +18,9 @@ export const songs = [
 ];
 
 export const collaborationEmail = "Ahmedharb44tiktok@gmail.com";
+export const whatsappBase = "https://wa.me/905055500336";
+export const bookingWhatsapp = `${whatsappBase}?text=${encodeURIComponent("مرحبًا أحمد، أرغب في التواصل بخصوص حجز فني أو تعاون.")}`;
+export const studioWhatsapp = `${whatsappBase}?text=${encodeURIComponent("مرحبًا أحمد، أرغب في معرفة تفاصيل الاستوديو المجاني.")}`;
 
 export const officialAccountGroups: { id: string; title: string; accounts: OfficialAccount[] }[] = [
   {
@@ -26,7 +29,7 @@ export const officialAccountGroups: { id: string; title: string; accounts: Offic
     accounts: [
       { name: "Spotify", label: "استمع على Spotify", href: "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ", identity: true },
       { name: "Apple Music", label: "استمع على Apple Music", href: "https://music.apple.com/tr/artist/ahmed-harb/1768548127", identity: true },
-      { name: "SoundCloud", label: "استمع إلى المقطع", href: "https://on.soundcloud.com/4nYY7qWKc7QW2Ablom" },
+      { name: "SoundCloud", label: "استمع على SoundCloud", href: "https://on.soundcloud.com/q7HQhz5X6UV9MQiJZn" },
       { name: "Deezer", label: "استمع على Deezer", href: "https://link.deezer.com/s/35jfXqI0ukLxqP6tHHy8b", identity: true },
       { name: "Anghami", label: "استمع على أنغامي", href: "https://open.anghami.com/FhSif8z3f9b" },
     ],
