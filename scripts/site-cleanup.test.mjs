@@ -217,13 +217,18 @@ test("robots source advertises the sitemap and excludes API/internal paths", asy
 test("Vercel keeps the legacy aliases as permanent redirects and has no catch-all rewrite", async () => {
   const config = JSON.parse(await readSource("vercel.json"));
   const redirects = config.redirects ?? [];
+  assert.equal(config.cleanUrls, false, "automatic extension redirects would create legacy redirect chains");
   const expected = new Map([
+    ["/index", "/"],
+    ["/index.html", "/"],
     ["/about", "/ahmed-harb"],
     ["/about.html", "/ahmed-harb"],
     ["/contact", "/#platforms"],
     ["/contact.html", "/#platforms"],
     ["/songs", "/#archive"],
     ["/songs.html", "/#archive"],
+    ["/studio.html", "/studio"],
+    ["/ahmed-harb.html", "/ahmed-harb"],
   ]);
   for (const [source, destination] of expected) {
     const matching = redirects.filter(rule => rule.source === source);
@@ -234,6 +239,10 @@ test("Vercel keeps the legacy aliases as permanent redirects and has no catch-al
 
   const rewrites = config.rewrites ?? [];
   assert.ok(Array.isArray(rewrites), "Vercel rewrites must be an array when configured");
+  assert.deepEqual(rewrites, [
+    { source: "/studio", destination: "/studio.html" },
+    { source: "/ahmed-harb", destination: "/ahmed-harb.html" },
+  ], "only real prerendered pages may receive explicit rewrites");
   for (const rule of rewrites) {
     assert.doesNotMatch(rule.source ?? "", /\(\.\*\)|:\w+\*/, "Vercel must not contain a catch-all rewrite");
   }

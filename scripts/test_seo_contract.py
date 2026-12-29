@@ -31,9 +31,12 @@ class SeoContractTests(unittest.TestCase):
 
     def test_vercel_does_not_hide_missing_pages_or_assets(self):
         config = json.loads((ROOT / "vercel.json").read_text())
-        self.assertTrue(config.get("cleanUrls"))
+        self.assertFalse(config.get("cleanUrls"), "Automatic extension cleanup creates legacy redirect chains")
         self.assertFalse(config.get("trailingSlash"))
-        self.assertFalse(config.get("rewrites"), "No wildcard SPA rewrite may turn missing URLs into 200")
+        self.assertEqual(config.get("rewrites"), [
+            {"source": "/studio", "destination": "/studio.html"},
+            {"source": "/ahmed-harb", "destination": "/ahmed-harb.html"},
+        ], "Only exact, real pages may be rewritten; missing URLs must return 404")
         self.assertEqual(config["outputDirectory"], "dist/public")
         self.assertTrue((BUILD / "studio.html").is_file())
 

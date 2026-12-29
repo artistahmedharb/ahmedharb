@@ -3,7 +3,7 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build:static",
   "outputDirectory": "dist/public",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
     { "source": "/index", "destination": "/", "permanent": true },
@@ -13,7 +13,13 @@
     { "source": "/contact", "destination": "/#platforms", "permanent": true },
     { "source": "/contact.html", "destination": "/#platforms", "permanent": true },
     { "source": "/songs", "destination": "/#archive", "permanent": true },
-    { "source": "/songs.html", "destination": "/#archive", "permanent": true }
+    { "source": "/songs.html", "destination": "/#archive", "permanent": true },
+    { "source": "/studio.html", "destination": "/studio", "permanent": true },
+    { "source": "/ahmed-harb.html", "destination": "/ahmed-harb", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/studio", "destination": "/studio.html" },
+    { "source": "/ahmed-harb", "destination": "/ahmed-harb.html" }
   ],
   "headers": [
     {
