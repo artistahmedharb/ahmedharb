@@ -36,6 +36,9 @@ class SeoContractTests(unittest.TestCase):
         self.assertEqual(config.get("rewrites"), [
             {"source": "/studio", "destination": "/studio.html"},
             {"source": "/ahmed-harb", "destination": "/ahmed-harb.html"},
+            {"source": "/rss.xml", "destination": "/api/rss?source=all"},
+            {"source": "/rss/youtube.xml", "destination": "/api/rss?source=youtube"},
+            {"source": "/rss/tiktok.xml", "destination": "/api/rss?source=tiktok"},
         ], "Only exact, real pages may be rewritten; missing URLs must return 404")
         self.assertEqual(config["outputDirectory"], "dist/public")
         self.assertTrue((BUILD / "studio.html").is_file())

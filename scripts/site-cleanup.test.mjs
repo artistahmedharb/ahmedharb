@@ -242,6 +242,9 @@ test("Vercel keeps the legacy aliases as permanent redirects and has no catch-al
   assert.deepEqual(rewrites, [
     { source: "/studio", destination: "/studio.html" },
     { source: "/ahmed-harb", destination: "/ahmed-harb.html" },
+    { source: "/rss.xml", destination: "/api/rss?source=all" },
+    { source: "/rss/youtube.xml", destination: "/api/rss?source=youtube" },
+    { source: "/rss/tiktok.xml", destination: "/api/rss?source=tiktok" },
   ], "only real prerendered pages may receive explicit rewrites");
   for (const rule of rewrites) {
     assert.doesNotMatch(rule.source ?? "", /\(\.\*\)|:\w+\*/, "Vercel must not contain a catch-all rewrite");
