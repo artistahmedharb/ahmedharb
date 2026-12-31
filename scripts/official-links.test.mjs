@@ -27,8 +27,8 @@ const groupHeadings = [
 const platformLinks = {
   Spotify: "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ",
   "Apple Music": "https://music.apple.com/tr/artist/ahmed-harb/1768548127",
-  SoundCloud: "https://on.soundcloud.com/q7HQhz5X6UV9MQiJZn",
-  Deezer: "https://link.deezer.com/s/35jfXqI0ukLxqP6tHHy8b",
+  SoundCloud: "https://soundcloud.com/ahmed-harb-33336261",
+  Deezer: "https://www.deezer.com/artist/281453641",
   Anghami: "https://open.anghami.com/FhSif8z3f9b",
   YouTube: "https://www.youtube.com/@ahmedharbOfficialPage",
   Twitch: "https://www.twitch.tv/ahmedharbofficial",
@@ -36,7 +36,7 @@ const platformLinks = {
   Instagram: "https://www.instagram.com/official_ahmedharb",
   Facebook: "https://www.facebook.com/ahmedturke2020",
   Telegram: "https://t.me/ahmedharbofficial",
-  Reddit: "https://www.reddit.com/u/ahmedharbofficial/s/yb3CSx9ryf",
+  Reddit: "https://www.reddit.com/user/ahmedharbofficial/",
   LinkedIn: "https://www.linkedin.com/in/ahmedharbofficial",
   InterNations: "https://www.internations.org/profile/6526335",
   "Google Profile": "https://profile.google/@ahmedharb_official",
@@ -46,9 +46,6 @@ const excludedIdentityUrls = [
   platformLinks.SoundCloud,
   platformLinks.Anghami,
   "https://soundon.global/",
-  "https://www.x.com/AhmedHarb_Ps",
-  "https://x.com/AhmedHarb_Ps",
-  "https://twitter.com/AhmedHarb_Ps",
   "https://discord.com/users/ahmedharbofficial",
 ];
 
@@ -126,7 +123,8 @@ test("home renders all official platform groups, links, handles, and safe UTM qu
 
   assert.match(html, /@AhmedHarb_Ps/);
   assert.match(html, /ahmedharbofficial/);
-  assert.ok(!pageAnchors.some(({ href }) => /(?:x\.com|twitter\.com|discord(?:app)?\.com)/i.test(href)));
+  assert.ok(pageAnchors.some(({ href }) => /^https:\/\/x\.com\/AhmedHarb_Ps\?/.test(href)), "X profile must be linked");
+  assert.ok(!pageAnchors.some(({ href }) => /(?:twitter\.com|discord(?:app)?\.com)/i.test(href)));
   assert.doesNotMatch(html, /SoundOn/i);
 });
 

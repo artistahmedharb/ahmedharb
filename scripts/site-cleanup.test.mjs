@@ -149,7 +149,7 @@ test("approved music and booking links remain in the prerendered home page", asy
   const links = hrefs(html);
   assert.ok(links.some(href => href.startsWith("https://wa.me/905055500336")), "booking WhatsApp link is missing");
   assert.ok(links.some(href => href === "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ" || href.startsWith("https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ?")), "approved Spotify artist link is missing");
-  assert.ok(links.some(href => href === "https://on.soundcloud.com/q7HQhz5X6UV9MQiJZn" || href.startsWith("https://on.soundcloud.com/q7HQhz5X6UV9MQiJZn?")), "approved SoundCloud link is missing");
+  assert.ok(links.some(href => href === "https://soundcloud.com/ahmed-harb-33336261" || href.startsWith("https://soundcloud.com/ahmed-harb-33336261?")), "approved SoundCloud link is missing");
 });
 
 test("home archive contains only the single approved song card without a made-up year", async () => {
