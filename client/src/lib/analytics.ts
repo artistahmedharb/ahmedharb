@@ -10,7 +10,7 @@ type EventParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
 }
@@ -31,5 +31,11 @@ export function trackConversion(name: ConversionEvent, params: EventParams = {})
 
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push(payload);
-  window.gtag?.("event", name, payload);
+  window.gtag?.("event", name, {
+    conversion_name: name,
+    page_path: window.location.pathname,
+    ...params,
+    page_location: window.location.origin + window.location.pathname,
+    page_referrer: "",
+  });
 }
