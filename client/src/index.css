@@ -601,3 +601,54 @@ a { color:inherit; text-decoration:none; }
 .channel-site .not-found-main h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.35; }
 .channel-site .not-found-main > p:not(.eyebrow) { max-width: 540px; margin: 12px 0 8px; color: var(--muted); line-height: 1.9; }
 .channel-site .not-found-main .primary-cta { justify-content: flex-start; margin-top: 24px; }
+
+/* Releases: verified song links and clearly labelled artist-profile fallbacks. */
+.channel-site .releases { padding-block: 92px; }
+.channel-site .release-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; }
+.channel-site .release-heading .eyebrow,
+.channel-site .featured-video .eyebrow { margin:0 0 8px; color:var(--olive); font:500 13px/1.7 var(--sans); letter-spacing:normal; }
+.channel-site .release-heading h2 { margin:0; font-size:clamp(2.5rem,5.5vw,4.8rem); font-weight:600; line-height:1.3; letter-spacing:normal; }
+.channel-site .release-heading > p { margin:0 0 8px; color:var(--muted); font-size:15px; line-height:1.8; }
+.channel-site .release-key { margin:18px 0 26px; color:#c1c4b8; font-size:13px; line-height:1.9; }
+.channel-site .release-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.channel-site .release-card { min-width:0; display:flex; background:#191c17; border:1px solid rgba(189,200,160,.24); }
+.channel-site .release-card--featured { grid-column:1 / -1; display:grid; grid-template-columns:minmax(235px, .75fr) minmax(0,1.25fr); border-color:rgba(215,154,99,.6); background:linear-gradient(125deg,#26241d,#181b16 75%); }
+.channel-site .release-cover { min-width:0; overflow:hidden; background:#25231d; }
+.channel-site .release-cover img { display:block; width:100%; height:100%; aspect-ratio:1; object-fit:cover; }
+.channel-site .release-card-body { flex:1; min-width:0; padding:28px; }
+.channel-site .release-card--featured .release-card-body { display:flex; flex-direction:column; justify-content:center; padding:clamp(26px,4vw,52px); }
+.channel-site .release-meta { display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--olive); font-size:13px; line-height:1.8; }
+.channel-site .release-card--featured .release-meta { color:#e7b180; }
+.channel-site .release-index { color:#b6bcaa; font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.12em; }
+.channel-site .release-card h3 { margin:15px 0 0; color:var(--paper); font-size:clamp(1.45rem,2.5vw,2rem); font-weight:600; line-height:1.6; letter-spacing:normal; }
+.channel-site .release-card--featured h3 { max-width:19ch; font-size:clamp(2rem,4vw,3.4rem); line-height:1.5; }
+.channel-site .release-card h3 a:hover { color:var(--olive); }
+.channel-site .release-artist { margin:9px 0 0; color:#d3d3c8; font-size:15px; line-height:1.8; }
+.channel-site .release-artist span { color:var(--copper); padding-inline:4px; }
+.channel-site .release-links-label { margin:24px 0 12px; color:#d4d5cc; font-size:13px; font-weight:600; }
+.channel-site .release-platforms { display:flex; flex-wrap:wrap; gap:8px; }
+.channel-site .release-platform { min-width:0; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 10px; color:#f2f0e8; background:#2a2e26; border:1px solid rgba(189,200,160,.25); border-radius:4px; font:500 12px/1.3 var(--sans); transition:background-color .2s,border-color .2s; }
+.channel-site .release-platform:hover { color:#fff; background:#3a4032; border-color:var(--olive); }
+.channel-site .release-platform img { flex:none; width:19px; height:19px; object-fit:contain; filter:brightness(0) invert(1); }
+.channel-site .release-platform img[src$="anghami.svg"] { filter:none; }
+.channel-site .platform-fallback,.channel-site .platform-clip { padding-inline-start:6px; border-inline-start:1px solid rgba(243,240,233,.3); color:#d0d3c7; font-size:10px; white-space:nowrap; }
+.channel-site .featured-video { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:clamp(2rem,6vw,5rem); padding-block:88px; border-top:1px solid var(--line); }
+.channel-site .featured-video-copy h2 { margin:0; font-size:clamp(2.25rem,5vw,4.25rem); line-height:1.4; font-weight:600; }
+.channel-site .featured-video-copy > p:last-child { color:var(--muted); font-size:14px; line-height:1.9; }
+@media (max-width:720px) {
+  .channel-site .releases { padding-block:64px; }
+  .channel-site .release-heading { display:block; }
+  .channel-site .release-heading h2 { font-size:2.6rem; }
+  .channel-site .release-heading > p { margin-top:8px; font-size:14px; }
+  .channel-site .release-key { margin:14px 0 20px; font-size:12px; }
+  .channel-site .release-list { grid-template-columns:1fr; gap:14px; }
+  .channel-site .release-card--featured { grid-column:auto; grid-template-columns:1fr; }
+  .channel-site .release-cover img { aspect-ratio:1.2; object-position:center 28%; }
+  .channel-site .release-card-body,.channel-site .release-card--featured .release-card-body { padding:22px; }
+  .channel-site .release-card h3 { font-size:1.5rem; }
+  .channel-site .release-card--featured h3 { font-size:2rem; }
+  .channel-site .release-links-label { margin-top:20px; }
+  .channel-site .release-platforms { gap:7px; }
+  .channel-site .release-platform { padding-inline:9px; }
+  .channel-site .featured-video { grid-template-columns:1fr; gap:24px; padding-block:64px; }
+}

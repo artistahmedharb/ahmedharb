@@ -9,7 +9,8 @@ const outputDir = path.join(projectRoot, "dist", "public");
 
 const songLinks = {
   shouq: "https://vt.tiktok.com/ZStMJWLf2/",
-  maktoub: "https://vt.tiktok.com/ZStMeD5YJ/",
+  remixTiktok: "https://vt.tiktok.com/ZStMeD5YJ/",
+  maktoub: "https://www.youtube.com/shorts/zkhOzKkXiXo",
 };
 
 const oldSongLinks = [
@@ -94,7 +95,7 @@ function assertTrackedUrl(url, expectedBase) {
   assert.equal(parsed.searchParams.get("utm_source"), "ahmedharb");
   assert.equal(parsed.searchParams.getAll("utm_source").length, 1);
   assert.equal(parsed.searchParams.get("utm_medium"), "official_site");
-  assert.equal(parsed.searchParams.get("utm_campaign"), "shouq");
+  assert.equal(parsed.searchParams.get("utm_campaign"), "maktoub-remix");
 }
 
 test("home and artist profile use the approved song TikTok URLs and reject legacy URLs", async () => {
@@ -116,7 +117,7 @@ test("home renders all official platform groups, links, handles, and safe UTM qu
   for (const heading of groupHeadings) assert.ok(html.includes(heading), `group heading must be rendered: ${heading}`);
   for (const [name, baseUrl] of Object.entries(platformLinks)) {
     assert.ok(html.includes(name), `platform name must be rendered: ${name}`);
-    const matching = pageAnchors.find((anchor) => anchor.href.startsWith(baseUrl));
+    const matching = pageAnchors.find((anchor) => anchor.href.startsWith(baseUrl) && anchor.href.includes("utm_source=ahmedharb"));
     assert.ok(matching, `platform must have an anchor: ${name}`);
     assertTrackedUrl(matching.href, baseUrl);
   }

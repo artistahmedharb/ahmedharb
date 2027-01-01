@@ -25,7 +25,7 @@ test("home is prerendered with meaningful content and page-specific social metad
   const html = await readPage("index.html");
   assert.match(html, /<title>أحمد حرب — الموقع الرسمي<\/title>/);
   assert.equal(canonical(html), "https://ahmedharb.com/");
-  assert.equal(metaContent(html, "description"), "الموقع الرسمي للفنان أحمد حرب — أغنية شوق، أغانيه، الأرشيف، والمنصات الرسمية.");
+  assert.equal(metaContent(html, "description"), "الموقع الرسمي للفنان أحمد حرب — استمع إلى مكتوب على جبينك بطل (Remix)، شوق، وأغانيه على المنصات الرسمية.");
   assert.equal(metaContent(html, "og:url", "property"), "https://ahmedharb.com/");
   assert.equal(metaContent(html, "og:image", "property"), "https://ahmedharb.com/images/ahmed-harb-hero-800.webp");
   assert.equal(metaContent(html, "twitter:image"), "https://ahmedharb.com/images/ahmed-harb-hero-800.webp");

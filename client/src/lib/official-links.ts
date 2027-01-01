@@ -6,16 +6,75 @@ export type OfficialAccount = {
   identity?: boolean;
 };
 
-export const featuredSong = {
-  id: "shouq",
-  title: "شوق",
-  href: "https://vt.tiktok.com/ZStMJWLf2/",
+export type MusicPlatform = "spotify" | "applemusic" | "youtube" | "soundcloud" | "deezer" | "anghami" | "tiktok";
+export type ReleaseLink = { platform: MusicPlatform; href: string; kind: "track" | "clip" | "artist" };
+export type Release = {
+  id: string;
+  title: string;
+  href: string;
+  displayLabel: string;
+  releaseDate?: string;
+  cover?: string;
+  links: ReleaseLink[];
 };
 
-export const songs = [
-  featuredSong,
-  { id: "maktoub", title: "مكتوب على جبينك بطل", href: "https://vt.tiktok.com/ZStMeD5YJ/" },
+export const musicPlatforms: Record<MusicPlatform, { name: string; label: string; artistUrl: string; icon: string }> = {
+  spotify: { name: "Spotify", label: "Spotify", artistUrl: "https://open.spotify.com/artist/7scJ4mmIBkhb2cbKcpVxyZ", icon: "/icons/platforms/spotify.svg" },
+  applemusic: { name: "Apple Music", label: "Apple Music", artistUrl: "https://music.apple.com/tr/artist/ahmed-harb/1768548127", icon: "/icons/platforms/applemusic.svg" },
+  youtube: { name: "YouTube", label: "YouTube", artistUrl: "https://www.youtube.com/@ahmedharbOfficialPage", icon: "/icons/platforms/youtube.svg" },
+  soundcloud: { name: "SoundCloud", label: "SoundCloud", artistUrl: "https://soundcloud.com/ahmed-harb-33336261", icon: "/icons/platforms/soundcloud.svg" },
+  deezer: { name: "Deezer", label: "Deezer", artistUrl: "https://www.deezer.com/artist/281453641", icon: "/icons/platforms/deezer.svg" },
+  anghami: { name: "Anghami", label: "أنغامي", artistUrl: "https://open.anghami.com/FhSif8z3f9b", icon: "/icons/platforms/anghami.svg" },
+  tiktok: { name: "TikTok", label: "TikTok", artistUrl: "https://www.tiktok.com/@ahmedharb_official", icon: "/icons/platforms/tiktok.svg" },
+};
+const platformOrder: MusicPlatform[] = ["spotify", "applemusic", "youtube", "soundcloud", "deezer", "anghami", "tiktok"];
+function releaseLinks(specific: Partial<Record<MusicPlatform, { href: string; kind: "track" | "clip" }>>): ReleaseLink[] {
+  return platformOrder.map(platform => ({
+    platform,
+    href: specific[platform]?.href ?? musicPlatforms[platform].artistUrl,
+    kind: specific[platform]?.kind ?? "artist",
+  }));
+}
+
+// Specific links are included only when the platform identifies the song or its clip.
+// Unconfirmed song links fall back explicitly to the artist's profile.
+export const songs: Release[] = [
+  {
+    id: "maktoub-remix",
+    title: "مكتوب على جبينك بطل (Remix)",
+    href: "https://open.spotify.com/track/4Ci2l8dIrPKDzfXjpdXwS3",
+    displayLabel: "الإصدار الأحدث · ٣١ ديسمبر ٢٠٢٦",
+    releaseDate: "2026-12-31",
+    cover: "/images/maktoub-remix-cover.webp",
+    links: releaseLinks({
+      spotify: { href: "https://open.spotify.com/track/4Ci2l8dIrPKDzfXjpdXwS3", kind: "track" },
+      applemusic: { href: "https://music.apple.com/tr/album/6850727182?i=6850727185", kind: "track" },
+      youtube: { href: "https://www.youtube.com/shorts/cAdZZo0ucFg", kind: "clip" },
+      anghami: { href: "https://play.anghami.com/song/1320494342", kind: "track" },
+      tiktok: { href: "https://vt.tiktok.com/ZStMeD5YJ/", kind: "clip" },
+    }),
+  },
+  {
+    id: "shouq",
+    title: "شوق",
+    href: "https://vt.tiktok.com/ZStMJWLf2/",
+    displayLabel: "من أعمال أحمد حرب",
+    links: releaseLinks({
+      tiktok: { href: "https://vt.tiktok.com/ZStMJWLf2/", kind: "clip" },
+    }),
+  },
+  {
+    id: "maktoub",
+    title: "مكتوب على جبينك بطل",
+    href: "https://www.youtube.com/shorts/zkhOzKkXiXo",
+    displayLabel: "النسخة الأصلية",
+    links: releaseLinks({
+      youtube: { href: "https://www.youtube.com/shorts/zkhOzKkXiXo", kind: "clip" },
+      tiktok: { href: "https://www.tiktok.com/@ahmedharb_official/video/7393034568179240200", kind: "clip" },
+    }),
+  },
 ];
+export const featuredSong = songs[0];
 
 export const collaborationEmail = "Ahmedharb44tiktok@gmail.com";
 export const whatsappBase = "https://wa.me/905055500336";

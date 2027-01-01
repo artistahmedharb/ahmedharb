@@ -162,29 +162,32 @@ test("home archive contains only the single approved song card without a made-up
   assert.doesNotMatch(cards[0], /2026/, "archive card must not show an unverified year");
 });
 
-test("each page has valid JSON-LD with the matching schema, without an invented release date", async () => {
+test("each page has valid JSON-LD with verified recordings and dates", async () => {
   const home = jsonLd(await readOutput("index.html"), "home");
   const homeNodes = Array.isArray(home["@graph"]) ? home["@graph"] : [home];
   const artist = homeNodes.find(node => node["@type"] === "MusicGroup");
-  const recording = homeNodes.find(node => node["@type"] === "MusicRecording");
+  const recordings = homeNodes.filter(node => node["@type"] === "MusicRecording");
   assert.ok(artist, "home JSON-LD must describe the artist as a MusicGroup");
-  assert.ok(recording, "home JSON-LD must describe the featured recording as a MusicRecording");
   assert.equal(artist["@id"], "https://ahmedharb.com/#artist");
-  assert.equal(recording.byArtist?.["@id"], "https://ahmedharb.com/#artist");
-  for (const dateKey of ["datePublished", "releaseDate", "dateCreated"]) {
-    assert.deepEqual(allTextValues(recording, dateKey), [], `recording must not invent ${dateKey}`);
+  assert.deepEqual(recordings.map(r => r.name), ["مكتوب على جبينك بطل (Remix)", "شوق", "مكتوب على جبينك بطل"]);
+  assert.equal(recordings[0].datePublished, "2026-12-31");
+  assert.equal(recordings[0].url, "https://open.spotify.com/track/4Ci2l8dIrPKDzfXjpdXwS3");
+  for (const recording of recordings) {
+    assert.equal(recording.byArtist?.["@id"], "https://ahmedharb.com/#artist");
+    if (recording !== recordings[0]) {
+      for (const dateKey of ["datePublished", "releaseDate", "dateCreated"]) {
+        assert.deepEqual(allTextValues(recording, dateKey), [], `recording must not invent ${dateKey}`);
+      }
+    }
   }
-
   const studio = jsonLd(await readOutput("studio.html"), "studio");
   assert.equal(studio["@type"], "WebPage");
   assert.equal(studio.about?.["@type"], "MusicGroup");
   assert.equal(studio.about?.["@id"], "https://ahmedharb.com/#artist");
-
   const profile = jsonLd(await readOutput("ahmed-harb.html"), "artist profile");
   assert.equal(profile["@type"], "ProfilePage");
   assert.equal(profile.mainEntity?.["@type"], "Person");
 });
-
 test("sitemap source lists exactly the three canonical pages with the required date", async () => {
   const xml = await readSource("client/public/sitemap.xml");
   const entries = [...xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url\s*>/gi)].map(match => match[1]);

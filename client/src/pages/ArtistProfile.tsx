@@ -1,5 +1,5 @@
 import { SiteLayout } from "@/components/SiteChrome";
-import { artistIdentityLinks, songs } from "@/lib/official-links";
+import { artistIdentityLinks, featuredSong, songs } from "@/lib/official-links";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -61,14 +61,14 @@ export default function ArtistProfile() {
               يقدّم أحمد حرب نفسه عبر <a href="/">موقعه الرسمي</a> بوصفه فنانًا، وتختصر عبارة «صوت من فلسطين» الاتجاه الذي يظهر في عدد من أعماله المنشورة. فالمحتوى لا يقتصر على موضوع واحد؛ إذ تتجاور الأغاني العاطفية مع أعمال تتناول الهوية الفلسطينية وقضاياها.
             </p>
             <p>
-              وتظهر هذه الصلة في فيديو <a href="https://www.youtube.com/watch?v=kSyJH1yUung" target="_blank" rel="noopener noreferrer">«فلسطين بلادي»</a> المنشور على قناته الرسمية، كما يقدّم <a href={songs[1].href} target="_blank" rel="noopener noreferrer">«مكتوب على جبينك بطل»</a> إهداءً للأسرى الفلسطينيين. تمنح هذه الأعمال صورة أقرب إلى اختيارات أحمد الفنية والموضوعات التي يشاركها مع جمهوره.
+              وتظهر هذه الصلة في فيديو <a href="https://www.youtube.com/watch?v=kSyJH1yUung" target="_blank" rel="noopener noreferrer">«فلسطين بلادي»</a> المنشور على قناته الرسمية، كما يقدّم <a href={songs[2].href} target="_blank" rel="noopener noreferrer">«مكتوب على جبينك بطل»</a> إهداءً للأسرى الفلسطينيين. تمنح هذه الأعمال صورة أقرب إلى اختيارات أحمد الفنية والموضوعات التي يشاركها مع جمهوره.
             </p>
           </section>
 
           <section className="profile-article-section" aria-labelledby="profile-songs">
             <h2 id="profile-songs">من «شوق» إلى الأغاني الفلسطينية</h2>
             <p>
-              تتصدر <a href={songs[0].href} target="_blank" rel="noopener noreferrer">«شوق»</a> قائمة الإصدارات المعروضة حاليًا على <a href="/#latest">الموقع الرسمي</a>، وهي مثال على الجانب العاطفي من أعمال أحمد حرب. ويظهر في أرشيف الموقع إصدار «قالت حبيبي»، فيما يضم قسم الأغاني أيضًا «مكتوب على جبينك بطل».
+              يبرز <a href={featuredSong.href} target="_blank" rel="noopener noreferrer">«مكتوب على جبينك بطل (Remix)»</a> أحدث الإصدارات على <a href="/#latest">الموقع الرسمي</a>، إلى جانب <a href={songs[1].href} target="_blank" rel="noopener noreferrer">«شوق»</a> والنسخة الأصلية من «مكتوب على جبينك بطل». ويظهر في أرشيف الموقع أيضًا «قالت حبيبي».
             </p>
             <p>
               وعلى قناته في YouTube، ينشر أحمد حرب أعمالًا ومقاطع متنوعة، من بينها «فلسطين بلادي» و«الضمير العربي 2023 بصوت الموهبة أحمد حرب»، إلى جانب مقاطع غنائية أخرى. هذا التنوع يتيح للمستمع أن يتعرف إلى صوته من خلال أكثر من لون وموضوع، بدل أن يختصره في أغنية واحدة.

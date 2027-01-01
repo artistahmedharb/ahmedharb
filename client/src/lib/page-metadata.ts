@@ -21,7 +21,7 @@ export const pageMetadata: Record<PageMetadata["path"], PageMetadata> = {
     path: "/",
     canonical: "https://ahmedharb.com/",
     title: "أحمد حرب — الموقع الرسمي",
-    description: "الموقع الرسمي للفنان أحمد حرب — أغنية شوق، أغانيه، الأرشيف، والمنصات الرسمية.",
+    description: "الموقع الرسمي للفنان أحمد حرب — استمع إلى مكتوب على جبينك بطل (Remix)، شوق، وأغانيه على المنصات الرسمية.",
     image: socialImage,
   },
   "/studio": {

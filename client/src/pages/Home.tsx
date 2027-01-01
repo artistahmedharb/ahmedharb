@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowUpLeft, ExternalLink, Headphones, MessageCircle, Play } from "lucide-react";
 import { trackConversion } from "@/lib/analytics";
 import { SiteLayout } from "@/components/SiteChrome";
-import { artistIdentityLinks, bookingWhatsapp, collaborationEmail, featuredSong, officialAccountGroups, songs, withSiteTracking } from "@/lib/official-links";
+import { artistIdentityLinks, bookingWhatsapp, collaborationEmail, featuredSong, musicPlatforms, officialAccountGroups, songs, withSiteTracking, type Release } from "@/lib/official-links";
 
 function VideoFacade() {
   const [loaded, setLoaded] = useState(false);
@@ -22,11 +22,39 @@ function VideoFacade() {
   );
 }
 
-function SongLink({ item }: { item: typeof songs[number] }) {
+function PlatformLinks({ release }: { release: Release }) {
   return (
-    <a className="song-link" href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("teaser_click", { release: item.title, platform: "tiktok" })}>
-      {item.title}
-    </a>
+    <div className="release-platforms" aria-label={`روابط ${release.title}`}>
+      {release.links.map(link => {
+        const platform = musicPlatforms[link.platform];
+        const detail = link.kind === "artist" ? "صفحة الفنان" : link.kind === "clip" ? "مقطع الأغنية" : "الأغنية";
+        const label = `${release.title} — ${detail} على ${platform.label}`;
+        return (
+          <a key={link.platform} className={`release-platform release-platform--${link.kind}`} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} onClick={() => trackConversion("listen_click", { release: release.id, platform: link.platform, link_type: link.kind })}>
+            <img src={platform.icon} alt="" width={20} height={20} loading="lazy" decoding="async" />
+            <span dir={link.platform === "anghami" ? "rtl" : "ltr"}>{platform.label}</span>
+            {link.kind === "artist" && <span className="platform-fallback">الفنان</span>}
+            {link.kind === "clip" && <span className="platform-clip">مقطع</span>}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function ReleaseCard({ release, index }: { release: Release; index: number }) {
+  const featured = index === 0;
+  return (
+    <article className={`release-card${featured ? " release-card--featured" : ""}`} aria-labelledby={`release-${release.id}`}>
+      {release.cover && <div className="release-cover"><img src={release.cover} alt={`غلاف ${release.title}`} width={640} height={640} loading="lazy" decoding="async" /></div>}
+      <div className="release-card-body">
+        <div className="release-meta"><span>{release.displayLabel}</span><span className="release-index" dir="ltr">0{index + 1}</span></div>
+        <h3 id={`release-${release.id}`}><a href={release.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: release.id, link_location: "release_title" })}>{release.title}</a></h3>
+        {featured && <p className="release-artist">أحمد حرب <span>×</span> ميس شلش</p>}
+        <p className="release-links-label">استمع أو شاهد</p>
+        <PlatformLinks release={release} />
+      </div>
+    </article>
   );
 }
 
@@ -35,7 +63,11 @@ export default function Home() {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "MusicGroup", "@id": "https://ahmedharb.com/#artist", "name": "أحمد حرب", "url": "https://ahmedharb.com/", "genre": "Arabic pop", "sameAs": artistIdentityLinks },
-      { "@type": "MusicRecording", "@id": `https://ahmedharb.com/#${featuredSong.id}`, "name": featuredSong.title, "url": featuredSong.href, "byArtist": { "@id": "https://ahmedharb.com/#artist" }, "inLanguage": "ar" },
+      ...songs.map(song => ({
+        "@type": "MusicRecording", "@id": `https://ahmedharb.com/#${song.id}`, "name": song.title,
+        "url": song.href, "byArtist": { "@id": "https://ahmedharb.com/#artist" }, "inLanguage": "ar",
+        ...(song.releaseDate ? { "datePublished": song.releaseDate } : {}),
+      })),
     ],
   };
 
@@ -65,17 +97,18 @@ export default function Home() {
         <a href="#latest">الأغنية الجديدة <ArrowUpLeft size={16} /></a>
       </div>
 
-      <section id="latest" className="latest container">
-        <div className="section-kicker"><span>01</span><span>الإصدار الأحدث</span></div>
-        <div className="latest-grid">
-          <div className="release-copy"><p className="eyebrow">أحمد حرب</p><h2 className="latest-song-title"><a href={featuredSong.href} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("listen_click", { release: featuredSong.id, link_location: "featured" })}>{featuredSong.title}</a></h2><p className="release-label">من أحدث الأغاني</p></div>
-          <div className="video-block"><VideoFacade /><div className="video-caption"><h3>فلسطين بلادي</h3><p>من قناة أحمد حرب على YouTube</p></div></div>
+      <section id="latest" className="latest releases container" aria-labelledby="releases-title">
+        <div className="section-kicker"><span>01</span><span>الموسيقى / إصدارات مختارة</span></div>
+        <div className="release-heading"><div><p className="eyebrow">أحمد حرب</p><h2 id="releases-title">أحدث الأغاني</h2></div><p>صوت، حكاية، وأغنيات أشاركها معكم.</p></div>
+        <p className="release-key">الأزرار المعلّمة «الفنان» تفتح الحساب الرسمي عند عدم توفر رابط مباشر للأغنية.</p>
+        <div id="new-clips" className="release-list">
+          {songs.map((song, index) => <ReleaseCard key={song.id} release={song} index={index} />)}
         </div>
       </section>
 
-      <section id="new-clips" className="teasers container">
-        <div className="section-heading"><h2>الأغاني</h2></div>
-        <div className="teaser-list">{songs.map(item => <SongLink key={item.id} item={item} />)}</div>
+      <section className="featured-video container" aria-labelledby="video-section-title">
+        <div className="featured-video-copy"><p className="eyebrow">من القناة الرسمية</p><h2 id="video-section-title">فلسطين بلادي</h2><p>شاهد الفيديو على YouTube</p></div>
+        <div className="video-block"><VideoFacade /><div className="video-caption"><h3>فلسطين بلادي</h3><p>من قناة أحمد حرب على YouTube</p></div></div>
       </section>
 
       <section id="archive" className="archive container">
