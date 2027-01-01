@@ -20,6 +20,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
   return (
     <footer className="footer container" data-site-footer>
       <a className="wordmark" href="/" aria-label="أحمد حرب — الصفحة الرئيسية"><span>AH</span> أحمد حرب</a>
@@ -28,7 +29,7 @@ export function SiteFooter() {
         <a href={bookingWhatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("whatsapp_click", { link_location: "footer" })}>WhatsApp للحجز والتعاون</a>
         <a href="/studio">استوديو مجاني</a>
       </div>
-      <small>© 2026 أحمد حرب. الموقع الرسمي.</small>
+      <small>{`© ${year} أحمد حرب. الموقع الرسمي.`}</small>
     </footer>
   );
 }

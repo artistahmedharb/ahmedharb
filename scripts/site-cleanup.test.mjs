@@ -82,6 +82,7 @@ test("all prerendered pages share byte-identical site header and footer", async 
   assert.equal(headers[2], headers[0], "artist header differs from home header");
   assert.equal(footers[1], footers[0], "studio footer differs from home footer");
   assert.equal(footers[2], footers[0], "artist footer differs from home footer");
+  assert.ok(footers[0].includes(`© ${new Date().getFullYear()} أحمد حرب`), "shared footer must show the current year");
 
   for (const html of htmlPages) {
     const nav = oneMarkedElement(html, "header", "data-site-header");
